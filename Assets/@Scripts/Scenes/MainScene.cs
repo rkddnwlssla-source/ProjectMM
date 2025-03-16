@@ -1,0 +1,517 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+using static Define;
+
+public class MainScene : BaseScene
+{
+    UI_MainScene UI_MainScene;
+    public static int MainStoryNum;            // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
+    public Data.StoryData StoryData;           //Data 참조용
+    private int[] DataTemplateID { get; set; } // TemplateID 외부에서 사용할떄?
+    private bool StoryLoadCheck;               // Json 파일 불러왔는지 check
+    private int StoryMainNum;                  //현재 진행할 메인 StoryNum  = StoryID
+    private int StorySubNum;                   //현재 진행할 서브 StoryNum
+    private int StoryState;                    //현재 스토리 진행 상태
+    private int StorySelectNum;                //플레이어가 select 한 번호
+    private int MainUIImageState;
+    private bool isStoryTyping;                // 현재 스토리 타이핑되고있는지
+    private bool isClickOn;                    // 스토리 나오는데 클릭이나 터치되면 스킵용도
+
+    public RectTransform StoryTextBoxRect;     // Text의 RectTransform
+
+    //Player관련
+    Player player;                             // 사용될 player 객채
+
+    private float CurrentPlayer_Level;
+
+    private float TotalPlayer_Hp;
+    private float TotalPlayer_Stamina;
+    private float TotalPlayer_InnerPower;
+    private float TotalPlayer_AttackPower;
+    private float TotalPlayer_Damage;
+    private float TotalPlayer_StaminaRecovery;
+    private float TotalPlayer_AttackConstant;
+    private float TotalPlayer_AttackMultiplier;
+
+    private float CurrentPlayer_Hp;
+    private float CurrentPlayer_Stamina;
+    private float CurrentPlayer_InnerPower;
+    private float CurrentPlayer_AttackPower;
+    private float CurrentPlayer_Damage;
+    private float CurrentPlayer_StaminaRecovery;
+    private float CurrentPlayer_AttackConstant;
+    private float CurrentPlayer_AttackMultiplier;
+
+    private bool playerInitOK;
+
+    enum MainSceneState // MainScene 현재 진행 상태
+    {
+        Idle = 0, // 초기 상태
+        StorySelect = 10,    // 선택지 골라야 되는 상태
+        BattleState = 20,    // 전투 진입
+    }
+
+    enum MainUIImageStateEnum  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    {
+        StoryState0 = 0, // 초기 상태
+        StoryState1 = 1,
+        StoryState2 = 2,
+        StoryState3 = 3,
+        StoryState4 = 4,
+    }
+
+    #region StoryDataStats
+    private int[] StoryID { get; set; }    // StoryID = 시작 100 111,121, 211 이런식
+    private string[] StoryName { get; set; }  //스토리 제목
+    private string[] StoryBundle { get; set; }    //스토리 #N 단위 한묶음
+    private int[] NeedSelect { get; set; }    // Select 가 필요한 스토리인지
+    private string[] Select1 { get; set; }    // 1번째 선택지 string
+    private string[] Select2 { get; set; }
+    private string[] Select3 { get; set; }
+    private string[] Select1MoveNum { get; set; }    // 1번째 선택지 고르면 이동하는 스토리 넘버
+    private string[] Select2MoveNum { get; set; }
+    private string[] Select3MoveNum { get; set; }
+
+    #endregion
+    public override bool Init()
+    {
+        if (base.Init() == false)
+            return false;
+
+        SceneType = EScene.MainScene;
+
+        CameraController camera = Camera.main.GetOrAddComponent<CameraController>();
+
+        return true;
+    }
+
+    private void Start()
+    {
+        if (UI_MainScene == null)
+        {
+            UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
+        }
+        StartCoroutine(StoryLoad());
+        UIEventBind();
+        g.LoadAll();
+        LoadStatus();
+        if (!PlayerInit())
+        {
+            System.Console.WriteLine("PlayerInit NG");
+        }
+    }
+
+    private void Update()
+    {
+        //Player Stauts 업데이트
+        StatusUIUpate();
+
+        // 초반 loading 1회 완료후 진행
+        if (StoryLoadCheck)
+        {
+            if (StoryState == (int)MainSceneState.Idle)
+            {
+                StoryState = (int)MainSceneState.StorySelect;
+                //스토리 - Select 진행 - 스토리 
+                StartCoroutine(StoryStart());
+            }
+            if (StoryState == (int)MainSceneState.StorySelect)  // 스토리 읽기 상태
+            {
+                if (StorySelectNum != 0)
+                {
+                    if (StorySelectNum == 1)//story click 시 현재 스토리번호와 다음 번호 연동
+                    {
+                        NextStoryMove();
+                        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select1MoveNum[StoryMainNum])).Key) - (int)Define.MAIN_STORY_STARTID;
+                    }
+                    else if (StorySelectNum == 2)
+                    {
+                        NextStoryMove();
+                        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select2MoveNum[StoryMainNum])).Key) - (int)Define.MAIN_STORY_STARTID;
+                    }
+                    else if (StorySelectNum == 3)
+                    {
+                        NextStoryMove();
+                        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select3MoveNum[StoryMainNum])).Key) - (int)Define.MAIN_STORY_STARTID;
+                    }
+                }
+            }
+            else if (StoryState == (int)MainSceneState.BattleState) // 전투 상태
+            {
+                //값들 저장 및 초기화 시키고 배틀 Scene으로 이동시키기
+                Managers.Game.SavedMainStoryNum = StoryMainNum;
+
+                Managers.Scene.LoadScene(EScene.BattleScene);
+
+            }
+        }
+    }
+    public void NextStoryMove() //다음 스토리 이동
+    {
+        if (NeedSelect[StoryMainNum] == 1)
+        {
+            StorySelectNum = 0; // SelectNum 초기화
+            StoryState = (int)MainSceneState.Idle;
+        }
+        else if (NeedSelect[StoryMainNum] == 2) // 2일시 Battle 진입
+        {
+            StorySelectNum = 0;
+            StoryState = (int)MainSceneState.BattleState;
+            // Battle 진입 Method 생성
+        }
+        else
+        {
+            StorySelectNum = 0;
+            StoryState = (int)MainSceneState.Idle;
+        }
+    }
+
+    // Story 메인 num Check 하고 시작 
+    IEnumerator StoryLoad()
+    {
+        if (!StoryLoadCheck)
+        {
+            StoryData = new Data.StoryData();
+            try
+            {
+                for (int templateID = 0; templateID <= (int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID; templateID++) // 스토리번호 1부터 시작
+                {
+                    if (templateID == 0)
+                    {
+                        StoryID = new int[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        StoryName = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        StoryBundle = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        NeedSelect = new int[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select1 = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select2 = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select3 = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select1MoveNum = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select2MoveNum = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                        Select3MoveNum = new string[(int)Define.MAIN_STORY_ENDID - (int)Define.MAIN_STORY_STARTID + 1];
+                    }
+                    SetInfo(templateID);
+                }
+                StoryLoadCheck = true;
+
+                // 현재 진행할 스토리번호 불러오기... 첫번째로 일단 진행, Load 기능 생기면 그때 설정
+                if (Managers.Game.BattleComplete)   // BattleScene 완료하고 올시
+                {
+                    Managers.Game.BattleComplete = false;
+                    StoryMainNum = Managers.Game.SavedMainStoryNum;
+                }
+                else
+                {
+                    StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(StoryID[StoryMainNum])).Key) - (int)Define.MAIN_STORY_STARTID;   //0
+                }
+
+                // 스토리 UI image 상태 불러와야됨... StoryMainNum으로 불러오게 나중에 메소드하나만들듯
+                MainUIImageState = (int)MainUIImageStateEnum.StoryState0;
+            }
+            catch
+            {
+                int abcx = 123123;
+
+            }
+        }
+        yield return new WaitForSeconds(0.5f);
+
+        yield break;
+    }
+
+
+    //Story Load
+    IEnumerator StoryStart()
+    {
+        if (UI_MainScene == null)
+        {
+            UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
+        }
+
+        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = "";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = "";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = "";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = "";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText3).text = "";
+        StoryMainImageLoad();
+
+        // 소제목 표시
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = StoryName[StoryMainNum];
+        // 스크롤의 수직 위치를 최상단으로 설정
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel).GetComponent<ScrollRect>().verticalNormalizedPosition = 1f;
+        yield return new WaitForSeconds(0.5f);
+
+        // 스토리 표시
+        // 클릭이나 터치이벤트 발생시 바로 전체 띄우기
+        //for (int i = 0; i < StoryBundle[StoryMainNum].Length; i++)
+        //{
+        //    isStoryTyping = true;
+        //    if (isClickOn)  // 타이핑도중 클릭발생하면 
+        //    {
+        //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum];
+        //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+        //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+        //            ,  UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+        //        yield return new WaitForSeconds(0.02f);
+        //        break;
+        //    }
+        //    else
+        //    {
+        //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum].Substring(0, 0 + i);
+        //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+        //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+        //        yield return new WaitForSeconds(0.02f);
+        //    }
+        //}
+
+        //즉시 다나오게
+
+        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum];
+        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+        yield return new WaitForSeconds(0.02f);
+
+        GameObject scrollBox = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox);
+        RectTransform scrollBoxRect = scrollBox.GetComponent<RectTransform>(); // RectTransform 가져오기
+
+        // ScrollRect의 Content 위치를 최상단으로 이동
+        ScrollRect scrollRect = scrollBox.GetComponentInParent<ScrollRect>();
+        if (scrollRect != null)
+        {
+            RectTransform contentRect = scrollRect.content; // ScrollRect의 content 가져오기
+            if (contentRect != null)
+            {
+                contentRect.anchoredPosition = new Vector2(contentRect.anchoredPosition.x, 0);
+            }
+        }
+
+
+        isClickOn = false;
+        isStoryTyping = false;
+
+
+        //선택지 띄우기
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanelBox).SetActive(true);
+
+        yield return new WaitForSeconds(0.1f);
+        //선택지 없음
+        if (NeedSelect[StoryMainNum] == 0)
+        {
+            StoryState = (int)MainSceneState.Idle;
+            yield break;
+        }
+        if (Select2[StoryMainNum] == null || Select2[StoryMainNum] == "" || Select2[StoryMainNum] == "0")       // 선택지1번만 활성화
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
+
+        }
+        else if (Select3[StoryMainNum] == null || Select3[StoryMainNum] == "" || Select3[StoryMainNum] == "0")      // 선택지 1,2번만 활성화
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2).SetActive(true);
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = Select2[StoryMainNum];
+        }
+        else// 선택지1,2,3번만 활성화
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel3).SetActive(true);
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = Select2[StoryMainNum];
+            UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText3).text = Select3[StoryMainNum];
+
+        }
+        yield break;
+    }
+    // 읽어온 story scene 에서 사용 가능하도록 Set
+    public void SetInfo(int templateID)
+    {
+        //DataTemplateID[templateID] = templateID;
+        StoryData = Managers.Data.StoryDic[templateID + (int)Define.MAIN_STORY_STARTID];
+
+        StoryID[templateID] = StoryData.StoryID;
+        StoryName[templateID] = StoryData.StoryName;
+        StoryBundle[templateID] = StoryData.StoryBundle;
+        NeedSelect[templateID] = StoryData.NeedSelect;
+        Select1[templateID] = StoryData.Select1;
+        Select2[templateID] = StoryData.Select2;
+        Select3[templateID] = StoryData.Select3;
+        Select1MoveNum[templateID] = StoryData.Select1MoveNum;
+        Select2MoveNum[templateID] = StoryData.Select2MoveNum;
+        Select3MoveNum[templateID] = StoryData.Select3MoveNum;
+    }
+
+    // UI에서 스토리 선택 클릭 이벤트
+    public void StorySelectClick()
+    {
+        GameObject clickObject = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.transform.parent.gameObject;
+        if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1))  //1번 선택지
+        {
+            StorySelectNum = 1;
+        }
+        else if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2))//2번 선택지
+        {
+            StorySelectNum = 2;
+        }
+        else if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel3))//3번 선택지
+        {
+            StorySelectNum = 3;
+        }
+        else
+        {
+            StorySelectNum = 10; // error
+        }
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel3).SetActive(false);
+
+    }
+
+    //Story 상태에 따라 메인 Image 로드
+    void StoryMainImageLoad()
+    {
+
+        // StoryID 200번대 이상이면...
+        if (StoryID[StoryMainNum] >= 200 && MainUIImageState == (int)MainUIImageStateEnum.StoryState0)
+        {
+            MainUIImageState = (int)MainUIImageStateEnum.StoryState1;
+            GameObject imagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImagePanel);
+            GameObject ImageObject = Managers.Resource.Load<GameObject>("MainUIImage200");
+            Sprite changeImage = ImageObject.GetComponent<Image>().sprite;
+
+            StartCoroutine(UIImageLoad(imagePanel, changeImage));
+        }
+    }
+    IEnumerator UIImageLoad(GameObject UIPanel, Sprite changeImage)
+    {
+        //UIPanel.GetComponent<Image>().sprite = changeImage;
+
+        //// Texture2D를 Sprite로 변환
+        //Sprite sprite = Sprite.Create(
+        //    changeImage,
+        //    new Rect(0, 0, changeImage.width, changeImage.height),
+        //    new Vector2(0.5f, 0.5f) // Pivot 설정
+        //);
+
+        // Image 컴포넌트의 sprite 설정
+        UIPanel.GetComponent<Image>().sprite = changeImage;
+
+        yield break;
+    }
+
+    public void UpdateTextBoxHeight(RectTransform updateStoryContentBoxRect, Text textBox, RectTransform textBoxRect, string newText)
+    {
+        if (textBox != null && textBoxRect != null)
+        {
+            // 텍스트 업데이트
+            textBox.text = newText;
+            float fixedWidth = textBox.rectTransform.rect.width;
+            float fixedHeight = textBox.rectTransform.rect.height;
+            // 높이 조정을 위해 크기 재계산
+            Canvas.ForceUpdateCanvases(); // Canvas 업데이트 강제 실행
+            LayoutRebuilder.ForceRebuildLayoutImmediate(textBoxRect);
+
+            // 너비를 고정, 높이는 텍스트에 맞게 자동 조정
+            if (textBox.preferredHeight < fixedHeight)
+            {
+                textBoxRect.sizeDelta = new Vector2(fixedWidth, fixedHeight);
+            }
+            else
+            {
+                textBoxRect.sizeDelta = new Vector2(fixedWidth, textBox.preferredHeight);
+            }
+            updateStoryContentBoxRect.sizeDelta = textBoxRect.sizeDelta;
+
+
+            //// 위, 아래 여백 추가
+            //float topPadding = 50f;
+            //float bottomPadding = 50f;
+
+            //textBoxRect.offsetMin = new Vector2(textBoxRect.offsetMin.x, -bottomPadding);
+            //textBoxRect.offsetMax = new Vector2(textBoxRect.offsetMax.x, topPadding);
+        }
+    }
+
+    void UIEventBind()
+    {
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel).BindEvent((evt) =>
+        {
+            StartCoroutine(TextBoxClick());
+        });
+
+    }
+    IEnumerator TextBoxClick()
+    {
+        if (isStoryTyping)
+        {
+            isClickOn = true;
+        }
+        yield break;
+    }
+
+    void LoadStatus()
+    {
+        if(g.Player_Level == 0)
+        {
+            g.SaveInit();
+            g.LoadAll();
+        }
+
+    }
+
+    bool PlayerInit()
+    {
+        try
+        {
+            player = Managers.Object.CreateObject<Player>(new Vector3Int(0, 0, 0));
+
+            UI_MainScene.GetImage((int)UI_MainScene.Images.PlayerInfo_Image).sprite = player.GetComponent<Image>().sprite;
+
+            TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2));
+            TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.AbilityPoint_Stamina_Level - 1);
+            TotalPlayer_InnerPower = player.InnerPower + player.InnerPower_growthvalue * (g.AbilityPoint_InnerPower_Level - 1);
+            TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2);
+            TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.AbilityPoint_InnerPower_Level - 1);
+            TotalPlayer_AttackConstant = player.AttackConstant + (g.AbilityPoint_AttackConstant_Level - 1);
+            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f,g.AbilityPoint_AttackMultiplier_Level - 1);
+
+            // 나중에 save 된거 보고 수정 필요
+            CurrentPlayer_Hp = TotalPlayer_Hp;
+            CurrentPlayer_Stamina = TotalPlayer_Stamina;
+            CurrentPlayer_InnerPower = TotalPlayer_InnerPower;
+            CurrentPlayer_AttackPower = TotalPlayer_AttackPower;
+            CurrentPlayer_StaminaRecovery = TotalPlayer_StaminaRecovery;
+            CurrentPlayer_AttackConstant = TotalPlayer_AttackConstant;
+            CurrentPlayer_AttackMultiplier = TotalPlayer_AttackMultiplier;
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+    void StatusUIUpate()
+    {
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerInfo_Name).text = "[" + player.ObjectName.ToString() + "]";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerInfo_Hp).text = CurrentPlayer_Hp.ToString() + " / " + TotalPlayer_Hp.ToString();
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerInfo_InnerPower).text = CurrentPlayer_InnerPower.ToString() + " / " + TotalPlayer_InnerPower.ToString();
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerInfo_Stamina).text = CurrentPlayer_Stamina.ToString() + " / " + TotalPlayer_Stamina.ToString();
+    }
+
+    public override void Clear()
+    {
+
+    }
+}
