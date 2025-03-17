@@ -104,4 +104,20 @@ public static partial class g
         AbilityPoint_Stamina_Level = PlayerPrefs.GetInt("Save_AbilityPoint_Stamina_Level");
         AbilityPoint_InnerPower_Level = PlayerPrefs.GetInt("Save_AbilityPoint_InnerPower_Level");
     }
+
+}
+
+public static class ColorDefinitions
+{
+    public static readonly string Red = "<color=#FF0000>";
+    public static readonly string Green = "<color=#00FF00>";
+    public static readonly string Blue = "<color=#0000FF>";
+    public static readonly string Yellow = "<color=#FFFF00>";
+    public static readonly string Magenta = "<color=#FF00FF>";
+    public static readonly string Cyan = "<color=#00FFFF>";
+    public static readonly string Purple = "<color=#A020F0>";
+    public static readonly string Orange = "<color=#FFA500>";
+    public static readonly string Gray = "<color=#808080>";
+    public static readonly string Gold = "<color=#FFD700>";
+    public static readonly string Reset = "</color>"; // 색상 초기화
 }

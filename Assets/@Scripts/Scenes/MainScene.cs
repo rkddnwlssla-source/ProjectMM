@@ -36,6 +36,7 @@ public class MainScene : BaseScene
     private float TotalPlayer_StaminaRecovery;
     private float TotalPlayer_AttackConstant;
     private float TotalPlayer_AttackMultiplier;
+    private float TotalPlayer_DefensePower;
 
     private float CurrentPlayer_Hp;
     private float CurrentPlayer_Stamina;
@@ -45,6 +46,8 @@ public class MainScene : BaseScene
     private float CurrentPlayer_StaminaRecovery;
     private float CurrentPlayer_AttackConstant;
     private float CurrentPlayer_AttackMultiplier;
+    private float CurrentPlayer_DefensePower;
+
 
     private bool playerInitOK;
 
@@ -62,6 +65,20 @@ public class MainScene : BaseScene
         StoryState2 = 2,
         StoryState3 = 3,
         StoryState4 = 4,
+    }
+    enum MainNaviPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    {
+        Store = 0,
+        Map ,
+        Inventory ,
+        Status ,
+        Training ,
+    }
+
+    enum PopUpHeaderPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    {
+        PlayerStatus = 0,
+        PlayerSkill ,
     }
 
     #region StoryDataStats
@@ -96,6 +113,7 @@ public class MainScene : BaseScene
             UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
         }
         StartCoroutine(StoryLoad());
+        UIInit();
         UIEventBind();
         g.LoadAll();
         LoadStatus();
@@ -441,16 +459,112 @@ public class MainScene : BaseScene
             //textBoxRect.offsetMax = new Vector2(textBoxRect.offsetMax.x, topPadding);
         }
     }
-
+    //초기 Load시 Init
+    void UIInit()
+    {
+        //PopUp 화면 false 상태로
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).AddComponent<PopUpDragClose>();
+    }
     void UIEventBind()
     {
-
+        // Story TextBox 클릭시 다음 대화문 나오게
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel).BindEvent((evt) =>
         {
             StartCoroutine(TextBoxClick());
         });
 
+        // Main Navi 창 PlayerInfo
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerStatusButton).BindEvent((evt) =>
+        {
+            StartCoroutine(MainNaviClick(MainNaviPanelName.Status));
+        });
+        // Main Navi 창 PlayerInfo 
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerStatusButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PopUpHeaderClick(MainNaviPanelName.Status, PopUpHeaderPanelName.PlayerStatus));
+        });
+        // Main Navi 창 PlayerSkill
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusHeaderPanel).BindEvent((evt) =>
+        {
+            StartCoroutine(PopUpHeaderClick(MainNaviPanelName.Status, PopUpHeaderPanelName.PlayerSkill));
+        });
+
+
     }
+
+    IEnumerator MainNaviClick(MainNaviPanelName mainNaviPanelName)
+    {
+
+        //PopUp 화면 오픈
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
+
+        switch (mainNaviPanelName)
+        {
+            case MainNaviPanelName.Status:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(true);
+                StartCoroutine(PlayerStatusPanelSet());
+                break;
+            default:
+                break;
+        }
+        yield break;
+    }
+
+    IEnumerator PopUpHeaderClick(MainNaviPanelName mainNaviPanelName, PopUpHeaderPanelName popUpHeaderPanelName)
+    {
+
+        //PopUp 화면 오픈
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
+
+        switch (mainNaviPanelName)
+        {
+            case MainNaviPanelName.Status:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(true);
+                StartCoroutine(PlayerStatusPanelSet());
+                break;
+            default:
+                break;
+        }
+
+        
+
+        yield break;
+    }
+
+
+    IEnumerator PlayerStatusPanelSet()
+    {
+
+        //PopUp 화면 오픈
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
+       
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailNameText).text =
+            ColorDefinitions.Red + "전투력" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + "내공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + "외공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Green + "체력" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Green + "기력" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + "공격력" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + "방어력" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + "치명타 확률 증가" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + "치명타 피해량" + ColorDefinitions.Reset + "\r\n\r\n";
+
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
+            ColorDefinitions.Red + "2222" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + $"{g.AbilityPoint_Stamina_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + $"{g.AbilityPoint_InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Green + $"{TotalPlayer_Hp}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Green + $"{TotalPlayer_InnerPower}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + $"{CurrentPlayer_AttackPower}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + $"{0}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + $"{0}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Magenta + $"{0}" + ColorDefinitions.Reset + "\r\n\r\n";
+        yield break;
+    }
+
     IEnumerator TextBoxClick()
     {
         if (isStoryTyping)
@@ -462,13 +576,15 @@ public class MainScene : BaseScene
 
     void LoadStatus()
     {
-        if(g.Player_Level == 0)
+        if (g.Player_Level == 0)
         {
             g.SaveInit();
             g.LoadAll();
         }
 
     }
+
+
 
     bool PlayerInit()
     {
@@ -484,7 +600,7 @@ public class MainScene : BaseScene
             TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2);
             TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.AbilityPoint_InnerPower_Level - 1);
             TotalPlayer_AttackConstant = player.AttackConstant + (g.AbilityPoint_AttackConstant_Level - 1);
-            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f,g.AbilityPoint_AttackMultiplier_Level - 1);
+            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AbilityPoint_AttackMultiplier_Level - 1);
 
             // 나중에 save 된거 보고 수정 필요
             CurrentPlayer_Hp = TotalPlayer_Hp;

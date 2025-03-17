@@ -18,6 +18,11 @@ public class UI_MainScene : UI_Scene
         SelectPanel2,
         SelectPanel3,
         StoryContentBox,
+        PopUpPanel,
+        PlayerStatusPanel,
+        MainNavi_PlayerStatusButton,
+        PlayerStatusHeaderPanel,
+        PlayerSkillHeaderPanel,
     }
 
     public enum Images
@@ -39,6 +44,9 @@ public class UI_MainScene : UI_Scene
         PlayerInfo_Hp,
         PlayerInfo_InnerPower,
         PlayerInfo_Stamina,
+        PlayerStatusLevelText,
+        PlayerStatusDetailNameText,
+        PlayerStatusDetailText,
     }
 
     public override bool Init()
