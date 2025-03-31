@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class TitleScene : BaseScene
 {
+	UI_TitleScene UI_TitleScene;
 	public override bool Init()
 	{
 		if (base.Init() == false)

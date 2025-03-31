@@ -29,7 +29,7 @@ public class Skill : BaseObject
         None = 0,
         Hp,
         Stamina,
-        InnerPower,
+        //InnerPower,   내공 안씀
     }
     public string Name;                                 // 스킬이름
     public float Level;                                 // 스킬레벨
@@ -41,6 +41,7 @@ public class Skill : BaseObject
     public RequiredResources[] RequiredParameter;       // 필요한 재화 파라미터 종류
     public float AttackCount;                           // 스킬 공격 횟수
     public int Skill_ID;                                // 스킬 ID, 분류용
+    public int SkillGrade;                              // 스킬 등급
 
 
 

@@ -57,10 +57,10 @@ MonoBehaviour:
   AttackConstant: 100
   RequiredResourcesAmount:
   - 10
-  - 10
-  RequiredParameter: 0200000003000000
+  RequiredParameter: 02000000
   AttackCount: 1
   Skill_ID: 10
+  SkillGrade: 1
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0

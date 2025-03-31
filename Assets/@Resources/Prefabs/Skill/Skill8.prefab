@@ -57,10 +57,10 @@ MonoBehaviour:
   AttackConstant: 88
   RequiredResourcesAmount:
   - 8
-  - 8
-  RequiredParameter: 0200000003000000
+  RequiredParameter: 02000000
   AttackCount: 1
   Skill_ID: 8
+  SkillGrade: 1
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0

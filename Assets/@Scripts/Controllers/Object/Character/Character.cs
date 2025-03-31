@@ -27,8 +27,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     [SerializeField] private string objectName;         //게임내에서 표시될 이름
     [SerializeField] private float hp;
     [SerializeField] private float stamina;
-    [SerializeField] private float innerPower;
-    [SerializeField] private float staminaRecovery;
+    [SerializeField] private float staminaRecovery;     // 스테미나 자연 회복량인데, 일회성으로 바뀔듯
     [SerializeField] private float attackPower;
     [SerializeField] private float defense;
     [SerializeField] private float attackConstant;
@@ -37,15 +36,16 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     [SerializeField] private float critDamageRate;
     [SerializeField] private float hp_growthvalue;
     [SerializeField] private float stamina_growthvalue;
-    [SerializeField] private float innerPower_growthvalue;
     [SerializeField] private float staminaRecovery_growthvalue;
     [SerializeField] private float attackPower_growthvalue;
     [SerializeField] private float defense_growthvalue;
+    
+    //[SerializeField] private float innerPower;        // 내공 안쓰고 Stamina => 에너지만 사용
+    //[SerializeField] private float innerPower_growthvalue;
 
     public string ObjectName { get => objectName; set => objectName = value; }
     public float Hp { get => hp; set => hp = value; }
     public float Stamina { get => stamina; set => stamina = value; }
-    public float InnerPower { get => innerPower; set => innerPower = value; }
     public float StaminaRecovery { get => staminaRecovery; set => staminaRecovery = value; }
     public float AttackPower { get => attackPower; set => attackPower = value; }
     public float Defense { get => defense; set => defense = value; }
@@ -53,12 +53,16 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     public float DefenseConstant { get => defenseConstant; set => defenseConstant = value; }
     public float Hp_growthvalue { get => hp_growthvalue; set => hp_growthvalue = value; }
     public float Stamina_growthvalue { get => stamina_growthvalue; set => stamina_growthvalue = value; }
-    public float InnerPower_growthvalue { get => innerPower_growthvalue; set => innerPower_growthvalue = value; }
     public float StaminaRecovery_growthvalue { get => staminaRecovery_growthvalue; set => staminaRecovery_growthvalue = value; }
     public float AttackPower_growthvalue { get => attackPower_growthvalue; set => attackPower_growthvalue = value; }
     public float Defense_growthvalue { get => defense_growthvalue; set => defense_growthvalue = value; }
     public float CritRate { get => critRate; set => critRate = value; }
     public float CritDamageRate { get => critDamageRate; set => critDamageRate = value; }
+    
+    //public float InnerPower { get => innerPower; set => innerPower = value; }
+    //public float InnerPower_growthvalue { get => innerPower_growthvalue; set => innerPower_growthvalue = value; }
+   
+    
     //public float Hp { get; set; }                   // 체력
     //public float Power { get; set; }                // 공력
     //public float Stamina { get; set; }              // 기력 (STAMINA)

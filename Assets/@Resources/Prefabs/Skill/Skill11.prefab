@@ -56,11 +56,11 @@ MonoBehaviour:
   AttackMultiplier: 1.22
   AttackConstant: 100
   RequiredResourcesAmount:
-  - 100
-  - 100
-  RequiredParameter: 0200000003000000
+  - 11
+  RequiredParameter: 02000000
   AttackCount: 1
   Skill_ID: 11
+  SkillGrade: 1
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0

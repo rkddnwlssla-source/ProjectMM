@@ -53,17 +53,15 @@ MonoBehaviour:
   objectName: "\uB0AD\uB9CC\uAC80\uAC1D"
   hp: 500
   stamina: 170
-  innerPower: 400
   staminaRecovery: 25
   attackPower: 15
   defense: 10
   attackConstant: 30
   defenseConstant: 100
-  critRate: 0
-  critDamageRate: 0
+  critRate: 10
+  critDamageRate: 150
   hp_growthvalue: 1.1
   stamina_growthvalue: 10
-  innerPower_growthvalue: 40
   staminaRecovery_growthvalue: 5
   attackPower_growthvalue: 5
   defense_growthvalue: 5

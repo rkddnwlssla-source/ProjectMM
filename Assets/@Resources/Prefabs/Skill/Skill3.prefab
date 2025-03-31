@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4050454713418565044}
   - component: {fileID: 8130593307434318261}
   - component: {fileID: 4641907250872265861}
+  - component: {fileID: -1427260046287762148}
   m_Layer: 0
   m_Name: Skill3
   m_TagString: Untagged
@@ -54,13 +55,13 @@ MonoBehaviour:
   Level: 1
   PowerIncrease: 5
   AttackMultiplier: 1.22
-  AttackConstant: 100
+  AttackConstant: 80
   RequiredResourcesAmount:
   - 3
-  - 3
-  RequiredParameter: 0200000003000000
-  AttackCount: 1
+  RequiredParameter: 02000000
+  AttackCount: 2
   Skill_ID: 3
+  SkillGrade: 3
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -99,3 +100,24 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!95 &-1427260046287762148
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3480329230061921637}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9352212c9d33357429537471657bf04a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

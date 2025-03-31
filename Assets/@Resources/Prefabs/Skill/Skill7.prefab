@@ -50,17 +50,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eab5b7cfcfc68214c95d2c9efe5b0fbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Name: "\uC2A4\uD0AC57"
+  Name: "\uC2A4\uD0AC7"
   Level: 1
   PowerIncrease: 5
   AttackMultiplier: 1.22
   AttackConstant: 77
   RequiredResourcesAmount:
   - 7
-  - 7
-  RequiredParameter: 0200000003000000
+  RequiredParameter: 02000000
   AttackCount: 1
   Skill_ID: 7
+  SkillGrade: 1
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0

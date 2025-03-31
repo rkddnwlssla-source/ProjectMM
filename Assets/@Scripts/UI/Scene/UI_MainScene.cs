@@ -19,10 +19,33 @@ public class UI_MainScene : UI_Scene
         SelectPanel3,
         StoryContentBox,
         PopUpPanel,
-        PlayerStatusPanel,
+        PlayerStatusPanel,              //Main Navi Status 기본 Base
+        PlayerStatusTabPagePanel,
         MainNavi_PlayerStatusButton,
         PlayerStatusHeaderPanel,
         PlayerSkillHeaderPanel,
+        PlayerStatusBasePanel,          //Sub Navi 정보 기본 Base
+        PlayerSkillBasePanel,           //Sub Navi 스킬 기본 Base
+        PlayerStatusHeaderSelectButton,
+        PlayerSkillHeaderSelectButton,
+
+        //Skill
+        PlayerSkillContent1_1,
+        PlayerSkillContent2_1,
+        PlayerSkillContent2_2,
+        PlayerSkillContent2_3,
+        PlayerSkillContent2_4,
+        PlayerSkillContent2_5,
+        PlayerSkillContent2_6,
+        PlayerSkillContent3_1,
+        PlayerSkillContent3_2,
+        PlayerSkillContent3_3,
+        PlayerSkillContent4_1,
+        PlayerSkillContent4_2,
+        PlayerSkillContent4_3,
+        PlayerSkillContent4_4,
+
+
     }
 
     public enum Images
@@ -47,6 +70,20 @@ public class UI_MainScene : UI_Scene
         PlayerStatusLevelText,
         PlayerStatusDetailNameText,
         PlayerStatusDetailText,
+        PlayerSkillContentText1_1,
+        PlayerSkillContentText2_1,
+        PlayerSkillContentText2_2,
+        PlayerSkillContentText2_3,
+        PlayerSkillContentText2_4,
+        PlayerSkillContentText2_5,
+        PlayerSkillContentText2_6,
+        PlayerSkillContentText3_1,
+        PlayerSkillContentText3_2,
+        PlayerSkillContentText3_3,
+        PlayerSkillContentText4_1,
+        PlayerSkillContentText4_2,
+        PlayerSkillContentText4_3,
+        PlayerSkillContentText4_4,
     }
 
     public override bool Init()
