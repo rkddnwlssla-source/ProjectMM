@@ -17,6 +17,7 @@ public class UI_TitleScene : UI_Scene
     private int totalPoints;        // Simulation point
     private int PointsUsed;
     private int remainingPoints;
+
     // Simulation Player 설정
     private Dictionary<PlayerStatLevelType, int> PlayerStatusDict = new Dictionary<PlayerStatLevelType, int>();
     Enemy enemyTemp;
@@ -258,7 +259,7 @@ public class UI_TitleScene : UI_Scene
         // 새로운 게임 시작 눌렀을때
         GetObject((int)GameObjects.SelectNewGamePanel).BindEvent((evt) =>
         {
-
+            g.NewGame = true;
             Debug.Log("ChangeScene");
             Managers.Scene.LoadScene(EScene.MainScene);
             //Managers.Scene.LoadScene(EScene.BattleScene);

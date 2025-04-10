@@ -88,6 +88,9 @@ public static partial class g
     public static int TotalInnerPower_LevelEXP;                         // 총 얻은 외공 경험치
     public static int TotalExternalPower_LevelEXP;                      // 총 얻은 외공 경험치
 
+    public static bool NewGame;                                         // 새로운 게임 시작시
+
+
 
     // 초기 저장?
     public static void SaveInit()
@@ -128,6 +131,7 @@ public static partial class g
             { RealmTypes.PeakMaster, "절정" },
             { RealmTypes.GrandMaster, "초절정" }
         };
+        g.TrainingDayLeft = 40;
 
         PlayerPrefs.Save();     // 윈도우나 기기에 직접저장
     }
@@ -165,34 +169,11 @@ public static partial class g
         AttackMultiplier_Level = PlayerPrefs.GetInt("Save_AttackMultiplier_Level");
         ExternalPower_Level = PlayerPrefs.GetInt("Save_ExternalPower_Level");
         InnerPower_Level = PlayerPrefs.GetInt("Save_InnerPower_Level");
-
-
-        //임시로 처리
-        g.InnerPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
-        g.ExternalPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
-        g.NextRealmLevel_RequiredPower = new int[] { 5, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
-        g.NextRealmLevel_RequiredFragmentEnlightenment = new int[] { 15, 120, 500, 4000 };
-        g.InnerPower_Level = 1;
-        g.ExternalPower_Level = 1;
-        g.AttackConstant_Level = 1;
-        g.AttackMultiplier_Level = 1;
-        g.CurrentInnerPower_LevelEXP = 5;
-        g.CurrentExternalPower_LevelEXP = 5;
-        g.PlayerRealm = RealmTypes.Third_rateExpert;
-        g.CurrnetFragmentEnlightenment = 3;
-        g.RealmNameDict = new()
-        {
-            { RealmTypes.Third_rateExpert, "삼류" },
-            { RealmTypes.Second_rateExpert, "이류" },
-            { RealmTypes.First_rateExpert, "일류" },
-            { RealmTypes.PeakMaster, "절정" },
-            { RealmTypes.GrandMaster, "초절정" }
-        };
     }
 
 }
 
-public static class ColorDefinitions
+public static class ColorDefine
 {
     public static readonly string Red = "<color=#FF0000>";
     public static readonly string Green = "<color=#00FF00>";
@@ -204,5 +185,54 @@ public static class ColorDefinitions
     public static readonly string Orange = "<color=#FFA500>";
     public static readonly string Gray = "<color=#808080>";
     public static readonly string Gold = "<color=#FFD700>";
-    public static readonly string Reset = "</color>"; // 색상 초기화
+    public static readonly string AliceBlue = "<color=#F0F8FF>";
+    public static readonly string AntiqueWhite = "<color=#FAEBD7>";
+    public static readonly string Aqua = "<color=#00FFFF>";
+    public static readonly string Aquamarine = "<color=#7FFFD4>";
+    public static readonly string Azure = "<color=#F0FFFF>";
+    public static readonly string Beige = "<color=#F5F5DC>";
+    public static readonly string Bisque = "<color=#FFE4C4>";
+    public static readonly string BlanchedAlmond = "<color=#FFEBCD>";
+    public static readonly string BlueViolet = "<color=#8A2BE2>";
+    public static readonly string Brown = "<color=#A52A2A>";
+    public static readonly string BurlyWood = "<color=#DEB887>";
+    public static readonly string CadetBlue = "<color=#5F9EA0>";
+    public static readonly string Chartreuse = "<color=#7FFF00>";
+    public static readonly string Chocolate = "<color=#D2691E>";
+    public static readonly string Coral = "<color=#FF7F50>";
+    public static readonly string CornflowerBlue = "<color=#6495ED>";
+    public static readonly string Cornsilk = "<color=#FFF8DC>";
+    public static readonly string Crimson = "<color=#DC143C>";
+    public static readonly string DarkBlue = "<color=#00008B>";
+    public static readonly string DarkCyan = "<color=#008B8B>";
+    public static readonly string DarkGoldenRod = "<color=#B8860B>";
+    public static readonly string DarkGray = "<color=#A9A9A9>";
+    public static readonly string DarkGreen = "<color=#006400>";
+    public static readonly string DarkKhaki = "<color=#BDB76B>";
+    public static readonly string DarkMagenta = "<color=#8B008B>";
+    public static readonly string DarkOliveGreen = "<color=#556B2F>";
+    public static readonly string DarkOrange = "<color=#FF8C00>";
+    public static readonly string DarkOrchid = "<color=#9932CC>";
+    public static readonly string DarkRed = "<color=#8B0000>";
+    public static readonly string DarkSalmon = "<color=#E9967A>";
+    public static readonly string DarkSeaGreen = "<color=#8FBC8F>";
+    public static readonly string DarkSlateBlue = "<color=#483D8B>";
+    public static readonly string DarkSlateGray = "<color=#2F4F4F>";
+    public static readonly string DarkTurquoise = "<color=#00CED1>";
+    public static readonly string DarkViolet = "<color=#9400D3>";
+    public static readonly string DeepPink = "<color=#FF1493>";
+    public static readonly string DeepSkyBlue = "<color=#00BFFF>";
+    public static readonly string DimGray = "<color=#696969>";
+    public static readonly string DodgerBlue = "<color=#1E90FF>";
+    public static readonly string FireBrick = "<color=#B22222>";
+    public static readonly string FloralWhite = "<color=#FFFAF0>";
+    public static readonly string ForestGreen = "<color=#228B22>";
+    public static readonly string Gainsboro = "<color=#DCDCDC>";
+    public static readonly string GhostWhite = "<color=#F8F8FF>";
+    public static readonly string GoldenRod = "<color=#DAA520>";
+    public static readonly string GreenYellow = "<color=#ADFF2F>";
+    public static readonly string HoneyDew = "<color=#F0FFF0>";
+    public static readonly string HotPink = "<color=#FF69B4>";
+    public static readonly string IndianRed = "<color=#CD5C5C>";
+    public static readonly string Reset = "</color>";
 }

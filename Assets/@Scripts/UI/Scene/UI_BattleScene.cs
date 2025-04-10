@@ -48,7 +48,7 @@ public class UI_BattleScene : UI_Scene
         //EnemyDamagedText,                 //  Damage 발생 Text , enemy가 피격시 발생
         PlayerHpText,                       //  플레이어 체력 숫자 표기
         EnemyHpText,                        //  적 체력 숫자 표기
-        PlayerInnerPowerText,               //  플레이어 내공 숫자 표기
+        //PlayerInnerPowerText,               //  플레이어 내공 숫자 표기
         PlayerStaminaText,                  //  플레이어 기력 숫자 표기
 
     }
@@ -79,8 +79,8 @@ public class UI_BattleScene : UI_Scene
         BindObjects(typeof(GameObjects));
         BindImages(typeof(Images));
         BindTexts(typeof(Texts));
-        BindSliders(typeof(Sliders));
-        BindButtons(typeof(Buttons));
+        //BindSliders(typeof(Sliders));
+        //BindButtons(typeof(Buttons));
 
         //GetObject((int)GameObjects.StartImage).BindEvent((evt) =>
         //{

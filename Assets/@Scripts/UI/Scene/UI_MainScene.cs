@@ -46,7 +46,6 @@ public class UI_MainScene : UI_Scene
         PlayerPowerTrainingHeaderButton,
         PlayerSkillTrainingHeaderButton,
         PlayerRealmTrainingBasePanel,          //Sub Navi 경지 수련 기본 Base
-        PlayerPowerTrainingBasePanel,          //Sub Navi 공력 수련 기본 Base
         PlayerSkillTrainingBasePanel,          //Sub Navi 스킬 수련 기본 Base
         RealmTrainingInnerPowerLevelText,
         RealmTrainingExternalPowerLevelText,
@@ -66,6 +65,23 @@ public class UI_MainScene : UI_Scene
         RealmTrainingRealmDisplayText3,
         RealmTrainingRealmDisplayText4,
         RealmTrainingRequirementsFragmentofEnlightenmentText, //깨달음의 단편 보유량 Text
+
+        //PowerTraining
+        PlayerTrainingPowerTrainTabPagePanel,               // 하단 수련 선택바
+        PlayerPowerTrainingInnerPowerTrainHeaderButton,
+        PlayerPowerTrainingExternalPowerTrainHeaderButton,
+        PlayerPowerTrainingInnerPowerBasePanel1,
+        PlayerPowerTrainingInnerPowerBasePanel2,
+        PlayerPowerTrainingExternalPowerBasePanel1,
+        PlayerPowerTrainingExternalPowerBasePanel2,
+        PowerTrainingInnerPowerLevelSlider,
+        PowerTrainingInnerPowerNextRealmPanel1,
+        PowerTrainingInnerPowerNextRealmPanel2,
+        PowerTrainingInnerPowerNextRealmPanel3,
+        PowerTrainingExternalPowerLevelSlider,
+        PowerTrainingExternalPowerNextRealmPanel1,
+        PowerTrainingExternalPowerNextRealmPanel2,
+        PowerTrainingExternalPowerNextRealmPanel3,
 
         //Skill
         PlayerSkillContent1_1,
@@ -137,6 +153,12 @@ public class UI_MainScene : UI_Scene
         RealmTrainingRealmDisplayText3,
         RealmTrainingRealmDisplayText4,
         RealmTrainingRequirementsFragmentofEnlightenmentText, //깨달음의 단편 보유량 Text
+        PowerTrainingInnerPowerLevelText,
+        PowerTrainingInnerPowerNormalTrainEXPIncreaseText,
+        PowerTrainingInnerPowerRiskTrainEXPIncreaseText,
+        PowerTrainingExternalPowerLevelText,
+        PowerTrainingExternalPowerNormalTrainEXPIncreaseText,
+        PowerTrainingExternalPowerRiskTrainEXPIncreaseText,
     }
 
     public override bool Init()

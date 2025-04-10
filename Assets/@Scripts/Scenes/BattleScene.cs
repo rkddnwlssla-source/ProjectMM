@@ -1086,6 +1086,14 @@ public class BattleScene : BaseScene
     IEnumerator EndBattleScene()
     {
         yield return new WaitForSeconds(1f);
+
+        if (g.Simulation_Battle)
+        {
+            g.Simulation_Battle = false;
+            Managers.Scene.LoadScene(EScene.TitleScene);
+            yield break;
+        }
+
         if (Managers.Game.BattleComplete)
         {
             //승리
