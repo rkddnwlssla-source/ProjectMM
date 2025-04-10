@@ -77,10 +77,16 @@ public class MainScene : BaseScene
         Training,
     }
 
-    enum PopUp_Status_HeaderPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    enum PopUp_Status_HeaderPanelName
     {
         PlayerStatus = 0,
         PlayerSkill,
+    }
+    enum PopUp_Training_HeaderPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    {
+        PlayerRealmTraining = 0,    // 경지 수련
+        PlayerPowerTraining,        // 공력 수련
+        PlayerSkillTraining,        // 스킬 수련
     }
 
     #region StoryDataStats
@@ -467,6 +473,7 @@ public class MainScene : BaseScene
         //PopUp 화면 false 상태로
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).AddComponent<PopUpDragClose>();
     }
     void UIEventBind()
@@ -482,15 +489,37 @@ public class MainScene : BaseScene
         {
             StartCoroutine(MainNaviClick(MainNaviPanelName.Status));
         });
-        // Main Navi 창 PlayerInfo 
+
+        // Main Navi 창 Training
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).BindEvent((evt) =>
+        {
+            StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
+        });
+
+        // Popup status 창 PlayerInfo 
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusHeaderSelectButton).BindEvent((evt) =>
         {
             StartCoroutine(PopUp_Status_HeaderClick(PopUp_Status_HeaderPanelName.PlayerStatus));
         });
-        // Main Navi 창 PlayerSkill
+        // Popup status 창  PlayerSkill
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillHeaderSelectButton).BindEvent((evt) =>
         {
             StartCoroutine(PopUp_Status_HeaderClick(PopUp_Status_HeaderPanelName.PlayerSkill));
+        });
+        // Popup Training 창  Realm
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingHeaderButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerRealmTraining));
+        });
+        // Popup Training 창  Power
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingHeaderButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerPowerTraining));
+        });
+        // Popup Training 창  Skill
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingHeaderButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerSkillTraining));
         });
 
         InitSkills();
@@ -597,11 +626,29 @@ public class MainScene : BaseScene
         {
             case MainNaviPanelName.Status:
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(true);
+                //Status
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(true);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusBasePanel).SetActive(true);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillBasePanel).SetActive(false);
+                //다른팝업
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
                 StartCoroutine(PlayerStatusPanelSet());
                 break;
+
+            case MainNaviPanelName.Training:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(true);
+                //Training
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingDayLeftPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingTabPagePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingBasePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingBasePanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(false);
+
+                //다른 팝업
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+                StartCoroutine(PlayerRealmTrainingPanelSet());
+                break;
+
             default:
                 break;
         }
@@ -637,6 +684,46 @@ public class MainScene : BaseScene
         yield break;
     }
 
+    IEnumerator PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName popUpHeaderPanelName)
+    {
+
+        //PopUp 화면 오픈
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
+
+        switch (popUpHeaderPanelName)
+        {
+            case PopUp_Training_HeaderPanelName.PlayerRealmTraining:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingBasePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingBasePanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(false);
+                StartCoroutine(PlayerRealmTrainingPanelSet());
+                break;
+            case PopUp_Training_HeaderPanelName.PlayerPowerTraining:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingBasePanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingBasePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(false);
+                StartCoroutine(PlayerRealmTrainingPanelSet());
+                break;
+            case PopUp_Training_HeaderPanelName.PlayerSkillTraining:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingBasePanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingBasePanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(true);
+                StartCoroutine(PlayerRealmTrainingPanelSet());
+                break;
+            default:
+                break;
+        }
+
+
+
+        yield break;
+    }
 
     IEnumerator PlayerStatusPanelSet()
     {
@@ -655,8 +742,8 @@ public class MainScene : BaseScene
 
         UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
             ColorDefinitions.Red + "9999" + ColorDefinitions.Reset + "\r\n\r\n" +
-            ColorDefinitions.Cyan + $"{g.AbilityPoint_Stamina_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
-            ColorDefinitions.Cyan + $"{g.AbilityPoint_InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + $"{g.ExternalPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+            ColorDefinitions.Cyan + $"{g.InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
             ColorDefinitions.Green + $"{TotalPlayer_Hp}" + ColorDefinitions.Reset + "\r\n\r\n" +
             ColorDefinitions.Green + $"{TotalPlayer_Stamina}" + ColorDefinitions.Reset + "\r\n\r\n" +
             ColorDefinitions.Magenta + $"{CurrentPlayer_AttackPower}" + ColorDefinitions.Reset + "\r\n\r\n" +
@@ -685,7 +772,65 @@ public class MainScene : BaseScene
 
         //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
         //    ColorDefinitions.Red + "9999" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_Stamina_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_ExternalPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Green + $"{TotalPlayer_Hp}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Green + $"{TotalPlayer_Stamina}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + $"{CurrentPlayer_AttackPower}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + $"{CurrentPlayer_DefensePower}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + $"{CurrentPlayer_Critical}" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + $"{CurrentPlayer_CritDamageRate}" + ColorDefinitions.Reset + "\r\n\r\n";
+        yield break;
+    }
+    IEnumerator PlayerRealmTrainingPanelSet()
+    {
+        //남은 수련기간
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerTrainingDayLeftText).text = $"<color=purple>남은 수련 기간 : [{g.TrainingDayLeft}]</color>";
+
+        // 내공 외공 레벨
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingInnerPowerLevelText).text = $"<color=white>LV. [{g.InnerPower_Level}]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingExternalPowerLevelText).text = $"<color=white>LV. [{g.ExternalPower_Level}]</color>";
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingInnerPowerLevelSlider).GetComponent<Slider>().value = g.CurrentInnerPower_LevelEXP / g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1];
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingExternalPowerLevelSlider).GetComponent<Slider>().value = g.CurrentExternalPower_LevelEXP / g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1];
+
+        // 경지
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingCurrentRealmText).text = $"<color=black>[{g.PlayerRealm}]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingNextRealmText).text = $"<color=black>[{(RealmTypes)((int)g.PlayerRealm) + 1}]</color>";
+
+        // 경지 상승조건
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText1).text = $"<color=black>[공력합 </color>" 
+            +$"<color=red>{g.NextRealmLevel_RequiredPower[(int)g.PlayerRealm]}</color>"+ $"<color=black> 이상]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText2).text = $"<color=red>[깨달음의 단편 </color>"
+            + $"<color=red>{g.NextRealmLevel_RequiredFragmentEnlightenment[(int)g.PlayerRealm]}</color>" + $"<color=black> 이상]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText3).text = $"<color=red>[???]</color>";
+
+        // 현재 경지, 다음 경지
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText1).text = $"<color=green>{g.RealmNameDict[g.PlayerRealm]}</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText2).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 1]}</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText3).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 2]}</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText4).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 3]}</color>";
+
+        // 경지 상승 & 깨달음 파편 갯수
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRequirementsFragmentofEnlightenmentText).text = $"<color=Black>깨달음의 단편 보유량 : [{g.CurrnetFragmentEnlightenment}]</color>";
+
+ 
+
+        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
+
+        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailNameText).text =
+        //    ColorDefinitions.Red + "전투력" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Cyan + "내공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Cyan + "외공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Green + "체력" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Green + "기력" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + "공격력" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + "방어력" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + "치명타 확률 증가" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Magenta + "치명타 피해량" + ColorDefinitions.Reset + "\r\n\r\n";
+
+        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
+        //    ColorDefinitions.Red + "9999" + ColorDefinitions.Reset + "\r\n\r\n" +
+        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_ExternalPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
         //    ColorDefinitions.Cyan + $"{g.AbilityPoint_InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
         //    ColorDefinitions.Green + $"{TotalPlayer_Hp}" + ColorDefinitions.Reset + "\r\n\r\n" +
         //    ColorDefinitions.Green + $"{TotalPlayer_Stamina}" + ColorDefinitions.Reset + "\r\n\r\n" +
@@ -725,12 +870,12 @@ public class MainScene : BaseScene
 
             UI_MainScene.GetImage((int)UI_MainScene.Images.PlayerInfo_Image).sprite = player.GetComponent<Image>().sprite;
 
-            TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2));
-            TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.AbilityPoint_Stamina_Level - 1);
-            TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2);
-            TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.AbilityPoint_InnerPower_Level - 1);
-            TotalPlayer_AttackConstant = player.AttackConstant + (g.AbilityPoint_AttackConstant_Level - 1);
-            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AbilityPoint_AttackMultiplier_Level - 1);
+            TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2));
+            TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.ExternalPower_Level - 1);
+            TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.InnerPower_Level + g.ExternalPower_Level - 2);
+            TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.InnerPower_Level - 1);
+            TotalPlayer_AttackConstant = player.AttackConstant + (g.AttackConstant_Level - 1);
+            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AttackMultiplier_Level - 1);
             TotalPlayer_Critical = player.CritRate;
             TotalPlayer_CritDamageRate = player.CritDamageRate;
             TotalPlayer_DefensePower = player.Defense;

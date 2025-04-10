@@ -18,16 +18,54 @@ public class UI_MainScene : UI_Scene
         SelectPanel2,
         SelectPanel3,
         StoryContentBox,
+        RealmTrainingInnerPowerLevelSlider,
+        RealmTrainingExternalPowerLevelSlider,
+
+
+        //Popup
+
+        //Status
         PopUpPanel,
-        PlayerStatusPanel,              //Main Navi Status 기본 Base
-        PlayerStatusTabPagePanel,
         MainNavi_PlayerStatusButton,
+        MainNavi_PlayerTrainingButton,
+        PlayerStatusPanel,                     //Main Navi Status 기본 Base
+        PlayerStatusTabPagePanel,
         PlayerStatusHeaderPanel,
         PlayerSkillHeaderPanel,
-        PlayerStatusBasePanel,          //Sub Navi 정보 기본 Base
-        PlayerSkillBasePanel,           //Sub Navi 스킬 기본 Base
+        PlayerStatusBasePanel,                 //Sub Navi 정보 상태 기본 Base
+        PlayerSkillBasePanel,                  //Sub Navi 스킬 상태 기본 Base
         PlayerStatusHeaderSelectButton,
         PlayerSkillHeaderSelectButton,
+
+        //Training
+        PlayerTrainingPanel,
+        PlayerTrainingDayLeftPanel,
+        PlayerTrainingDayLeftText,
+        PlayerTrainingTabPagePanel,
+        PlayerRealmTrainingHeaderButton,
+        PlayerPowerTrainingHeaderButton,
+        PlayerSkillTrainingHeaderButton,
+        PlayerRealmTrainingBasePanel,          //Sub Navi 경지 수련 기본 Base
+        PlayerPowerTrainingBasePanel,          //Sub Navi 공력 수련 기본 Base
+        PlayerSkillTrainingBasePanel,          //Sub Navi 스킬 수련 기본 Base
+        RealmTrainingInnerPowerLevelText,
+        RealmTrainingExternalPowerLevelText,
+        RealmTrainingCurrentRealmText,
+        RealmTrainingNextRealmText,
+        RealmTraininRequirementsNextRealmText1,
+        RealmTraininRequirementsNextRealmText2,
+        RealmTraininRequirementsNextRealmText3,
+        RealmTrainingNextRealmPanel,
+        RealmTrainingNextRealmButton,
+        RealmTrainingRealmDisplayPanel1,
+        RealmTrainingRealmDisplayPanel2,
+        RealmTrainingRealmDisplayPanel3,
+        RealmTrainingRealmDisplayPanel4,
+        RealmTrainingRealmDisplayText1,
+        RealmTrainingRealmDisplayText2,
+        RealmTrainingRealmDisplayText3,
+        RealmTrainingRealmDisplayText4,
+        RealmTrainingRequirementsFragmentofEnlightenmentText, //깨달음의 단편 보유량 Text
 
         //Skill
         PlayerSkillContent1_1,
@@ -84,6 +122,21 @@ public class UI_MainScene : UI_Scene
         PlayerSkillContentText4_2,
         PlayerSkillContentText4_3,
         PlayerSkillContentText4_4,
+
+        //Training
+        PlayerTrainingDayLeftText,
+        RealmTrainingInnerPowerLevelText,
+        RealmTrainingExternalPowerLevelText,
+        RealmTrainingCurrentRealmText,
+        RealmTrainingNextRealmText,
+        RealmTraininRequirementsNextRealmText1,
+        RealmTraininRequirementsNextRealmText2,
+        RealmTraininRequirementsNextRealmText3,
+        RealmTrainingRealmDisplayText1,
+        RealmTrainingRealmDisplayText2,
+        RealmTrainingRealmDisplayText3,
+        RealmTrainingRealmDisplayText4,
+        RealmTrainingRequirementsFragmentofEnlightenmentText, //깨달음의 단편 보유량 Text
     }
 
     public override bool Init()

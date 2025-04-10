@@ -197,7 +197,14 @@ public static class Define
         //StandardHp,              // 표준 체력 (STANDARD_HP)
         //CombatPower               // 전투력 (COMBAT_POWER)
     }
-
+    public enum RealmTypes  // 경지 명칭
+    {
+        Third_rateExpert = 0,       // 삼류
+        Second_rateExpert,          // 이류
+        First_rateExpert,           // 일류
+        PeakMaster,                 // 절정 
+        GrandMaster                 // 초절정
+    }
     public const int MAIN_STORY_STARTID = 10001;    // Story시작 TemplateID
     public const int MAIN_STORY_ENDID = 10083;  // StoryEnd TemplateID
     public const int SUB_STORY_ID = 20000;

@@ -228,18 +228,18 @@ public class BattleScene : BaseScene
         //시뮬레이션으로 시작했으면
         if (g.Simulation_Battle)
         {
-            g.AbilityPoint_Stamina_Level = g.Simulation_Player_Stamina_Level;
-            g.AbilityPoint_InnerPower_Level = g.Simulation_Player_InnerPower_Level;
-            g.AbilityPoint_AttackConstant_Level = g.Simulation_Player_AttackConstant_Level;
-            g.AbilityPoint_AttackMultiplier_Level = g.Simulation_Player_AttackMultiplier_Level;
+            g.ExternalPower_Level = g.Simulation_Player_Stamina_Level;
+            g.InnerPower_Level = g.Simulation_Player_InnerPower_Level;
+            g.AttackConstant_Level = g.Simulation_Player_AttackConstant_Level;
+            g.AttackMultiplier_Level = g.Simulation_Player_AttackMultiplier_Level;
         }
 
-        TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2));
-        TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.AbilityPoint_Stamina_Level - 1);
-        TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.AbilityPoint_InnerPower_Level + g.AbilityPoint_Stamina_Level - 2);
-        TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.AbilityPoint_InnerPower_Level - 1);
-        TotalPlayer_AttackConstant = player.AttackConstant + (g.AbilityPoint_AttackConstant_Level - 1);
-        TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AbilityPoint_AttackMultiplier_Level - 1);
+        TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2));
+        TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.ExternalPower_Level - 1);
+        TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.InnerPower_Level + g.ExternalPower_Level - 2);
+        TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.InnerPower_Level - 1);
+        TotalPlayer_AttackConstant = player.AttackConstant + (g.AttackConstant_Level - 1);
+        TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AttackMultiplier_Level - 1);
         TotalPlayer_Critical = player.CritRate;
         TotalPlayer_CritDamageRate = player.CritDamageRate;
         TotalPlayer_DefensePower = player.Defense;

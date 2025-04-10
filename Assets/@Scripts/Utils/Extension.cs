@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static Define;
 
 public static class Extension
 {
@@ -60,14 +61,32 @@ public static class Extension
 // Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯
 public static partial class g
 {
-    public static int Player_Level;                                 // 플레이어 레벨									
-    public static int AbilityPoint_Total;                           // 성장포인트 전체량(모든 보너스 포함)
-    public static int AbilityPoint_Use;                             // 성장포인트 전체소모량
-    public static int AbilityPoint_Remain;                          // 성장포인트 남은량
-    public static int AbilityPoint_AttackConstant_Level;            // 성장포인트 공격계수 사용량
-    public static int AbilityPoint_AttackMultiplier_Level;          // 성장포인트 공격상수 사용량
-    public static int AbilityPoint_Stamina_Level;                   // 성장포인트 기력 사용량
-    public static int AbilityPoint_InnerPower_Level;                // 성장포인트 내공 사용량
+    public static int Player_Level;                                     // 플레이어 레벨									
+    public static int AbilityPoint_Total;                               // 성장포인트 전체량(모든 보너스 포함)
+    public static int AbilityPoint_Use;                                 // 성장포인트 전체소모량
+    public static int AbilityPoint_Remain;                              // 성장포인트 남은량
+    public static int AbilityPoint_AttackConstant_Level;                // 성장포인트 공격계수 사용량
+    public static int AbilityPoint_AttackMultiplier_Level;              // 성장포인트 공격상수 사용량
+    public static int AbilityPoint_InnerPower_Level;                    // 성장포인트 내공 사용량
+    public static int AbilityPoint_ExternalPower_Level;                 // 성장포인트 외공 사용량
+
+    public static int InnerPower_Level;                                 // 내공레벨
+    public static int ExternalPower_Level;                              // 외공레벨
+    public static int AttackConstant_Level;                             // 공격상수레벨
+    public static int AttackMultiplier_Level;                           // 공격계수레벨
+    public static RealmTypes PlayerRealm;                               // 플레이어 경지
+    public static Dictionary<RealmTypes, string> RealmNameDict;         // 플레이어 경지 명칭 Dic
+    public static int[] NextRealmLevel_RequiredPower;                   // 다음경지까지 필요한 공력합
+    public static int[] NextRealmLevel_RequiredFragmentEnlightenment;   // 다음경지까지 필요한 깨달음의 단편
+    public static int CurrnetFragmentEnlightenment;                     // 깨달음의 단편 보유량
+
+    public static int TrainingDayLeft;                                  // 남은 수련기간
+    public static int[] InnerPower_LevelEXP_Required;                   // 내공 경험치 레벨별 필요량
+    public static int[] ExternalPower_LevelEXP_Required;                // 내공 경험치 레벨별 필요량
+    public static int CurrentInnerPower_LevelEXP;                       // 현재 내공 경험치 
+    public static int CurrentExternalPower_LevelEXP;                    // 현재 외공 경험치
+    public static int TotalInnerPower_LevelEXP;                         // 총 얻은 외공 경험치
+    public static int TotalExternalPower_LevelEXP;                      // 총 얻은 외공 경험치
 
 
     // 초기 저장?
@@ -78,11 +97,37 @@ public static partial class g
         PlayerPrefs.SetInt("Save_AbilityPoint_Total", 0);   // 초기 1렙 제외
         PlayerPrefs.SetInt("Save_AbilityPoint_Use", 0);
         PlayerPrefs.SetInt("Save_AbilityPoint_Remain", 0);
-        PlayerPrefs.SetInt("Save_AbilityPoint_AttackConstant_Level", 1);
-        PlayerPrefs.SetInt("Save_AbilityPoint_AttackMultiplier_Level", 1);
-        PlayerPrefs.SetInt("Save_AbilityPoint_Stamina_Level", 1);
-        PlayerPrefs.SetInt("Save_AbilityPoint_InnerPower_Level", 1);
+        PlayerPrefs.SetInt("Save_AbilityPoint_AttackConstant_Level", 0);
+        PlayerPrefs.SetInt("Save_AbilityPoint_AttackMultiplier_Level", 0);
+        PlayerPrefs.SetInt("Save_AbilityPoint_ExternalPower_Level", 0);
+        PlayerPrefs.SetInt("Save_AbilityPoint_InnerPower_Level", 0);
+        PlayerPrefs.SetInt("Save_AttackConstant_Level", 1);
+        PlayerPrefs.SetInt("Save_AttackMultiplier_Level", 1);
+        PlayerPrefs.SetInt("Save_ExternalPower_Level", 1);
+        PlayerPrefs.SetInt("Save_InnerPower_Level", 1);
         //PlayerPrefs.SetInt("Save_ClearTutorial", Convert.ToInt32(0));
+
+        //임시로 처리
+        g.InnerPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.ExternalPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.NextRealmLevel_RequiredPower = new int[] { 5, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.NextRealmLevel_RequiredFragmentEnlightenment = new int[] { 15, 120, 500, 4000 };
+        g.InnerPower_Level = 1;
+        g.ExternalPower_Level = 1;
+        g.AttackConstant_Level = 1;
+        g.AttackMultiplier_Level = 1;
+        g.CurrentInnerPower_LevelEXP = 5;
+        g.CurrentExternalPower_LevelEXP = 5;
+        g.PlayerRealm = RealmTypes.Third_rateExpert;
+        g.CurrnetFragmentEnlightenment = 3;
+        g.RealmNameDict = new()
+        {
+            { RealmTypes.Third_rateExpert, "삼류" },
+            { RealmTypes.Second_rateExpert, "이류" },
+            { RealmTypes.First_rateExpert, "일류" },
+            { RealmTypes.PeakMaster, "절정" },
+            { RealmTypes.GrandMaster, "초절정" }
+        };
 
         PlayerPrefs.Save();     // 윈도우나 기기에 직접저장
     }
@@ -95,8 +140,12 @@ public static partial class g
         PlayerPrefs.SetInt("Save_AbilityPoint_Remain", AbilityPoint_Remain);
         PlayerPrefs.SetInt("Save_AbilityPoint_AttackConstant_Level", AbilityPoint_AttackConstant_Level);
         PlayerPrefs.SetInt("Save_AbilityPoint_AttackMultiplier_Level", AbilityPoint_AttackMultiplier_Level);
-        PlayerPrefs.SetInt("Save_AbilityPoint_Stamina_Level", AbilityPoint_Stamina_Level);
+        PlayerPrefs.SetInt("Save_AbilityPoint_ExternalPower_Level", AbilityPoint_ExternalPower_Level);
         PlayerPrefs.SetInt("Save_AbilityPoint_InnerPower_Level", AbilityPoint_InnerPower_Level);
+        PlayerPrefs.SetInt("Save_AttackConstant_Level", AttackConstant_Level);
+        PlayerPrefs.SetInt("Save_AttackMultiplier_Level", AttackMultiplier_Level);
+        PlayerPrefs.SetInt("Save_ExternalPower_Level", ExternalPower_Level);
+        PlayerPrefs.SetInt("Save_InnerPower_Level", InnerPower_Level);
 
         PlayerPrefs.Save();     // 윈도우나 기기에 직접저장
     }
@@ -110,8 +159,35 @@ public static partial class g
         AbilityPoint_Remain = PlayerPrefs.GetInt("Save_AbilityPoint_Remain");
         AbilityPoint_AttackConstant_Level = PlayerPrefs.GetInt("Save_AbilityPoint_AttackConstant_Level");
         AbilityPoint_AttackMultiplier_Level = PlayerPrefs.GetInt("Save_AbilityPoint_AttackMultiplier_Level");
-        AbilityPoint_Stamina_Level = PlayerPrefs.GetInt("Save_AbilityPoint_Stamina_Level");
+        AbilityPoint_ExternalPower_Level = PlayerPrefs.GetInt("Save_AbilityPoint_ExternalPower_Level");
         AbilityPoint_InnerPower_Level = PlayerPrefs.GetInt("Save_AbilityPoint_InnerPower_Level");
+        AttackConstant_Level = PlayerPrefs.GetInt("Save_AttackConstant_Level");
+        AttackMultiplier_Level = PlayerPrefs.GetInt("Save_AttackMultiplier_Level");
+        ExternalPower_Level = PlayerPrefs.GetInt("Save_ExternalPower_Level");
+        InnerPower_Level = PlayerPrefs.GetInt("Save_InnerPower_Level");
+
+
+        //임시로 처리
+        g.InnerPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.ExternalPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.NextRealmLevel_RequiredPower = new int[] { 5, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.NextRealmLevel_RequiredFragmentEnlightenment = new int[] { 15, 120, 500, 4000 };
+        g.InnerPower_Level = 1;
+        g.ExternalPower_Level = 1;
+        g.AttackConstant_Level = 1;
+        g.AttackMultiplier_Level = 1;
+        g.CurrentInnerPower_LevelEXP = 5;
+        g.CurrentExternalPower_LevelEXP = 5;
+        g.PlayerRealm = RealmTypes.Third_rateExpert;
+        g.CurrnetFragmentEnlightenment = 3;
+        g.RealmNameDict = new()
+        {
+            { RealmTypes.Third_rateExpert, "삼류" },
+            { RealmTypes.Second_rateExpert, "이류" },
+            { RealmTypes.First_rateExpert, "일류" },
+            { RealmTypes.PeakMaster, "절정" },
+            { RealmTypes.GrandMaster, "초절정" }
+        };
     }
 
 }
