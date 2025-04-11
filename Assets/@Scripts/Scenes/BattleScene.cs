@@ -46,52 +46,54 @@ public class BattleScene : BaseScene
     //Battle 중 사용되는 값 및 파라미터
     private float CurrentPlayer_Level;
 
-    private float TotalPlayer_Hp;
-    private float TotalPlayer_Stamina;
-    private float TotalPlayer_AttackPower;
-    private float TotalPlayer_Damage;
-    private float TotalPlayer_StaminaRecovery;
-    private float TotalPlayer_AttackConstant;
-    private float TotalPlayer_AttackMultiplier;
-    private float TotalPlayer_Critical;
-    private float TotalPlayer_CritDamageRate;
-    private float TotalPlayer_DefensePower;
+    //Total은 최대 체력 개념
 
-    private float CurrentPlayer_Hp;
-    private float CurrentPlayer_Stamina;
-    private float CurrentPlayer_AttackPower;
-    private float CurrentPlayer_Damage;
-    private float CurrentPlayer_StaminaRecovery;
-    private float CurrentPlayer_AttackConstant;
-    private float CurrentPlayer_AttackMultiplier;
-    private float CurrentPlayer_Critical;
-    private float CurrentPlayer_CritDamageRate;
-    private float CurrentPlayer_DefensePower;
+    private float TotalPlayer_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
+    private float TotalPlayer_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
+    private float TotalPlayer_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
+    private float TotalPlayer_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
+    private float TotalPlayer_DefenseConstant;              //방어상수    방어율 = 방어력/(방어력+방어상수) 
+    private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
+    private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
+    private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
 
-    private float TotalEnemy_Hp;
-    private float TotalEnemy_Stamina;
-    private float TotalEnemy_AttackPower;
-    private float TotalEnemy_Damage;
-    private float TotalEnemy_StaminaRecovery;
-    private float TotalEnemy_AttackConstant;
-    private float TotalEnemy_AttackMultiplier;
-    private float TotalEnemy_Critical;
-    private float TotalEnemy_CritDamageRate;
-    private float TotalEnemy_DefensePower;
-    private float TotalEnemy_DefenseConstant;
 
-    private float CurrentEnemy_Hp;
-    private float CurrentEnemy_Stamina;
-    private float CurrentEnemy_AttackPower;
-    private float CurrentEnemy_Damage;
-    private float CurrentEnemy_StaminaRecovery;
-    private float CurrentEnemy_AttackConstant;
-    private float CurrentEnemy_AttackMultiplier;
-    private float CurrentEnemy_Critical;
-    private float CurrentEnemy_CritDamageRate;
-    private float CurrentEnemy_DefensePower;
-    private float CurrentEnemy_DefenseConstant;
+    //Current는 현재 체력 개념
 
+    private float CurrentPlayer_Hp;                         //체력
+    private float CurrentPlayer_Stamina;                    //기력
+    private float CurrentPlayer_AttackPower;                //공격력
+    private float CurrentPlayer_DefensePower;               //방어력
+    private float CurrentPlayer_DefenseConstant;            //방어상수
+    private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수     
+    private float CurrentPlayer_Critical;                   //치명타율
+    private float CurrentPlayer_CriticalDamageRate;         //치명률
+
+    //Total은 최대 체력 개념
+
+    private float TotalEnemy_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
+    private float TotalEnemy_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
+    private float TotalEnemy_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
+    private float TotalEnemy_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
+    private float TotalEnemy_DefenseConstant;              //방어상수    방어율 = 방어력/(방어력+방어상수) 
+    private float TotalEnemy_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
+    private float TotalEnemy_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
+    private float TotalEnemy_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+
+
+    //Current는 현재 체력 개념
+
+    private float CurrentEnemy_Hp;                         //체력
+    private float CurrentEnemy_Stamina;                    //기력
+    private float CurrentEnemy_AttackPower;                //공격력
+    private float CurrentEnemy_DefensePower;               //방어력
+    private float CurrentEnemy_DefenseConstant;            //방어상수
+    private float CurrentEnemy_StaminaRecoveryCount;       //기력회복횟수     
+    private float CurrentEnemy_Critical;                   //치명타율
+    private float CurrentEnemy_CriticalDamageRate;         //치명률
+
+
+    // Skill 관련 Param
     private float TotalSkill_Level;                          // 스킬레벨
     private float TotalSkill_PowerIncrease;                  // 공격력 증가량
     private float TotalSkill_AttackMultiplier;               // 공격력 계수
@@ -237,12 +239,18 @@ public class BattleScene : BaseScene
         TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2));
         TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.ExternalPower_Level - 1);
         TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.InnerPower_Level + g.ExternalPower_Level - 2);
-        TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.InnerPower_Level - 1);
-        TotalPlayer_AttackConstant = player.AttackConstant + (g.AttackConstant_Level - 1);
-        TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AttackMultiplier_Level - 1);
+        TotalPlayer_DefensePower = player.DefensePower;
+        TotalPlayer_DefenseConstant = player.DefenseConstant;
         TotalPlayer_Critical = player.CritRate;
-        TotalPlayer_CritDamageRate = player.CritDamageRate;
-        TotalPlayer_DefensePower = player.Defense;
+        TotalPlayer_CriticalDamageRate = player.CriticalDamageRate;
+
+        // 나중에 save 된거 보고 수정 필요
+        CurrentPlayer_Hp = TotalPlayer_Hp;
+        CurrentPlayer_Stamina = TotalPlayer_Stamina;
+        CurrentPlayer_AttackPower = TotalPlayer_AttackPower;
+        CurrentPlayer_Critical = TotalPlayer_Critical;
+        CurrentPlayer_CriticalDamageRate = TotalPlayer_CriticalDamageRate;
+        CurrentPlayer_DefensePower = TotalPlayer_DefensePower;
 
         //TotalPlayer_Hp = player.Hp;
         //TotalPlayer_Stamina = player.Stamina;
@@ -269,16 +277,25 @@ public class BattleScene : BaseScene
 
         TotalEnemy_Hp = enemy.Hp;
         TotalEnemy_Stamina = enemy.Stamina;
-        TotalEnemy_Critical = enemy.CritRate;
-        TotalEnemy_CritDamageRate = enemy.CritDamageRate;
         TotalEnemy_AttackPower = enemy.AttackPower;
+        TotalEnemy_DefensePower = enemy.DefensePower;
+        TotalEnemy_DefenseConstant = enemy.DefenseConstant;
+        TotalEnemy_Critical = enemy.CritRate;
+        TotalEnemy_CriticalDamageRate = enemy.CriticalDamageRate;
+
+        // 나중에 save 된거 보고 수정 필요
+        CurrentEnemy_Hp = TotalEnemy_Hp;
+        CurrentEnemy_Stamina = TotalEnemy_Stamina;
+        CurrentEnemy_AttackPower = TotalEnemy_AttackPower;
+        CurrentEnemy_Critical = TotalEnemy_Critical;
+        CurrentEnemy_CriticalDamageRate = TotalEnemy_CriticalDamageRate;
+        CurrentEnemy_DefensePower = TotalEnemy_DefensePower;
 
         if (g.Simulation_Battle)
         {
             TotalEnemy_Hp = g.Simulation_Enemy_Hp;
             TotalEnemy_AttackPower = g.Simulation_Enemy_AttackPower;
             TotalEnemy_DefensePower = g.Simulation_Enemy_Defense;
-            TotalEnemy_AttackConstant = g.Simulation_Enemy_Attack_Constant;
             TotalEnemy_DefenseConstant = g.Simulation_Enemy_Defense_Constant;
         }
         enemyInitOK = true;
@@ -341,7 +358,7 @@ public class BattleScene : BaseScene
                         BattleStateMainNum = (int)BattleSceneState.PlayerTurn;
 
                         // 플레이어 기력 회복
-                        TotalPlayer_Stamina += TotalPlayer_StaminaRecovery;
+                        TotalPlayer_Stamina += 0;
                         if (TotalPlayer_Stamina > player.Stamina)
                         {
                             TotalPlayer_Stamina = player.Stamina;
@@ -553,7 +570,7 @@ public class BattleScene : BaseScene
     // 스킬 효과 발동
     IEnumerator PlayerSkillRun(int replayNum)
     {
-        while (replayNum >= 1)
+        while (replayNum >= 1)  //공격 횟수
         {
             replayNum--;
             // 공격 스킬인경우
@@ -562,13 +579,10 @@ public class BattleScene : BaseScene
                 if (TotalSkill_AttackCount >= 1)
                 {
                     // Skill Damage 계산
-                    // Damage 적용
-                    //        TotalSkill_Damage = NormalSkillDamageCalculation(TotalPlayer_AttackPower, TotalPlayer_AttackPower, TotalSkill_AttackConstant,
-                    //TotalSkill_AttackMultiplier, TotalSkill_Level, TotalSkill_PowerIncrease);
-                    TotalSkill_Damage = OnlySkillDamageCalculation(TotalSkill_AttackConstant, TotalSkill_AttackMultiplier, TotalSkill_Level, TotalSkill_Grade);
+                    TotalSkill_Damage = NormalSkillDamageCalculation(TotalPlayer_AttackPower, TotalSkill_AttackMultiplier, g.InnerPower_Level, g.ExternalPower_Level);
 
                     // Defense 적용
-                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentEnemy_DefensePower);
+                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentEnemy_DefensePower,CurrentEnemy_DefenseConstant);
 
                     // Damage 적용
                     TotalEnemy_Hp = TotalEnemy_Hp - TotalSkill_Damage;
@@ -601,17 +615,11 @@ public class BattleScene : BaseScene
                 if (TotalSkill_AttackCount >= 1)
                 {
 
-                    // Skill Damage 계산
-                    // Damage 적용
-
-                    //TotalSkill_Damage = NormalSkillDamageCalculation(TotalEnemy_AttackPower, TotalEnemy_AttackPower, TotalSkill_AttackConstant,
-                    //   TotalSkill_AttackMultiplier, TotalSkill_Level, TotalSkill_PowerIncrease);
-                    //    TotalPlayer_Hp = TotalPlayer_Hp - TotalSkill_Damage;
-
-                    TotalSkill_Damage = OnlySkillDamageCalculation(TotalSkill_AttackConstant, TotalSkill_AttackMultiplier, TotalSkill_Level, TotalSkill_Grade);
+                    // Skill Damage 계산, 적은 5,5고정(임시)
+                    TotalSkill_Damage = NormalSkillDamageCalculation(TotalEnemy_AttackPower, TotalSkill_AttackMultiplier,5, 5);
 
                     // Defense 적용
-                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentPlayer_DefensePower);
+                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentPlayer_DefensePower,CurrentPlayer_DefenseConstant);
 
                     // Damage 적용
                     TotalPlayer_Hp = TotalPlayer_Hp - TotalSkill_Damage;
@@ -674,17 +682,20 @@ public class BattleScene : BaseScene
 
     }
 
-    float ReduceDamageByDefense(float totalSkillDamage, float defensePower)
+    float ReduceDamageByDefense(float totalSkillDamage, float defensePower, float denfenseConstant)
     {
         float reduceDamage = 0;
-        reduceDamage = totalSkillDamage  - totalSkillDamage * (defensePower / (defensePower + 100));
+        reduceDamage = totalSkillDamage  - totalSkillDamage * (defensePower / (defensePower + denfenseConstant));
 
         return reduceDamage;
     }
-    float NormalSkillDamageCalculation(float PlayerTotalPower, float PlayerInitalPower, float SkillAttackConstant, float SkillAttackMultiplier, float SkillLevel, float SKillPowerIncrease)
+    
+    // 플레이어 공격력, 공력 레벨 적용
+    float NormalSkillDamageCalculation(float playerTotalPower, float skillAttackMultiplier, int innerPowerLevel, int externalPowerLevel)
     {
-        float TotalDamage;
-        TotalDamage = SkillAttackConstant + SkillAttackMultiplier * ((PlayerTotalPower + SKillPowerIncrease * (SkillLevel - 1) - PlayerInitalPower) / SKillPowerIncrease);
+        //플레이어 공격력 * 스킬 계수 ^ (외공레벨 * 0.9 + 내공레벨* 0.1)
+        float exponent = externalPowerLevel * 0.9f + innerPowerLevel * 0.1f;
+        float TotalDamage = playerTotalPower * Mathf.Pow(skillAttackMultiplier, exponent);
 
         return TotalDamage;
     }
@@ -694,14 +705,6 @@ public class BattleScene : BaseScene
     {
         float TotalDamage;
         TotalDamage = SkillAttackConstant * Mathf.Pow(SkillAttackMultiplier, (SkillLevel + SkillGrade - 1));
-
-        return TotalDamage;
-    }
-
-    float SkillDamageCalculation(float PlayerTotalPower, float PlayerInitalPower, float PlayerPowerIncrease, float SkillAttackConstant, float SkillAttackMultiplier, float SkillLevel)
-    {
-        float TotalDamage;
-        TotalDamage = SkillAttackConstant * Mathf.Pow(SkillAttackMultiplier, (PlayerTotalPower + PlayerPowerIncrease * (SkillLevel - 1) - PlayerInitalPower) / PlayerPowerIncrease);
 
         return TotalDamage;
     }

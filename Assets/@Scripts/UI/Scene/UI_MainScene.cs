@@ -75,13 +75,12 @@ public class UI_MainScene : UI_Scene
         PlayerPowerTrainingExternalPowerBasePanel1,
         PlayerPowerTrainingExternalPowerBasePanel2,
         PowerTrainingInnerPowerLevelSlider,
-        PowerTrainingInnerPowerNextRealmPanel1,
-        PowerTrainingInnerPowerNextRealmPanel2,
-        PowerTrainingInnerPowerNextRealmPanel3,
         PowerTrainingExternalPowerLevelSlider,
-        PowerTrainingExternalPowerNextRealmPanel1,
-        PowerTrainingExternalPowerNextRealmPanel2,
-        PowerTrainingExternalPowerNextRealmPanel3,
+        PowerTrainingInnerPowerNormalTrainEXPIncreaseButton,
+        PowerTrainingInnerPowerRiskTrainEXPIncreaseButton,
+        PowerTrainingExternalPowerNormalTrainEXPIncreaseButton,
+        PowerTrainingExternalPowerRiskTrainEXPIncreaseButton,
+
 
         //Skill
         PlayerSkillContent1_1,
@@ -159,6 +158,12 @@ public class UI_MainScene : UI_Scene
         PowerTrainingExternalPowerLevelText,
         PowerTrainingExternalPowerNormalTrainEXPIncreaseText,
         PowerTrainingExternalPowerRiskTrainEXPIncreaseText,
+        PowerTrainingInnerPowerNextRealmText1,
+        PowerTrainingInnerPowerNextRealmText2,
+        PowerTrainingInnerPowerNextRealmText3,
+        PowerTrainingExternalPowerNextRealmText1,
+        PowerTrainingExternalPowerNextRealmText2,
+        PowerTrainingExternalPowerNextRealmText3,
     }
 
     public override bool Init()

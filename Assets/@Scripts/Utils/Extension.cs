@@ -88,6 +88,11 @@ public static partial class g
     public static int TotalInnerPower_LevelEXP;                         // 총 얻은 외공 경험치
     public static int TotalExternalPower_LevelEXP;                      // 총 얻은 외공 경험치
 
+    public static int[] InnerPower_NormalTrain_GetEXP;                  // 내공 수련 일반 수련 얻는 경험치 [최소,최대]
+    public static int[] InnerPower_RiskTrain_GetEXP;                    // 내공 수련 도전 수련 얻는 경험치 [최소,최대]
+    public static int[] ExternalPower_NormalTrain_GetEXP;               // 외공 수련 일반 수련 얻는 경험치 [최소,최대]
+    public static int[] ExternalPower_RiskTrain_GetEXP;                 // 외공 수련 도전 수련 얻는 경험치 [최소,최대]
+
     public static bool NewGame;                                         // 새로운 게임 시작시
 
 
@@ -132,6 +137,10 @@ public static partial class g
             { RealmTypes.GrandMaster, "초절정" }
         };
         g.TrainingDayLeft = 40;
+        g.InnerPower_NormalTrain_GetEXP = new int[] { 5, 7 };
+        g.InnerPower_RiskTrain_GetEXP = new int[] { 0, 10 };
+        g.ExternalPower_NormalTrain_GetEXP = new int[] { 5, 7 };
+        g.ExternalPower_RiskTrain_GetEXP = new int[] { 0, 10 };
 
         PlayerPrefs.Save();     // 윈도우나 기기에 직접저장
     }

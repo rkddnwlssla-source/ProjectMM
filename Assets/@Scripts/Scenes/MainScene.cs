@@ -9,46 +9,49 @@ using static Define;
 public class MainScene : BaseScene
 {
     UI_MainScene UI_MainScene;
-    public static int MainStoryNum;            // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
-    public Data.StoryData StoryData;           //Data 참조용
-    private int[] DataTemplateID { get; set; } // TemplateID 외부에서 사용할떄?
-    private bool StoryLoadCheck;               // Json 파일 불러왔는지 check
-    private int StoryMainNum;                  //현재 진행할 메인 StoryNum  = StoryID
-    private int StorySubNum;                   //현재 진행할 서브 StoryNum
-    private int StoryState;                    //현재 스토리 진행 상태
-    private int StorySelectNum;                //플레이어가 select 한 번호
+    public static int MainStoryNum;                         // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
+    public Data.StoryData StoryData;                        //Data 참조용
+    private int[] DataTemplateID { get; set; }              // TemplateID 외부에서 사용할떄?
+    private bool StoryLoadCheck;                            // Json 파일 불러왔는지 check
+    private int StoryMainNum;                               //현재 진행할 메인 StoryNum  = StoryID
+    private int StorySubNum;                                //현재 진행할 서브 StoryNum
+    private int StoryState;                                 //현재 스토리 진행 상태
+    private int StorySelectNum;                             //플레이어가 select 한 번호
     private int MainUIImageState;
-    private bool isStoryTyping;                // 현재 스토리 타이핑되고있는지
-    private bool isClickOn;                    // 스토리 나오는데 클릭이나 터치되면 스킵용도
+    private bool isStoryTyping;                             // 현재 스토리 타이핑되고있는지
+    private bool isClickOn;                                 // 스토리 나오는데 클릭이나 터치되면 스킵용도
 
-    public RectTransform StoryTextBoxRect;     // Text의 RectTransform
+    public RectTransform StoryTextBoxRect;                  // Text의 RectTransform
 
     //Player관련
-    Player player;                             // 사용될 player 객채
+    Player player;                                          // 사용될 player 객채
 
     private float CurrentPlayer_Level;
 
-    private float TotalPlayer_Hp;
-    private float TotalPlayer_Stamina;
-    private float TotalPlayer_AttackPower;
-    private float TotalPlayer_Damage;
-    private float TotalPlayer_StaminaRecovery;
-    private float TotalPlayer_AttackConstant;
-    private float TotalPlayer_AttackMultiplier;
-    private float TotalPlayer_Critical;
-    private float TotalPlayer_CritDamageRate;
-    private float TotalPlayer_DefensePower;
+    //Total은 최대 체력 개념
 
-    private float CurrentPlayer_Hp;
-    private float CurrentPlayer_Stamina;
-    private float CurrentPlayer_AttackPower;
-    private float CurrentPlayer_Damage;
-    private float CurrentPlayer_StaminaRecovery;
-    private float CurrentPlayer_AttackConstant;
-    private float CurrentPlayer_AttackMultiplier;
-    private float CurrentPlayer_Critical;
-    private float CurrentPlayer_CritDamageRate;
-    private float CurrentPlayer_DefensePower;
+    private float TotalPlayer_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
+    private float TotalPlayer_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
+    private float TotalPlayer_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
+    private float TotalPlayer_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
+    private float TotalPlayer_DefenseConstant;              //방어상수    방어율 = 방어력/(방어력+방어상수) 
+    private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
+    private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
+    private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+
+
+    //Current는 현재 체력 개념
+
+    private float CurrentPlayer_Hp;                         //체력
+    private float CurrentPlayer_Stamina;                    //기력
+    private float CurrentPlayer_AttackPower;                //공격력
+    private float CurrentPlayer_DefensePower;               //방어력
+    private float CurrentPlayer_DefenseConstant;            //방어상수
+    private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수     
+    private float CurrentPlayer_Critical;                   //치명타율
+    private float CurrentPlayer_CriticalDamageRate;         //치명률
+
+
 
 
     private bool playerInitOK;
@@ -521,16 +524,37 @@ public class MainScene : BaseScene
         {
             StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerSkillTraining));
         });
-        // Popup Training 창  내공외공 수련 선택
+        // Popup Training 창  내공외공 수련창 선택
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerTrainHeaderButton).BindEvent((evt) =>
         {
             StartCoroutine(PlayerPowerTrainingInnerPowerPanelSet());
         });
-        // Popup Training 창  내공외공 수련 선택
+        // Popup Training 창  내공외공 수련창 선택
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerTrainHeaderButton).BindEvent((evt) =>
         {
             StartCoroutine(PlayerPowerTrainingExternalPowerPanelSet());
         });
+        // Popup Training 창  내공외공 수련 실행
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerNormalTrainEXPIncreaseButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerPowerTrainingInnerPowerNormalClick());
+        });
+        // Popup Training 창  내공외공 수련 실행
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerRiskTrainEXPIncreaseButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerPowerTrainingInnerPowerRiskClick());
+        });
+        // Popup Training 창  내공외공 수련 실행
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerNormalTrainEXPIncreaseButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerPowerTrainingExternalPowerNormalClick());
+        });
+        // Popup Training 창  내공외공 수련 실행
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerRiskTrainEXPIncreaseButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerPowerTrainingExternalPowerRiskClick());
+        });
+
 
         InitSkills();
         //Skill창에 Skill 바인드?
@@ -759,7 +783,7 @@ public class MainScene : BaseScene
         UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
 
         UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailNameText).text =
-            ColorDefine.Red + "전투력" + ColorDefine.Reset + "\r\n\r\n" +
+            ColorDefine.Red + "공력" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Cyan + "내공 레벨" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Cyan + "외공 레벨" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Green + "체력" + ColorDefine.Reset + "\r\n\r\n" +
@@ -770,15 +794,15 @@ public class MainScene : BaseScene
             ColorDefine.Magenta + "치명타 피해량" + ColorDefine.Reset + "\r\n\r\n";
 
         UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
-            ColorDefine.Red + "9999" + ColorDefine.Reset + "\r\n\r\n" +
+            ColorDefine.Red + $"{g.ExternalPower_Level + g.InnerPower_Level}" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Cyan + $"{g.ExternalPower_Level}" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Cyan + $"{g.InnerPower_Level}" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Green + $"{TotalPlayer_Hp}" + ColorDefine.Reset + "\r\n\r\n" +
             ColorDefine.Green + $"{TotalPlayer_Stamina}" + ColorDefine.Reset + "\r\n\r\n" +
-            ColorDefine.Magenta + $"{CurrentPlayer_AttackPower}" + ColorDefine.Reset + "\r\n\r\n" +
-            ColorDefine.Magenta + $"{CurrentPlayer_DefensePower}" + ColorDefine.Reset + "\r\n\r\n" +
-            ColorDefine.Magenta + $"{CurrentPlayer_Critical}" + ColorDefine.Reset + "\r\n\r\n" +
-            ColorDefine.Magenta + $"{CurrentPlayer_CritDamageRate}" + ColorDefine.Reset + "\r\n\r\n";
+            ColorDefine.Magenta + $"{TotalPlayer_AttackPower}" + ColorDefine.Reset + "\r\n\r\n" +
+            ColorDefine.Magenta + $"{TotalPlayer_DefensePower}" + ColorDefine.Reset + "\r\n\r\n" +
+            ColorDefine.Magenta + $"{TotalPlayer_Critical}" + ColorDefine.Reset + "\r\n\r\n" +
+            ColorDefine.Magenta + $"{TotalPlayer_CriticalDamageRate}" + ColorDefine.Reset + "\r\n\r\n";
         yield break;
     }
     IEnumerator PlayerSkillPanelSet()
@@ -813,13 +837,13 @@ public class MainScene : BaseScene
     }
     IEnumerator PlayerRealmTrainingPanelSet()
     {
-           //남은 수련기간
-           UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerTrainingDayLeftText).text = ColorDefine.DarkGoldenRod + $"남은 수련 기간 : {g.TrainingDayLeft}" + ColorDefine.Reset;
+        //남은 수련기간
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerTrainingDayLeftText).text = ColorDefine.DarkGoldenRod + $"남은 수련 기간 : {g.TrainingDayLeft}" + ColorDefine.Reset;
 
         // 내공 외공 레벨
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingInnerPowerLevelText).text = $"<color=white>LV. [{g.InnerPower_Level}]</color>";
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingExternalPowerLevelText).text = $"<color=white>LV. [{g.ExternalPower_Level}]</color>";
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingInnerPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentInnerPower_LevelEXP /g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1]);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingInnerPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentInnerPower_LevelEXP / g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1]);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingExternalPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentExternalPower_LevelEXP / g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1]);
 
         // 경지
@@ -827,8 +851,8 @@ public class MainScene : BaseScene
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingNextRealmText).text = $"<color=black>[{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 1]}]</color>";
 
         // 경지 상승조건
-        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText1).text = $"<color=black>[공력합 </color>" 
-            +$"<color=red>{g.NextRealmLevel_RequiredPower[(int)g.PlayerRealm]}</color>"+ $"<color=black> 이상]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText1).text = $"<color=black>[공력합 </color>"
+            + $"<color=red>{g.NextRealmLevel_RequiredPower[(int)g.PlayerRealm]}</color>" + $"<color=black> 이상]</color>";
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText2).text = $"<color=black>[깨달음의 단편 </color>"
             + $"<color=red>{g.NextRealmLevel_RequiredFragmentEnlightenment[(int)g.PlayerRealm]}</color>" + $"<color=black> 이상]</color>";
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText3).text = $"<color=red>[???]</color>";
@@ -842,7 +866,7 @@ public class MainScene : BaseScene
         // 경지 상승 & 깨달음 파편 갯수
         UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRequirementsFragmentofEnlightenmentText).text = $"<color=Black>깨달음의 단편 보유량 : [{g.CurrnetFragmentEnlightenment}]</color>";
 
- 
+
 
         //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
 
@@ -872,64 +896,44 @@ public class MainScene : BaseScene
 
     IEnumerator PlayerPowerTrainingPanelSet()
     {
-        ////남은 수련기간
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerTrainingDayLeftText).text = ColorDefine.DarkGoldenRod + $"남은 수련 기간 : {g.TrainingDayLeft}" + ColorDefine.Reset;
+        //남은 수련기간
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerTrainingDayLeftText).text = ColorDefine.DarkGoldenRod + $"남은 수련 기간 : {g.TrainingDayLeft}" + ColorDefine.Reset;
 
-        //// 내공 외공 레벨
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingInnerPowerLevelText).text = $"<color=white>LV. [{g.InnerPower_Level}]</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingExternalPowerLevelText).text = $"<color=white>LV. [{g.ExternalPower_Level}]</color>";
-        //UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingInnerPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentInnerPower_LevelEXP / g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1]);
-        //UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingExternalPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentExternalPower_LevelEXP / g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1]);
+        // 내공 외공 레벨
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerLevelText).text = $"<color=white>LV. [{g.InnerPower_Level}]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerLevelText).text = $"<color=white>LV. [{g.ExternalPower_Level}]</color>";
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentInnerPower_LevelEXP / g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1]);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerLevelSlider).GetComponent<Slider>().value = ((float)g.CurrentExternalPower_LevelEXP / g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1]);
 
-        //// 경지
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingCurrentRealmText).text = $"<color=black>[{g.RealmNameDict[g.PlayerRealm]}]</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingNextRealmText).text = $"<color=black>[{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 1]}]</color>";
+        // 다음레벨 상승치
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText1).text = $"체력 [{TotalPlayer_Hp} + ("
+    + ColorDefine.Green + $"{(player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText2).text = $"공격력 [{TotalPlayer_AttackPower} + ("
+    + ColorDefine.Green + $"{player.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText3).text = "";
 
-        //// 경지 상승조건
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText1).text = $"<color=black>[공력합 </color>"
-        //    + $"<color=red>{g.NextRealmLevel_RequiredPower[(int)g.PlayerRealm]}</color>" + $"<color=black> 이상]</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText2).text = $"<color=black>[깨달음의 단편 </color>"
-        //    + $"<color=red>{g.NextRealmLevel_RequiredFragmentEnlightenment[(int)g.PlayerRealm]}</color>" + $"<color=black> 이상]</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTraininRequirementsNextRealmText3).text = $"<color=red>[???]</color>";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText1).text = $"체력 [{TotalPlayer_Hp} + ("
+    + ColorDefine.Green + $"{(player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText2).text = $"에너지 [{TotalPlayer_Stamina} + ("
+            + ColorDefine.Green + $"({player.Stamina_growthvalue}" + ColorDefine.Reset + ")]";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText3).text = $"공격력 [{TotalPlayer_AttackPower} + ("
+    + ColorDefine.Green + $"({player.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
 
-        //// 현재 경지, 다음 경지
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText1).text = $"<color=green>{g.RealmNameDict[g.PlayerRealm]}</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText2).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 1]}</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText3).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 2]}</color>";
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRealmDisplayText4).text = $"<color=red>{g.RealmNameDict[(RealmTypes)((int)g.PlayerRealm) + 3]}</color>";
+        // 무난한 수련 도전적 수련
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNormalTrainEXPIncreaseText).text = $"경험치 상승량 : ("
+        + ColorDefine.AliceBlue + $"{g.InnerPower_NormalTrain_GetEXP[0]} ~ {g.InnerPower_NormalTrain_GetEXP[1]}" + ColorDefine.Reset + ")";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerRiskTrainEXPIncreaseText).text = $"경험치 상승량 : ("
+        + ColorDefine.Coral + $"{g.InnerPower_RiskTrain_GetEXP[0]} ~ {g.InnerPower_RiskTrain_GetEXP[1]}" + ColorDefine.Reset + ")";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNormalTrainEXPIncreaseText).text = $"경험치 상승량 : ("
+        + ColorDefine.AliceBlue + $"{g.ExternalPower_NormalTrain_GetEXP[0]} ~ {g.ExternalPower_NormalTrain_GetEXP[1]}" + ColorDefine.Reset + ")";
+        UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerRiskTrainEXPIncreaseText).text = $"경험치 상승량 : ("
+        + ColorDefine.Coral + $"{g.ExternalPower_RiskTrain_GetEXP[0]} ~ {g.ExternalPower_RiskTrain_GetEXP[1]}" + ColorDefine.Reset + ")";
 
-        //// 경지 상승 & 깨달음 파편 갯수
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.RealmTrainingRequirementsFragmentofEnlightenmentText).text = $"<color=Black>깨달음의 단편 보유량 : [{g.CurrnetFragmentEnlightenment}]</color>";
-
-
-
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
-
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailNameText).text =
-        //    ColorDefinitions.Red + "전투력" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Cyan + "내공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Cyan + "외공 레벨" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Green + "체력" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Green + "기력" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + "공격력" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + "방어력" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + "치명타 확률 증가" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + "치명타 피해량" + ColorDefinitions.Reset + "\r\n\r\n";
-
-        //UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusDetailText).text =
-        //    ColorDefinitions.Red + "9999" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_ExternalPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Cyan + $"{g.AbilityPoint_InnerPower_Level}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Green + $"{TotalPlayer_Hp}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Green + $"{TotalPlayer_Stamina}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + $"{CurrentPlayer_AttackPower}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + $"{CurrentPlayer_DefensePower}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + $"{CurrentPlayer_Critical}" + ColorDefinitions.Reset + "\r\n\r\n" +
-        //    ColorDefinitions.Magenta + $"{CurrentPlayer_CritDamageRate}" + ColorDefinitions.Reset + "\r\n\r\n";
         yield break;
     }
     IEnumerator PlayerPowerTrainingInnerPowerPanelSet()
     {
+        //하단 패널 내공 수련
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel1).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel2).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel1).SetActive(false);
@@ -938,10 +942,108 @@ public class MainScene : BaseScene
     }
     IEnumerator PlayerPowerTrainingExternalPowerPanelSet()
     {
+        //하단 패널 외공 수련
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel1).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel2).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel1).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel2).SetActive(true);
+        yield break;
+    }
+    IEnumerator PlayerPowerTrainingInnerPowerNormalClick()
+    {
+        //내공 일반 수련 클릭
+
+        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
+        int min = Mathf.Min(g.InnerPower_NormalTrain_GetEXP[0], g.InnerPower_NormalTrain_GetEXP[1]);
+        int max = Mathf.Max(g.InnerPower_NormalTrain_GetEXP[0], g.InnerPower_NormalTrain_GetEXP[1]);
+
+        // 해당 범위 안의 랜덤 EXP 값 적용
+        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        g.CurrentInnerPower_LevelEXP += randomExp;
+        g.TotalInnerPower_LevelEXP += randomExp;
+        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1])
+        {
+            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1];
+            g.InnerPower_Level++;
+        }
+        // 수련날짜 차감
+        g.TrainingDayLeft--;
+        StartCoroutine(UIUpdate());
+        yield break;
+    }
+    IEnumerator PlayerPowerTrainingInnerPowerRiskClick()
+    {
+        //내공 도전 수련 클릭
+
+        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
+        int min = Mathf.Min(g.InnerPower_RiskTrain_GetEXP[0], g.InnerPower_RiskTrain_GetEXP[1]);
+        int max = Mathf.Max(g.InnerPower_RiskTrain_GetEXP[0], g.InnerPower_RiskTrain_GetEXP[1]);
+
+        // 해당 범위 안의 랜덤 EXP 값 적용
+        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        g.CurrentInnerPower_LevelEXP += randomExp;
+        g.TotalInnerPower_LevelEXP += randomExp;
+        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1])
+        {
+            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1];
+            g.InnerPower_Level++;
+        }
+        // 수련날짜 차감
+        g.TrainingDayLeft--;
+        StartCoroutine(UIUpdate());
+        yield break;
+    }
+    IEnumerator PlayerPowerTrainingExternalPowerNormalClick()
+    {
+        //내공 일반 수련 클릭
+
+        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
+        int min = Mathf.Min(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
+        int max = Mathf.Max(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
+
+        // 해당 범위 안의 랜덤 EXP 값 적용
+        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        g.CurrentExternalPower_LevelEXP += randomExp;
+        g.TotalExternalPower_LevelEXP += randomExp;
+        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1])
+        {
+            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1];
+            g.ExternalPower_Level++;
+        }
+        // 수련날짜 차감
+        g.TrainingDayLeft--;
+        StartCoroutine(UIUpdate());
+        yield break;
+    }
+    IEnumerator PlayerPowerTrainingExternalPowerRiskClick()
+    {
+        //내공 도전 수련 클릭
+
+        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
+        int min = Mathf.Min(g.ExternalPower_RiskTrain_GetEXP[0], g.ExternalPower_RiskTrain_GetEXP[1]);
+        int max = Mathf.Max(g.ExternalPower_RiskTrain_GetEXP[0], g.ExternalPower_RiskTrain_GetEXP[1]);
+
+        // 해당 범위 안의 랜덤 EXP 값 적용
+        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        g.CurrentExternalPower_LevelEXP += randomExp;
+        g.TotalExternalPower_LevelEXP += randomExp;
+        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1])
+        {
+            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1];
+            g.ExternalPower_Level++;
+        }
+        // 수련날짜 차감
+        g.TrainingDayLeft--;
+        StartCoroutine(UIUpdate());
+        yield break;
+    }
+    IEnumerator UIUpdate()
+    {
+        // param 변경시 전체 Param Diplay UI 업데이트
+        StatusUIUpate();
+        StartCoroutine(PlayerRealmTrainingPanelSet());
+        StartCoroutine(PlayerPowerTrainingPanelSet());
+
         yield break;
     }
     IEnumerator TextBoxClick()
@@ -977,22 +1079,17 @@ public class MainScene : BaseScene
             TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2));
             TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.ExternalPower_Level - 1);
             TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.InnerPower_Level + g.ExternalPower_Level - 2);
-            TotalPlayer_StaminaRecovery = player.StaminaRecovery + player.StaminaRecovery_growthvalue * (g.InnerPower_Level - 1);
-            TotalPlayer_AttackConstant = player.AttackConstant + (g.AttackConstant_Level - 1);
-            TotalPlayer_AttackMultiplier = Mathf.Pow(1.236f, g.AttackMultiplier_Level - 1);
+            TotalPlayer_DefensePower = player.DefensePower;
+            TotalPlayer_DefenseConstant = player.DefenseConstant;
             TotalPlayer_Critical = player.CritRate;
-            TotalPlayer_CritDamageRate = player.CritDamageRate;
-            TotalPlayer_DefensePower = player.Defense;
+            TotalPlayer_CriticalDamageRate = player.CriticalDamageRate;
 
             // 나중에 save 된거 보고 수정 필요
             CurrentPlayer_Hp = TotalPlayer_Hp;
             CurrentPlayer_Stamina = TotalPlayer_Stamina;
             CurrentPlayer_AttackPower = TotalPlayer_AttackPower;
-            CurrentPlayer_StaminaRecovery = TotalPlayer_StaminaRecovery;
-            CurrentPlayer_AttackConstant = TotalPlayer_AttackConstant;
-            CurrentPlayer_AttackMultiplier = TotalPlayer_AttackMultiplier;
             CurrentPlayer_Critical = TotalPlayer_Critical;
-            CurrentPlayer_CritDamageRate = TotalPlayer_CritDamageRate;
+            CurrentPlayer_CriticalDamageRate = TotalPlayer_CriticalDamageRate;
             CurrentPlayer_DefensePower = TotalPlayer_DefensePower;
 
             return true;

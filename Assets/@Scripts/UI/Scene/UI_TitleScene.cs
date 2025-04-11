@@ -410,8 +410,8 @@ public class UI_TitleScene : UI_Scene
 
         GetText((int)Texts.EnemyLevelText1).text = enemyTemp.Hp.ToString("F0");
         GetText((int)Texts.EnemyLevelText2).text = enemyTemp.AttackPower.ToString("F0");
-        GetText((int)Texts.EnemyLevelText3).text = enemyTemp.Defense.ToString("F0");
-        GetText((int)Texts.EnemyLevelText4).text = enemyTemp.AttackConstant.ToString("F0");
+        GetText((int)Texts.EnemyLevelText3).text = enemyTemp.DefensePower.ToString("F0");
+        GetText((int)Texts.EnemyLevelText4).text = 0.ToString("F0");
         GetText((int)Texts.EnemyLevelText5).text = enemyTemp.DefenseConstant.ToString("F0");
         UpdateSimulationUI();
     }

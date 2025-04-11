@@ -17,8 +17,8 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 8b6f37a6951c9e246bb403b67ba11597
   m_SerializeEntries:
-  - m_GUID: 178ed0d5bc5025e4fb56d22fbce3cb98
-    m_Address: Player
+  - m_GUID: 08cc777efd30ff549b432b5d385b1aca
+    m_Address: MainUIImage200
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
@@ -29,8 +29,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 08cc777efd30ff549b432b5d385b1aca
-    m_Address: MainUIImage200
+  - m_GUID: 178ed0d5bc5025e4fb56d22fbce3cb98
+    m_Address: Player
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

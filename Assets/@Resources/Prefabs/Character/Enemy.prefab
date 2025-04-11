@@ -51,20 +51,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectName: "\uBD88\uD0C0\uB294\uACF0"
-  hp: 500
+  hp: 50
   stamina: 170
-  staminaRecovery: 25
-  attackPower: 15
-  defense: 10
-  attackConstant: 30
+  attackPower: 1.5
+  defensePower: 10
   defenseConstant: 100
-  critRate: 0
-  critDamageRate: 0
+  staminaRecoveryCount: 3
+  critical: 0.1
+  criticalDamageRate: 1.5
   hp_growthvalue: 1.1
   stamina_growthvalue: 10
-  staminaRecovery_growthvalue: 5
-  attackPower_growthvalue: 5
-  defense_growthvalue: 5
+  attackPower_growthvalue: 0.5
+  defensePower_growthvalue: 2
+  critical_growthvalue: 0.05
+  criticalDamageRate_growthvalue: 0.05
 --- !u!222 &7912939318983968227
 CanvasRenderer:
   m_ObjectHideFlags: 0
