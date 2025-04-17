@@ -68,7 +68,6 @@ public class UI_TitleScene : UI_Scene
         EnemyLevelNameText2,
         EnemyLevelNameText3,
         EnemyLevelNameText4,
-        EnemyLevelNameText5,
         EnemyLevelText1,
         EnemyLevelText2,
         EnemyLevelText3,
@@ -81,7 +80,6 @@ public class UI_TitleScene : UI_Scene
         InputFieldEnemyLevelText2,
         InputFieldEnemyLevelText3,
         InputFieldEnemyLevelText4,
-        InputFieldEnemyLevelText5,
     }
 
     #endregion
@@ -339,12 +337,6 @@ public class UI_TitleScene : UI_Scene
             GetText((int)Texts.EnemyLevelText4).text = value;
             UpdateSimulationUI();
         });
-        GetInputField((int)InputFields.InputFieldEnemyLevelText5).onValueChanged.AddListener((value) =>
-        {
-            GetText((int)Texts.EnemyLevelText5).text = value;
-            UpdateSimulationUI();
-        });
-
     }
 
     public void IncreaseStatEnum()
@@ -392,14 +384,12 @@ public class UI_TitleScene : UI_Scene
         GetText((int)Texts.EnemyLevelNameText1).text = $"Hp";
         GetText((int)Texts.EnemyLevelNameText2).text = $"AttackPower";
         GetText((int)Texts.EnemyLevelNameText3).text = $"Defense";
-        GetText((int)Texts.EnemyLevelNameText4).text = $"Attack Constant";
-        GetText((int)Texts.EnemyLevelNameText5).text = $"Defense Constant";
+        GetText((int)Texts.EnemyLevelNameText4).text = $"Defense Constant";
 
         GetText((int)Texts.EnemyLevelText1).text = 0.ToString();
         GetText((int)Texts.EnemyLevelText2).text = 0.ToString();
         GetText((int)Texts.EnemyLevelText3).text = 0.ToString();
         GetText((int)Texts.EnemyLevelText4).text = 0.ToString();
-        GetText((int)Texts.EnemyLevelText5).text = 0.ToString();
         //1회만 업데이트
         UpdateSimulationUI();
     }
@@ -411,8 +401,7 @@ public class UI_TitleScene : UI_Scene
         GetText((int)Texts.EnemyLevelText1).text = enemyTemp.Hp.ToString("F0");
         GetText((int)Texts.EnemyLevelText2).text = enemyTemp.AttackPower.ToString("F0");
         GetText((int)Texts.EnemyLevelText3).text = enemyTemp.DefensePower.ToString("F0");
-        GetText((int)Texts.EnemyLevelText4).text = 0.ToString("F0");
-        GetText((int)Texts.EnemyLevelText5).text = enemyTemp.DefenseConstant.ToString("F0");
+        GetText((int)Texts.EnemyLevelText4).text = enemyTemp.DefenseConstant.ToString("F0");
         UpdateSimulationUI();
     }
     void UpdateSimulationUI()
@@ -428,8 +417,7 @@ public class UI_TitleScene : UI_Scene
         g.Simulation_Enemy_Hp = int.Parse(GetText((int)Texts.EnemyLevelText1).text);
         g.Simulation_Enemy_AttackPower = int.Parse(GetText((int)Texts.EnemyLevelText2).text);
         g.Simulation_Enemy_Defense = int.Parse(GetText((int)Texts.EnemyLevelText3).text);
-        g.Simulation_Enemy_Attack_Constant = int.Parse(GetText((int)Texts.EnemyLevelText4).text);
-        g.Simulation_Enemy_Defense_Constant = int.Parse(GetText((int)Texts.EnemyLevelText5).text);
+        g.Simulation_Enemy_Defense_Constant = int.Parse(GetText((int)Texts.EnemyLevelText4).text);
     }
     IEnumerator SimulationBattleStart()
     {
@@ -457,5 +445,6 @@ public static partial class g
     public static int Simulation_Enemy_Defense;
     public static int Simulation_Enemy_Attack_Constant;
     public static int Simulation_Enemy_Defense_Constant;
+
 
 }

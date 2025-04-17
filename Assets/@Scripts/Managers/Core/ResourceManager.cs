@@ -81,8 +81,11 @@ public class ResourceManager
             int loadCount = 0;
             int totalCount = op.Result.Count;
 
+            Dictionary<string, int> tempCategoryCount = new Dictionary<string, int>();
+
             foreach (var result in op.Result)
             {
+                string key = result.PrimaryKey;
                 if (result.PrimaryKey.Contains(".sprite"))
                 {
                     LoadAsync<Sprite>(result.PrimaryKey, (obj) =>
@@ -118,6 +121,8 @@ public class ResourceManager
         return true;
 
     }
+
+
     public void Clear()
     {
         _resources.Clear();

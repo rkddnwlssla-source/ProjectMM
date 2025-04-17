@@ -94,15 +94,24 @@ public class BattleScene : BaseScene
 
 
     // Skill 관련 Param
-    private float TotalSkill_Level;                          // 스킬레벨
-    private float TotalSkill_PowerIncrease;                  // 공격력 증가량
-    private float TotalSkill_AttackMultiplier;               // 공격력 계수
-    private float TotalSkill_AttackConstant;                 // 공격상수
-    private float TotalSkill_Grade;                 // 공격상수
-    private float[] TotalSkill_RequiredResourcesAmount;      // 필요재화량
-    private Skill.RequiredResources[] RequiredParameter;     // 필요재화 종류
-    private float TotalSkill_AttackCount;                    // 스킬 공격 횟수
-    private float TotalSkill_Damage;                         // 스킬 최종 데미지
+    private float PlayerSkill_Level;                          // 스킬레벨
+    private float PlayerSkill_PowerIncrease;                  // 공격력 증가량
+    private float PlayerSkill_AttackMultiplier;               // 공격력 계수
+    private float PlayerSkill_AttackConstant;                 // 공격상수
+    private float PlayerSkill_Grade;                          // 공격상수
+    private float[] PlayerSkill_RequiredResourcesAmount;      // 필요재화량
+    private Skill.RequiredResources[] PlayerSkillRequiredParameter;     // 필요재화 종류
+    private float PlayerSkill_AttackCount;                    // 스킬 공격 횟수
+    private float PlayerSkill_Damage;                         // 스킬 최종 데미지
+
+    // Skill 관련 Param
+    private float EnemySkill_Level;                          // 스킬레벨
+    private float EnemySkill_PowerIncrease;                  // 공격력 증가량
+    private float EnemySkill_AttackMultiplier;               // 공격력 계수
+    private float EnemySkill_AttackConstant;                 // 공격상수
+    private float EnemySkill_Grade;                          // 공격상수
+    private float EnemySkill_AttackCount;                    // 스킬 공격 횟수
+    private float EnemySkill_Damage;                         // 스킬 최종 데미지
     #endregion
 
     private List<string> LogLines = new List<string>();      // Log 담을 라인리스트
@@ -111,6 +120,7 @@ public class BattleScene : BaseScene
 
     List<Skill> PlayerSkillList = new List<Skill>();
     List<Skill> EnemySkillList = new List<Skill>();
+    List<GameObject> EnemySkillObjectList = new List<GameObject>();
 
     enum BattleSceneState // BattleScene 현재 진행 상태
     {
@@ -243,6 +253,7 @@ public class BattleScene : BaseScene
         TotalPlayer_DefenseConstant = player.DefenseConstant;
         TotalPlayer_Critical = player.CritRate;
         TotalPlayer_CriticalDamageRate = player.CriticalDamageRate;
+        TotalPlayer_DefenseConstant = player.DefenseConstant;
 
         // 나중에 save 된거 보고 수정 필요
         CurrentPlayer_Hp = TotalPlayer_Hp;
@@ -251,6 +262,7 @@ public class BattleScene : BaseScene
         CurrentPlayer_Critical = TotalPlayer_Critical;
         CurrentPlayer_CriticalDamageRate = TotalPlayer_CriticalDamageRate;
         CurrentPlayer_DefensePower = TotalPlayer_DefensePower;
+        CurrentPlayer_DefenseConstant = TotalPlayer_DefenseConstant;
 
         //TotalPlayer_Hp = player.Hp;
         //TotalPlayer_Stamina = player.Stamina;
@@ -282,6 +294,7 @@ public class BattleScene : BaseScene
         TotalEnemy_DefenseConstant = enemy.DefenseConstant;
         TotalEnemy_Critical = enemy.CritRate;
         TotalEnemy_CriticalDamageRate = enemy.CriticalDamageRate;
+        TotalEnemy_DefenseConstant = enemy.DefenseConstant;
 
         // 나중에 save 된거 보고 수정 필요
         CurrentEnemy_Hp = TotalEnemy_Hp;
@@ -290,6 +303,7 @@ public class BattleScene : BaseScene
         CurrentEnemy_Critical = TotalEnemy_Critical;
         CurrentEnemy_CriticalDamageRate = TotalEnemy_CriticalDamageRate;
         CurrentEnemy_DefensePower = TotalEnemy_DefensePower;
+        CurrentEnemy_DefenseConstant = TotalEnemy_DefenseConstant;
 
         if (g.Simulation_Battle)
         {
@@ -490,34 +504,34 @@ public class BattleScene : BaseScene
         ClickSkillName = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name;
         ClickSkillObject = go.transform.GetChild(go.transform.childCount - 1).gameObject;
         //ClickSkill = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.GetComponent<Skill>();
-        TotalSkill_Level = ClickSkill.Level;
-        TotalSkill_PowerIncrease = ClickSkill.PowerIncrease;
-        TotalSkill_AttackMultiplier = ClickSkill.AttackMultiplier;
-        TotalSkill_AttackConstant = ClickSkill.AttackConstant;
-        TotalSkill_AttackCount = ClickSkill.AttackCount;
+        PlayerSkill_Level = ClickSkill.Level;
+        PlayerSkill_PowerIncrease = ClickSkill.PowerIncrease;
+        PlayerSkill_AttackMultiplier = ClickSkill.AttackMultiplier;
+        PlayerSkill_AttackConstant = ClickSkill.AttackConstant;
+        PlayerSkill_AttackCount = ClickSkill.AttackCount;
 
-        TotalSkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
-        RequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
+        PlayerSkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
+        PlayerSkillRequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
 
 
         for (int i = 0; i < ClickSkill.RequiredResourcesAmount.Length; i++)
         {
-            TotalSkill_RequiredResourcesAmount[i] = ClickSkill.RequiredResourcesAmount[i];
-            RequiredParameter[i] = ClickSkill.RequiredParameter[i];
+            PlayerSkill_RequiredResourcesAmount[i] = ClickSkill.RequiredResourcesAmount[i];
+            PlayerSkillRequiredParameter[i] = ClickSkill.RequiredParameter[i];
 
             // 재화 사용 비교해서 스킬 사용 가능한지 Check
-            if (RequiredParameter[i] != Skill.RequiredResources.None)
+            if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
             {
-                if (RequiredParameter[i] == Skill.RequiredResources.Hp)
+                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
                 {
-                    if (TotalPlayer_Hp < TotalSkill_RequiredResourcesAmount[i])
+                    if (TotalPlayer_Hp < PlayerSkill_RequiredResourcesAmount[i])
                     {
                         yield break;
                     }
                 }
-                if (RequiredParameter[i] == Skill.RequiredResources.Stamina)
+                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
                 {
-                    if (TotalPlayer_Stamina < TotalSkill_RequiredResourcesAmount[i])
+                    if (TotalPlayer_Stamina < PlayerSkill_RequiredResourcesAmount[i])
                     {
                         yield break;
                     }
@@ -543,23 +557,23 @@ public class BattleScene : BaseScene
 
         // 필요 재화량 감소,, 플레이어턴에만,, 적 재화 감소는 차후에
 
-        for (int i = 0; i < TotalSkill_RequiredResourcesAmount.Length; i++)
+        for (int i = 0; i < PlayerSkill_RequiredResourcesAmount.Length; i++)
         {
-            if (RequiredParameter[i] != Skill.RequiredResources.None)
+            if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
             {
-                if (RequiredParameter[i] == Skill.RequiredResources.Hp)
+                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
                 {
-                    TotalPlayer_Hp -= TotalSkill_RequiredResourcesAmount[i];
+                    TotalPlayer_Hp -= PlayerSkill_RequiredResourcesAmount[i];
                 }
-                if (RequiredParameter[i] == Skill.RequiredResources.Stamina)
+                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
                 {
-                    TotalPlayer_Stamina -= TotalSkill_RequiredResourcesAmount[i];
+                    TotalPlayer_Stamina -= PlayerSkill_RequiredResourcesAmount[i];
                 }
             }
         }
 
         // 스킬 횟수 보고 연속 사용 
-        StartCoroutine(PlayerSkillRun((int)TotalSkill_AttackCount));
+        StartCoroutine(PlayerSkillRun((int)PlayerSkill_AttackCount));
 
         StartCoroutine(PlayerTurnEndClick());
 
@@ -576,16 +590,16 @@ public class BattleScene : BaseScene
             // 공격 스킬인경우
             if (ClickSkill.SkillType == ESkillType.Attack)
             {
-                if (TotalSkill_AttackCount >= 1)
+                if (PlayerSkill_AttackCount >= 1)
                 {
                     // Skill Damage 계산
-                    TotalSkill_Damage = NormalSkillDamageCalculation(TotalPlayer_AttackPower, TotalSkill_AttackMultiplier, g.InnerPower_Level, g.ExternalPower_Level);
+                    PlayerSkill_Damage = NormalSkillDamageCalculation(TotalPlayer_AttackPower, PlayerSkill_AttackMultiplier, g.InnerPower_Level, g.ExternalPower_Level);
 
                     // Defense 적용
-                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentEnemy_DefensePower,CurrentEnemy_DefenseConstant);
+                    PlayerSkill_Damage = ReduceDamageByDefense(PlayerSkill_Damage, CurrentEnemy_DefensePower, CurrentEnemy_DefenseConstant);
 
                     // Damage 적용
-                    TotalEnemy_Hp = TotalEnemy_Hp - TotalSkill_Damage;
+                    TotalEnemy_Hp = TotalEnemy_Hp - PlayerSkill_Damage;
 
                     // 스킬 네임별로 애니메이션?
                     StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
@@ -593,7 +607,7 @@ public class BattleScene : BaseScene
                     // Damage 텍스트 PoP
                     BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
                  ((BattleStateMainNum == (int)BattleSceneState.PlayerTurn) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 $" <color=red>{TotalSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
+                 $" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
                     StartCoroutine(BattleTextUpdate());
                 }
             }
@@ -612,17 +626,17 @@ public class BattleScene : BaseScene
             // 공격 스킬인경우
             if (ClickSkill.SkillType == ESkillType.Attack)
             {
-                if (TotalSkill_AttackCount >= 1)
+                if (EnemySkill_AttackCount >= 1)
                 {
 
                     // Skill Damage 계산, 적은 5,5고정(임시)
-                    TotalSkill_Damage = NormalSkillDamageCalculation(TotalEnemy_AttackPower, TotalSkill_AttackMultiplier,5, 5);
+                    EnemySkill_Damage = NormalSkillDamageCalculation(TotalEnemy_AttackPower, EnemySkill_AttackMultiplier, 5, 5);
 
                     // Defense 적용
-                    TotalSkill_Damage = ReduceDamageByDefense(TotalSkill_Damage, CurrentPlayer_DefensePower,CurrentPlayer_DefenseConstant);
+                    EnemySkill_Damage = ReduceDamageByDefense(EnemySkill_Damage, CurrentPlayer_DefensePower, CurrentPlayer_DefenseConstant);
 
                     // Damage 적용
-                    TotalPlayer_Hp = TotalPlayer_Hp - TotalSkill_Damage;
+                    TotalPlayer_Hp = TotalPlayer_Hp - EnemySkill_Damage;
 
                     // 스킬 네임별로 애니메이션?
                     StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
@@ -630,7 +644,7 @@ public class BattleScene : BaseScene
                     // Damage 텍스트 PoP
                     BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
                  ((BattleStateMainNum == (int)BattleSceneState.PlayerTurn) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 $" <color=red>{TotalSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
+                 $" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
                     StartCoroutine(BattleTextUpdate());
 
                 }
@@ -652,29 +666,32 @@ public class BattleScene : BaseScene
         {
             EnemySkillRunning = true;
             //랜덤 스킬
-            Skill[] skillList = { Skill_A, Skill_B, Skill_C, Skill_D, Skill_E };
+
+            //Skill[] skillList = { Skill_A, Skill_B, Skill_C, Skill_D, Skill_E };
             //ClickSkill = skillList[Random.Range(0, skillList.Length)];
-            ClickSkill = EnemySkillList[Random.Range(0, EnemySkillList.Count())];
+            int randomCount = Random.Range(0, EnemySkillList.Count() + 1);
+            ClickSkill = EnemySkillList[randomCount];
+            ClickSkillObject = EnemySkillObjectList[randomCount];
         }
         else
         {
             yield break;
-            // 클릭한 스킬 정보 가져오기
-            // 안에 뭐가 있을경우 추가시 제일 마지막 자식으로 들어가짐
-            GameObject go = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
-            ClickSkill = go.transform.GetChild(go.transform.childCount - 1).GetComponent<Skill>();
+            //// 클릭한 스킬 정보 가져오기
+            //// 안에 뭐가 있을경우 추가시 제일 마지막 자식으로 들어가짐
+            //GameObject go = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
+            //ClickSkill = go.transform.GetChild(go.transform.childCount - 1).GetComponent<Skill>();
         }
         //ClickSkill = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.GetComponent<Skill>();
-        TotalSkill_Level = ClickSkill.Level;
-        TotalSkill_PowerIncrease = ClickSkill.PowerIncrease;
-        TotalSkill_AttackMultiplier = ClickSkill.AttackMultiplier;
-        TotalSkill_AttackConstant = ClickSkill.AttackConstant;
-        TotalSkill_AttackCount = ClickSkill.AttackCount;
+        EnemySkill_Level = ClickSkill.Level;
+        EnemySkill_PowerIncrease = ClickSkill.PowerIncrease;
+        EnemySkill_AttackMultiplier = ClickSkill.AttackMultiplier;
+        EnemySkill_AttackConstant = ClickSkill.AttackConstant;
+        EnemySkill_AttackCount = ClickSkill.AttackCount;
 
-        TotalSkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
-        RequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
+        //EnemySkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
+        //EnemySkillRequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
 
-        StartCoroutine(EnemySkillRun((int)TotalSkill_AttackCount));
+        StartCoroutine(EnemySkillRun((int)EnemySkill_AttackCount));
 
         StartCoroutine(EnemyTurnEnd());
 
@@ -685,11 +702,13 @@ public class BattleScene : BaseScene
     float ReduceDamageByDefense(float totalSkillDamage, float defensePower, float denfenseConstant)
     {
         float reduceDamage = 0;
-        reduceDamage = totalSkillDamage  - totalSkillDamage * (defensePower / (defensePower + denfenseConstant));
+        reduceDamage = totalSkillDamage - totalSkillDamage * (defensePower / (defensePower + denfenseConstant));
+
+        reduceDamage = Mathf.Floor(reduceDamage); //소수점 제외
 
         return reduceDamage;
     }
-    
+
     // 플레이어 공격력, 공력 레벨 적용
     float NormalSkillDamageCalculation(float playerTotalPower, float skillAttackMultiplier, int innerPowerLevel, int externalPowerLevel)
     {
@@ -765,14 +784,95 @@ public class BattleScene : BaseScene
     //시작시 UI에 Prefab 로드
     void UIPrefabLoad()
     {
+        StartCoroutine(SkillLoad());
+        //// Skill 프리팹들 모두 불러오기
+        ////GameObject[] loadedSkills = Resources.LoadAll<GameObject>("Prefabs/Skill"); // 폴더 경로에 맞게 수정
+        ////GameObject[] EnemyLoadedSkills = Resources.LoadAll<GameObject>("Prefabs/EnemySkill"); // 폴더 경로에 맞게 수정
+        //List<Skill> skillList = new List<Skill>();
+        //List<Skill> enemySkillList = new List<Skill>();
+        //int skillCount = 0;
+        //int enemySkillCount = 0;
+
+        //Managers.Resource.GetAssetCountByLabel("Skill", (count) =>
+        //{
+        //    skillCount = count;
+        //});
+        //Managers.Resource.GetAssetCountByLabel("EnemySkill", (count) =>
+        //{
+        //    enemySkillCount = count;
+        //});
+
+        //for (int i = 0; i < skillCount; i++)
+        //{
+        //    skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
+        //}
+        //for (int i = 0; i < enemySkillCount; i++)
+        //{
+        //    enemySkillList.Add(Managers.Object.SpawnEnemySkill<Skill>(new Vector3Int(0, 0, 0), i));
+        //}
+
+        ////for (int i = 0; i < loadedSkills.Length; i++)
+        ////{
+        ////    skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
+        ////}
+
+        ////for (int i = 0; i < EnemyLoadedSkills.Length; i++)
+        ////{
+        ////    enemySkillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
+        ////}
+
+        //SkillMix(skillList);
+        //PlayerSkillList = skillList;
+        //EnemySkillList = enemySkillList;
+
+        //Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
+        //Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+        //Skill_A.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_A.Name;
+
+        //Skill_B = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
+        //Skill_B.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+        //Skill_B.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_B.Name;
+
+        //Skill_C = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
+        //Skill_C.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+        //Skill_C.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_C.Name;
+
+        //Skill_D = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
+        //Skill_D.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+        //Skill_D.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_D.Name;
+
+        //Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
+        //Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+        //Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
+
+    }
+    IEnumerator SkillLoad()
+    {
+        // 스킬 갯수 로드시 비동기로 로드해야되서...
         List<Skill> skillList = new List<Skill>();
-        for (int i = 0; i <= 13; i++)
+        List<Skill> enemySkillList = new List<Skill>();
+        List<GameObject> enemySkillObjectList = new List<GameObject>();
+        int skillCount = 14;
+        int enemySkillCount = 3;
+
+        //skillCount =  Managers.Resource.AssetCountByKey.TryGetValue("Skill", out var count) ? count : 0;
+        //enemySkillCount =  Managers.Resource.AssetCountByKey.TryGetValue("EnemySkill", out var enemyCount) ? enemyCount : 0;
+
+        for (int i = 0; i < skillCount; i++)
         {
             skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
         }
+        for (int i = 0; i < enemySkillCount; i++)
+        {
+            enemySkillList.Add(Managers.Object.SpawnEnemySkill<Skill>(new Vector3Int(0, 0, 0), i));
+            enemySkillObjectList.Add(Managers.Object.SpawnEnemySkillObject(new Vector3Int(0, 0, 0), i));
+        }
+
+
         SkillMix(skillList);
         PlayerSkillList = skillList;
-        EnemySkillList = skillList;
+        EnemySkillList = enemySkillList;
+        EnemySkillObjectList = enemySkillObjectList;
 
         Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
         Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
@@ -793,13 +893,7 @@ public class BattleScene : BaseScene
         Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
         Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
         Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
-
-
-        //SkillDefense = Managers.Object.Spawn<Skill>(new Vector3Int(0, 0, 0));
-        //Skill_A = Managers.Object.CreateObject<Skill>(new Vector3Int(0, 0, 0));
-        //Skill_B = Managers.Object.CreateObject<Skill>(new Vector3Int(0, 0, 0));
-        //Skill_C = Managers.Object.CreateObject<Skill>(new Vector3Int(0, 0, 0));
-        //Skill_Combo = Managers.Object.CreateObject<Skill>(new Vector3Int(0, 0, 0));
+        yield break;
     }
 
     void SkillMix(List<Skill> skillList)
@@ -925,10 +1019,10 @@ public class BattleScene : BaseScene
 
     IEnumerator SKillAnimation(int skill_ID, int BattleStateMainNum)
     {
-        if (!Managers.Resource.IsDataExist("Skill" + skill_ID.ToString() + "Animation"))
-        {
-            yield break;
-        }
+        //if (!Managers.Resource.IsDataExist("Skill" + skill_ID.ToString() + "Animation"))
+        //{
+        //    yield break;
+        //}
 
         GameObject hitUI;
 
@@ -943,6 +1037,41 @@ public class BattleScene : BaseScene
         }
 
         hitUI.SetActive(true);
+
+        // Animator가 없으면 추가
+        if (hitUI.GetComponent<Animator>() == null)
+        {
+            hitUI.AddComponent<Animator>();
+        }
+
+        // Prefab안에 들어있는 Animation 이용하는 방식
+
+        Animator fallbackAnimator = ClickSkillObject.GetComponent<Animator>();
+        if (fallbackAnimator != null)
+        {
+            hitUI.GetComponent<Animator>().runtimeAnimatorController = fallbackAnimator.runtimeAnimatorController;
+        }
+        else
+        {
+            hitUI.SetActive(false);
+            Debug.LogWarning("ClickSkillObject에 Animator가 없음");
+        }
+
+        yield return new WaitForSeconds(0.8f);
+        hitUI.SetActive(false);
+        yield break;
+
+
+
+
+
+
+
+
+
+
+
+
         GameObject go = Managers.Resource.Instantiate("Skill" + skill_ID.ToString() + "Animation");
         go.name = "skillName";
         //go.transform.position = UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.EnemySkillHitPanel).transform.position;
@@ -957,6 +1086,23 @@ public class BattleScene : BaseScene
         yield return new WaitForSeconds(0.8f);  // 스킬 0.5초 프레임 고려... 프레임 수도 넣을까?
         hitUI.SetActive(false);
         yield break;
+
+        // 애니메이션 따로 Load 해서 넣는 방식
+
+        //GameObject go = Managers.Resource.Instantiate("Skill" + skill_ID.ToString() + "Animation");
+        //go.name = "skillName";
+        ////go.transform.position = UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.EnemySkillHitPanel).transform.position;
+        //go.GetComponent<AudioSource>().Play();
+
+        //// Animator가 없으면 추가
+        //if (hitUI.GetComponent<Animator>() == null)
+        //{
+        //    hitUI.AddComponent<Animator>();
+        //}
+        //hitUI.GetComponent<Animator>().runtimeAnimatorController = go.GetComponent<Animator>().runtimeAnimatorController;
+        //yield return new WaitForSeconds(0.8f);  // 스킬 0.5초 프레임 고려... 프레임 수도 넣을까?
+        //hitUI.SetActive(false);
+        //yield break;
     }
 
     IEnumerator TextUpdate()

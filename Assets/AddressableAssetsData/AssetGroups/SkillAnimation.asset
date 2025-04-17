@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: SkillAnimation
+  m_EditorClassIdentifier: 
+  m_GroupName: SkillAnimation
+  m_Data:
+    m_SerializedData: []
+  m_GUID: f94bf6ca6588edd49b40694f27e9f3ba
+  m_SerializeEntries:
+  - m_GUID: 47535671b1e6591408f6490c8d1ee60f
+    m_Address: Skill12Animation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 65693f9ba06f4c24e8a545d70718265e
+    m_Address: Skill13Animation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91c538200309d6a428fee1808e38770c
+    m_Address: Skill2Animation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2f7af7d1714a2c44ba852950c21a6b9
+    m_Address: Skill3Animation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3b34cd1d0f58d714b8b4fcf9c86bdbb4, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: aba5265b010740e40a3285123b24f490, type: 2}
+    - {fileID: 11400000, guid: 1e53289047700664ca783f654d11ee74, type: 2}

@@ -128,7 +128,7 @@ public class ObjectManager
     {
         string prefabName = typeof(T).Name;
 
-        GameObject go = Managers.Resource.Instantiate(prefabName+ skill_ID.ToString());
+        GameObject go = Managers.Resource.Instantiate(prefabName + skill_ID.ToString());
         go.name = prefabName;
         go.transform.position = position;
 
@@ -161,8 +161,51 @@ public class ObjectManager
 
         return obj as T;
     }
+    public T SpawnEnemySkill<T>(Vector3 position, int skill_ID) where T : BaseObject
+    {
+        string prefabName = typeof(T).Name;
+
+        GameObject go = Managers.Resource.Instantiate("Enemy" + prefabName + (skill_ID).ToString());
+        go.name = prefabName;
+        go.transform.position = position;
+
+        BaseObject obj = go.GetComponent<BaseObject>();
 
 
+        if (obj.ObjectType == EObjectType.Skill)
+        {
+            Skill skill = go.GetComponent<Skill>();
+
+            go.name = skill.Name;
+
+            switch (skill.SkillType)
+            {
+                case ESkillType.Attack:
+                    obj.transform.parent = SkillRoot;
+                    Skill attackSkill = skill as Skill;
+                    Hash_Skill.Add(attackSkill);
+                    break;
+            }
+
+            // TODO
+        }
+
+        else if (obj.ObjectType == EObjectType.Projectile)
+        {
+            // TODO
+        }
+
+
+        return obj as T;
+    }
+    public GameObject SpawnEnemySkillObject(Vector3 position, int skill_ID)
+    {
+        string prefabName = "EnemySkill" + skill_ID.ToString();
+        GameObject go = Managers.Resource.Instantiate(prefabName);
+        go.name = prefabName;
+        go.transform.position = position;
+        return go;
+    }
     //public void Despawn<T>(T obj) where T : BaseObject
     //{
     //	EObjectType objectType = obj.ObjectType;

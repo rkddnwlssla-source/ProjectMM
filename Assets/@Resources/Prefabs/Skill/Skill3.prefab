@@ -54,7 +54,7 @@ MonoBehaviour:
   Name: "\uBC31\uD638\uAC80\uBB34"
   Level: 1
   PowerIncrease: 5
-  AttackMultiplier: 1.22
+  AttackMultiplier: 1.3
   AttackConstant: 80
   RequiredResourcesAmount:
   - 3

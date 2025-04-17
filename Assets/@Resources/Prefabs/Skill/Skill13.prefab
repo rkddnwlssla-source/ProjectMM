@@ -62,11 +62,11 @@ MonoBehaviour:
   Name: "\uC774\uAE30\uC5B4\uAC80"
   Level: 1
   PowerIncrease: 5
-  AttackMultiplier: 1.22
+  AttackMultiplier: 1.2
   AttackConstant: 50
   RequiredResourcesAmount: []
   RequiredParameter: 
-  AttackCount: 4
+  AttackCount: 3
   Skill_ID: 13
   SkillGrade: 3
 --- !u!114 &4334347246526739556
