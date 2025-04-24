@@ -11,8 +11,8 @@ public class TitleScene : BaseScene
 			return false;
 
 		SceneType = Define.EScene.TitleScene;
-
-		//StartLoadAssets();
+		Application.targetFrameRate = 60; // 프레임 고정
+										  //StartLoadAssets();
 
 		return true;
 	}

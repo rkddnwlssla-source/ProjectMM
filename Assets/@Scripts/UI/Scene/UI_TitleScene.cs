@@ -87,6 +87,8 @@ public class UI_TitleScene : UI_Scene
     {
         if (base.Init() == false)
             return false;
+        
+        Application.targetFrameRate = 60; // 프레임 고정
 
         BindObject();
 
@@ -106,6 +108,7 @@ public class UI_TitleScene : UI_Scene
 
         return true;
     }
+
 
     private void Update()
     {

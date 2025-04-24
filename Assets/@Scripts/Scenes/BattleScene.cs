@@ -22,7 +22,7 @@ public class BattleScene : BaseScene
     private int EnemyAttackTimes;                            // 턴마다 적이 공격가능한 횟수
     private string BattleText;                               // Battle 중 표시되는 text 내용
     private bool PlayerSkillRunning;                         // 플레이어 스킬 시전중
-    private bool EnemySkillRunning;                         // 적 스킬 시전중
+    private bool EnemySkillRunning;                          // 적 스킬 시전중
 
 
 
@@ -142,6 +142,7 @@ public class BattleScene : BaseScene
     {
         if (base.Init() == false)
             return false;
+        Application.targetFrameRate = 60; // 프레임 고정
 
         SceneType = EScene.BattleScene;
 
@@ -669,7 +670,7 @@ public class BattleScene : BaseScene
 
             //Skill[] skillList = { Skill_A, Skill_B, Skill_C, Skill_D, Skill_E };
             //ClickSkill = skillList[Random.Range(0, skillList.Length)];
-            int randomCount = Random.Range(0, EnemySkillList.Count() + 1);
+            int randomCount = Random.Range(0, EnemySkillList.Count());
             ClickSkill = EnemySkillList[randomCount];
             ClickSkillObject = EnemySkillObjectList[randomCount];
         }

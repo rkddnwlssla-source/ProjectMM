@@ -109,6 +109,7 @@ public class MainScene : BaseScene
     {
         if (base.Init() == false)
             return false;
+        Application.targetFrameRate = 60; // 프레임 고정
 
         SceneType = EScene.MainScene;
 
