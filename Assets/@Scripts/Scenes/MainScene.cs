@@ -56,11 +56,16 @@ public class MainScene : BaseScene
 
     private bool playerInitOK;
 
-    enum MainSceneState // MainScene 현재 진행 상태
+    enum MainSceneState         // MainScene 현재 상태
     {
-        Idle = 0, // 초기 상태
-        StorySelect = 10,    // 선택지 골라야 되는 상태
-        BattleState = 20,    // 전투 진입
+        Idle = 0,               // 초기 Load 전 상태
+        Standby = 10,           // 행동 대기 상태
+        Request = 20,           // 의뢰 진입
+        Shop = 30,              // 상점 진입
+        MainStory = 40,         // Main 스토리 진입
+        EnterSubAction = 50,    // 일반 행동 진입
+        StorySelect = 100,      // 선택지 골라야 되는 상태
+        BattleState = 200,      // 전투 Scene 진입
     }
 
     enum MainUIImageStateEnum  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
@@ -71,7 +76,7 @@ public class MainScene : BaseScene
         StoryState3 = 3,
         StoryState4 = 4,
     }
-    enum MainNaviPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
+    enum MainNaviPanelName  // 하단 네비바 클릭시 UI 변경 목적으로 설정 
     {
         Store = 0,
         Map,
@@ -93,8 +98,8 @@ public class MainScene : BaseScene
     }
 
     #region StoryDataStats
-    private int[] StoryID { get; set; }    // StoryID = 시작 100 111,121, 211 이런식
-    private string[] StoryName { get; set; }  //스토리 제목
+    //private int[] StoryID { get; set; }    // StoryID = 시작 100 111,121, 211 이런식
+    //private string[] StoryName { get; set; }  //스토리 제목
     private string[] StoryBundle { get; set; }    //스토리 #N 단위 한묶음
     private int[] NeedSelect { get; set; }    // Select 가 필요한 스토리인지
     private string[] Select1 { get; set; }    // 1번째 선택지 string
@@ -105,6 +110,70 @@ public class MainScene : BaseScene
     private string[] Select3MoveNum { get; set; }
 
     #endregion
+
+    #region ScenarioData // 신버전 2025.05~
+    private int[] ScenarioDataTemplateID { get; set; }   // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
+    private int[] ScenarioSN { get; set; }   // 메인 서브 구분자 (main = 1, sub = 2)
+    private int[] RelCharacterID { get; set; }   // 관계 인물ID(Default 0 관계 없음, 숫자 101~199, 101=수상한 노인, 102=, 103=... ) / 우호도
+    private int[] RelClanID { get; set; }   // 관계 문파ID(Default 0 관계 없음, 숫자 201~199, 201=, 202=, 203=... ) / 우호도 및 명성
+    private int[] StoryYear { get; set; }   // 스토리 발생 년도(1115~1130)
+    private int[] StroyMonth { get; set; }   // 스토리 발생 달(01~12)
+    private int[] ScenarioID { get; set; }   // 기획자가 Scenario구분하기 위한 ID - 숫자(1~9(시나리오 구분)+ 01~99(시나리오 진행도) + 1~9(시나리오 가지) => 4자리,  첫 번째 시나리오 1 + 첫 번째 시나리오 진행도 01 + 시나리오 가지 1 => 1011)
+    private int[] StoryID { get; set; }   // 기획자가 Story구분하기 위한 ID - ScenarioID + 001 ~ 999
+    private string[] StoryName { get; set; }   // 스토리 명칭(부제)
+    private string[] StoryDetail { get; set; }   // 스토리 내용
+    private string[] Choices1 { get; set; }   // (Default 0 일시 아무것도 안뜸)1번째 선택지 내용
+    private string[] Choices2 { get; set; }   // (Default 0 일시 아무것도 안뜸)2번째 선택지 내용
+    private string[] Choices3 { get; set; }   // (Default 0 일시 아무것도 안뜸)3번째 선택지 내용
+    private int[] ChoiceEffectID1 { get; set; }   // (Default 0=효과 없음) 1번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+    private int[] ChoiceEffectID2 { get; set; }   // (Default 0=효과 없음) 2번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+    private int[] ChoiceEffectID3 { get; set; }   // (Default 0=효과 없음) 3번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+    private int[] NextStoryID1 { get; set; }   // (Default 0)선택지 1번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+    private int[] NextStoryID2 { get; set; }   // (Default 0)선택지 2번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+    private int[] NextStoryID3 { get; set; }   // (Default 0)선택지 3번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+    private int[] SpeackerID { get; set; }   // (Default 0=시스템) 인물 ID 1001~1999, 1001=Player , 1002=, 1003= )		-> 인물ID 와 초상화ID 는 같이 가져가는게 좋을듯(전체ID가 아님, 추후 Speaker =011, PortraitID =021 이런식으로, 수상한노인초상화=055, 011055, 021055 이렇게 가져가는게 맞을듯)
+    private int[] PortraitID { get; set; }    // (Default 0=초상화 없음) 초상화 ID 1001~1999, 1001=Player, 1002=, 1003= )
+
+    #endregion
+
+    #region StoryEventData // 신버전 2025.05~
+
+    private int StoryEventDataTemplateID { get; set; }       // 소스내부 전역구분용, EventData.DataTemplateID -> 30001번부터 순차적으로 시작 
+    private int EventID { get; set; }              // 기획자가 Story구분하기 위한 ID (최소 3자리 생각중) -> 영문 + 숫자 
+    private string EventName { get; set; }         // 이벤트 명칭(부제 -> 흉, 길, 대길)
+    private string EventDetail { get; set; }       // 이벤트 내용
+    private int EventEffectNo { get; set; }        // 이벤트 발생 효과(1 = 수련 효과 50% 증가, 2 =의뢰 보상 50% 증가, 3 =수련 효과 100% 증가, 4=의뢰 보상 100% 증가, 5 = 수련 효과 50% 감소, 6 = 의뢰 보상 50% 감소, 7 = 금전 획득, 10=수련효과 50%증가&의뢰 보상 50%증가... ~ 999)
+
+
+    #endregion
+
+    #region StoryEffectData // 신버전 2025.05~
+    private int StoryEffectDataTemplateID { get; set; }       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
+    private int EffectID { get; set; }             // Effect 구분 위한 ID(1~999)
+    private int EffectNo1 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int EffectValueNo1 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int EffectNo2 { get; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int EffectValueNo2 { get; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int EffectNo3 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int EffectValueNo3 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int EffectNo4 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int EffectValueNo4 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int EffectNo5 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int EffectValueNo5 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+
+
+    #endregion
+    #region ScenarioSelectData // 신버전 2025.05~
+    private int ScenarioSelectDataTemplateID { get; set; }       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
+    private int CurrentScenarioID1 { get; set; }   // 현재 ScenarioID, ScenarioDataSelect Templete 마다 고유하게 1개의 number만 존재
+    private int NextScenarioID1 { get; set; }      // 명성 우호도 동시만족시 진입되는 시나리오ID
+    private int NextScenarioID2 { get; set; }      // 명성 우호도 만족 안될시 진입되는 시나리오ID
+    private int FriendshipCheck { get; set; }      // (Dafault 0 일시 우호도 상관 없는 스토리) 일정 우호도 도달 체크,
+    private int ReputationCheck { get; set; }      // (Default 0 일시 명성 상관 없는 스토리)일정 명성 도달 체크 
+    #endregion
+
+
+
     public override bool Init()
     {
         if (base.Init() == false)

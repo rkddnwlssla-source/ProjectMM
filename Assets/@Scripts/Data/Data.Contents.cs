@@ -31,12 +31,14 @@ namespace Data
         }
     }
     #endregion
+
+    #region StoryData //구버전 2025.04까지
     [Serializable]
     public class StoryData
     {
         public int DataTemplateID;       // 전체 데이터 ID 10001, 10002, ....
         public int StoryID;              // Story 번호 1,2,3 ....
-        public string StoryName;         //Story 제목
+        public string StoryName;         // Story 제목
         public string StoryBundle;       // Story 내용
         public int NeedSelect;           // 선택지 있는지, 없으면 0 있으면 1, 전투 = 2, 엔딩류? 3?
         public string Select1;           // 선택지 내용
@@ -60,4 +62,152 @@ namespace Data
             return dict;
         }
     }
+    #endregion
+
+    #region StoryData // 신버전, 2025.05~
+    /// <summary>
+    /// Excel 형식으로 제작
+    /// .csv -> UTF-8 형식으로 저장
+    /// StoryData.csv(UTF-8) 로 전달 -> Unity -> StoryData.Json 으로 변환
+    /// 
+    /// ScenarioData & EventData 두개로 구분
+    /// 
+    /// 정확한 구분 기준은 미정
+    /// 
+    /// 동일한 templete 사용예정 => 별도로 관리해야될듯
+    /// 
+    /// * 모든 선택지 및 번호 매김은 1부터 진행, 0은 공백과 동일하게 인식
+    /// </summary>
+
+    [Serializable]
+    public class ScenarioData
+    {
+        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
+        public int ScenarioSN;           // 메인 서브 구분자 (main = 1, sub = 2)
+        public int RelCharacterID;       // 관계 인물ID(Default 0 관계 없음, 숫자 101~199, 101=수상한 노인, 102=, 103=... ) / 우호도
+        public int RelClanID;            // 관계 문파ID(Default 0 관계 없음, 숫자 201~199, 201=, 202=, 203=... ) / 우호도 및 명성
+        public int StoryYear;            // 스토리 발생 년도(1115~1130)
+        public int StroyMonth;           // 스토리 발생 달(01~12)
+        public int ScenarioID;           // 기획자가 Scenario구분하기 위한 ID - 숫자(1~9(시나리오 구분)+ 01~99(시나리오 진행도) + 1~9(시나리오 가지) => 4자리,  첫 번째 시나리오 1 + 첫 번째 시나리오 진행도 01 + 시나리오 가지 1 => 1011)
+        public int StoryID;              // 기획자가 Story구분하기 위한 ID - ScenarioID + 001 ~ 999
+        public string StoryName;         // 스토리 명칭(부제)
+        public string StoryDetail;       // 스토리 내용
+        public string Choices1;          // (Default 0 일시 아무것도 안뜸)1번째 선택지 내용
+        public string Choices2;          // (Default 0 일시 아무것도 안뜸)2번째 선택지 내용
+        public string Choices3;          // (Default 0 일시 아무것도 안뜸)3번째 선택지 내용
+        public int ChoiceEffectID1;      // (Default 0=효과 없음) 1번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+        public int ChoiceEffectID2;      // (Default 0=효과 없음) 2번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+        public int ChoiceEffectID3;      // (Default 0=효과 없음) 3번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
+        public int NextStoryID1;         // (Default 0)선택지 1번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+        public int NextStoryID2;         // (Default 0)선택지 2번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+        public int NextStoryID3;         // (Default 0)선택지 3번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+        public int SpeackerID;           // (Default 0=시스템) 인물 ID 1001~1999, 1001=Player , 1002=, 1003= )		-> 인물ID 와 초상화ID 는 같이 가져가는게 좋을듯(전체ID가 아님, 추후 Speaker =011, PortraitID =021 이런식으로, 수상한노인초상화=055, 011055, 021055 이렇게 가져가는게 맞을듯)
+        public int PortraitID;           // (Default 0=초상화 없음) 초상화 ID 1001~1999, 1001=Player, 1002=, 1003= )
+    }
+    [Serializable]
+    public class ScenarioDataLoader : ILoader<int, ScenarioData>
+    {
+        public List<ScenarioData> ScenarioData = new List<ScenarioData>();
+
+        public Dictionary<int, ScenarioData> MakeDict()
+        {
+            Dictionary<int, ScenarioData> dict = new Dictionary<int, ScenarioData>();
+            foreach (ScenarioData scenarioData in ScenarioData)
+                dict.Add(scenarioData.DataTemplateID, scenarioData);
+
+            return dict;
+        }
+    }
+
+
+    [Serializable]
+    public class StoryEventData
+    {
+        public int DataTemplateID;       // 소스내부 전역구분용, EventData.DataTemplateID -> 30001번부터 순차적으로 시작 
+        public int EventID;              // 기획자가 Story구분하기 위한 ID (최소 3자리 생각중) -> 영문 + 숫자 
+        public string EventName;         // 이벤트 명칭(부제 -> 흉, 길, 대길)
+        public string EventDetail;       // 이벤트 내용
+        public int EventEffectNo;        // 이벤트 발생 효과(1 = 수련 효과 50% 증가, 2 =의뢰 보상 50% 증가, 3 =수련 효과 100% 증가, 4=의뢰 보상 100% 증가, 5 = 수련 효과 50% 감소, 6 = 의뢰 보상 50% 감소, 7 = 금전 획득, 10=수련효과 50%증가&의뢰 보상 50%증가... ~ 999)
+
+    }
+    [Serializable]
+    public class StoryEventDataLoader : ILoader<int, StoryEventData>
+    {
+        public List<StoryEventData> StoryEventData = new List<StoryEventData>();
+
+        public Dictionary<int, StoryEventData> MakeDict()
+        {
+            Dictionary<int, StoryEventData> dict = new Dictionary<int, StoryEventData>();
+            foreach (StoryEventData storyEventData in StoryEventData)
+                dict.Add(storyEventData.DataTemplateID, storyEventData);
+
+            return dict;
+        }
+    }
+
+
+    [Serializable]
+    public class StoryEffectData
+    {
+        public int DataTemplateID;       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
+        public int EffectID;             // Effect 구분 위한 ID(1~999)
+        public int EffectNo1;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+        public int EffectValueNo1;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+        public int EffectNo2;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+        public int EffectValueNo2;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+        public int EffectNo3;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+        public int EffectValueNo3;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+        public int EffectNo4;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+        public int EffectValueNo4;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+        public int EffectNo5;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+        public int EffectValueNo5;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    }
+    [Serializable]
+    public class StoryEffectDataLoader : ILoader<int, StoryEffectData>
+    {
+        public List<StoryEffectData> StoryEffectData = new List<StoryEffectData>();
+
+        public Dictionary<int, StoryEffectData> MakeDict()
+        {
+            Dictionary<int, StoryEffectData> dict = new Dictionary<int, StoryEffectData>();
+            foreach (StoryEffectData storyEffectData in StoryEffectData)
+                dict.Add(storyEffectData.DataTemplateID, storyEffectData);
+
+            return dict;
+        }
+    }
+
+
+    [Serializable]
+    public class ScenarioSelectData
+    {
+        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
+        public int CurrentScenarioID1;   // 현재 ScenarioID, ScenarioDataSelect Templete 마다 고유하게 1개의 number만 존재
+        public int NextScenarioID1;      // 명성 우호도 동시만족시 진입되는 시나리오ID
+        public int NextScenarioID2;      // 명성 우호도 만족 안될시 진입되는 시나리오ID
+        public int FriendshipCheck;      // (Dafault 0 일시 우호도 상관 없는 스토리) 일정 우호도 도달 체크,
+        public int ReputationCheck;      // (Default 0 일시 명성 상관 없는 스토리)일정 명성 도달 체크
+    }
+    [Serializable]
+    public class ScenarioSelectDataLoader : ILoader<int, ScenarioSelectData>
+    {
+        public List<ScenarioSelectData> ScenarioSelectData = new List<ScenarioSelectData>();
+
+        public Dictionary<int, ScenarioSelectData> MakeDict()
+        {
+            Dictionary<int, ScenarioSelectData> dict = new Dictionary<int, ScenarioSelectData>();
+            foreach (ScenarioSelectData scenarioSelectData in ScenarioSelectData)
+                dict.Add(scenarioSelectData.DataTemplateID, scenarioSelectData);
+
+            return dict;
+        }
+    }
+
+
+
+
+
+    #endregion
+
+
 }
