@@ -82,14 +82,14 @@ namespace Data
     [Serializable]
     public class ScenarioData
     {
-        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
-        public int ScenarioSN;           // 메인 서브 구분자 (main = 1, sub = 2)
+        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작
+        public int ScenarioSN;           // 메인 서브 구분자 (에필로그 = 0, main = 1, sub = 2)
         public int RelCharacterID;       // 관계 인물ID(Default 0 관계 없음, 숫자 101~199, 101=수상한 노인, 102=, 103=... ) / 우호도
         public int RelClanID;            // 관계 문파ID(Default 0 관계 없음, 숫자 201~199, 201=, 202=, 203=... ) / 우호도 및 명성
         public int StoryYear;            // 스토리 발생 년도(1115~1130)
         public int StroyMonth;           // 스토리 발생 달(01~12)
-        public int ScenarioID;           // 기획자가 Scenario구분하기 위한 ID - 숫자(1~9(시나리오 구분)+ 01~99(시나리오 진행도) + 1~9(시나리오 가지) => 4자리,  첫 번째 시나리오 1 + 첫 번째 시나리오 진행도 01 + 시나리오 가지 1 => 1011)
-        public int StoryID;              // 기획자가 Story구분하기 위한 ID - ScenarioID + 001 ~ 999
+        public int ScenarioID;           // 기획자가 Scenario구분하기 위한 ID - 4자리 고정, 숫자(1~9(시나리오 구분)+ 01~99(시나리오 진행도) + 1~9(시나리오 가지))
+        public int StoryID;              // 기획자가 Story구분하기 위한 ID - 1 ~ 999
         public string StoryName;         // 스토리 명칭(부제)
         public string StoryDetail;       // 스토리 내용
         public string Choices1;          // (Default 0 일시 아무것도 안뜸)1번째 선택지 내용
@@ -98,11 +98,13 @@ namespace Data
         public int ChoiceEffectID1;      // (Default 0=효과 없음) 1번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
         public int ChoiceEffectID2;      // (Default 0=효과 없음) 2번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
         public int ChoiceEffectID3;      // (Default 0=효과 없음) 3번째 선택지 고를시 발생 Effect, Effect Templete의 EffectID에 매칭하여 미리 만들어둔 Effect 발생
-        public int NextStoryID1;         // (Default 0)선택지 1번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
-        public int NextStoryID2;         // (Default 0)선택지 2번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
-        public int NextStoryID3;         // (Default 0)선택지 3번 선택 이후 다음 스토리 진행될시, 진행될 StoryID, 선택지 없을시(0) 1번 선택지로 NextStory 진행, 0일시 대화씬 종료
+        public int NextStoryID0;         // (Default 0)선택지 없을시 진행될 StoryID
+        public int NextStoryID1;         // (Default 0)선택지 1번 선택 이후 다음 스토리 진행될시, 진행될 StoryID
+        public int NextStoryID2;         // (Default 0)선택지 2번 선택 이후 다음 스토리 진행될시, 진행될 StoryID
+        public int NextStoryID3;         // (Default 0)선택지 3번 선택 이후 다음 스토리 진행될시, 진행될 StoryID
         public int SpeackerID;           // (Default 0=시스템) 인물 ID 1001~1999, 1001=Player , 1002=, 1003= )		-> 인물ID 와 초상화ID 는 같이 가져가는게 좋을듯(전체ID가 아님, 추후 Speaker =011, PortraitID =021 이런식으로, 수상한노인초상화=055, 011055, 021055 이렇게 가져가는게 맞을듯)
         public int PortraitID;           // (Default 0=초상화 없음) 초상화 ID 1001~1999, 1001=Player, 1002=, 1003= )
+        public int ClickEffectID;        // 대화창 클릭시 발생되는 효과, 0 = 다음대화시작, 1 = 대화종료, 2 =선택지 발생, 3 = 전투발생 ,11 = 플레이어이름입력
     }
     [Serializable]
     public class ScenarioDataLoader : ILoader<int, ScenarioData>
@@ -123,7 +125,7 @@ namespace Data
     [Serializable]
     public class StoryEventData
     {
-        public int DataTemplateID;       // 소스내부 전역구분용, EventData.DataTemplateID -> 30001번부터 순차적으로 시작 
+        public int DataTemplateID;       // 소스내부 전역구분용, EventData.DataTemplateID -> 20001번부터 순차적으로 시작 
         public int EventID;              // 기획자가 Story구분하기 위한 ID (최소 3자리 생각중) -> 영문 + 숫자 
         public string EventName;         // 이벤트 명칭(부제 -> 흉, 길, 대길)
         public string EventDetail;       // 이벤트 내용
@@ -149,7 +151,7 @@ namespace Data
     [Serializable]
     public class StoryEffectData
     {
-        public int DataTemplateID;       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
+        public int DataTemplateID;       // 소스내부 전역구분용, EffectData.DataTemplateID -> 30001번부터 순차적으로 시작
         public int EffectID;             // Effect 구분 위한 ID(1~999)
         public int EffectNo1;            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
         public int EffectValueNo1;       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
@@ -181,7 +183,7 @@ namespace Data
     [Serializable]
     public class ScenarioSelectData
     {
-        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
+        public int DataTemplateID;       // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 40001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
         public int CurrentScenarioID1;   // 현재 ScenarioID, ScenarioDataSelect Templete 마다 고유하게 1개의 number만 존재
         public int NextScenarioID1;      // 명성 우호도 동시만족시 진입되는 시나리오ID
         public int NextScenarioID2;      // 명성 우호도 만족 안될시 진입되는 시나리오ID

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class PopUpDragClose : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     private Vector3 startPosition;
-    private float threshold = 800f; // 드래그 종료 감지 거리
+    private float threshold = 600f; // 드래그 종료 감지 거리
     private bool isDragging = false;
 
     public void OnBeginDrag(PointerEventData eventData)

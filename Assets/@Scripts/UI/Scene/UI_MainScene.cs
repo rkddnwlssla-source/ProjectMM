@@ -106,7 +106,6 @@ public class UI_MainScene : UI_Scene
         HPImage,
         MenuImage,
         StatusImage,
-        PlayerInfo_Image,
     }
 
     public enum Texts
@@ -116,10 +115,6 @@ public class UI_MainScene : UI_Scene
         SelectText1,
         SelectText2,
         SelectText3,
-        PlayerInfo_Name,
-        PlayerInfo_Hp,
-        PlayerInfo_InnerPower,
-        PlayerInfo_Stamina,
         PlayerStatusLevelText,
         PlayerStatusDetailNameText,
         PlayerStatusDetailText,

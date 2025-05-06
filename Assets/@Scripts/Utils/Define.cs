@@ -205,8 +205,8 @@ public static class Define
         PeakMaster,                 // 절정 
         GrandMaster                 // 초절정
     }
-    public const int MAIN_STORY_STARTID = 10001;    // Story시작 TemplateID
-    public const int MAIN_STORY_ENDID = 10083;  // StoryEnd TemplateID
+    public const int SCENARIO_TEMPLATE_STARTID = 10001;    // 시나리오 템플릿 data 수 
+    public const int SCENARIO_TEMPLATE_ENDID = 10999;  // 시나리오 템플릿 data 수
     public const int SUB_STORY_ID = 20000;
 }
 
