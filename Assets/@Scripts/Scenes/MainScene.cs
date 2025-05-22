@@ -12,16 +12,25 @@ public class MainScene : BaseScene
     public static int MainStoryNum;                         // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
     public Data.StoryData StoryData;                        //Data 참조용
     public Data.ScenarioData ScenarioData;                  //Data 참조용
+    public Data.StoryEffectData StoryEffectData;            //Data 참조용
 
     private int StoryMainNum;                               //현재 진행할 메인 StoryNum  = StoryID
     private int StoryState;                                 //현재 스토리 진행 상태
     private int StorySelectNum;                             //플레이어가 select 한 번호
     private int MainUIImageState;
     private bool isStoryTyping;                             // 현재 스토리 타이핑되고있는지
-    private bool isClickOn;                                 // 스토리 나오는데 클릭이나 터치되면 스킵용도
+    private float StoryDelayTime;                           // 스토리 나오고 다음 클릭 가능 까지 Delay , 약 1sec 예상
+    private bool StoryBoxClick;                             // 스토리 나오는데 클릭이나 터치되면 스킵용도
+    private bool isAlwaysClickOn;                           // 텍스트 타이핑 없이 항상 나오는지 -> 환경 설정 옵션 처리 예정
+    private int oldStoryState;                              // StoryState 상태 저장용(상태 바꼈을때만 진입용)
+    private bool isNameWriting;                             // 이름 입력중인지
+    private bool isNameWriteComplete;                       // 이름 입력완료인지
+    private bool isTextBoxEffectRunning;
+
 
 
     private bool ScenarioLoadCheck;                         // Json 파일 불러왔는지 check
+    private bool StoryEffectLoadCheck;                      // Json 파일 불러왔는지 check
     private int CurrentScenarioDataNum;                     // 현재 ScenarioDataNum (0~)
     private int CurrentScenarioNum;                         // 현재 ScenarioNum
     private int CurrentStoryNum;                            // 현재 StoryNum
@@ -71,9 +80,12 @@ public class MainScene : BaseScene
         Shop = 30,              // 상점 진입
         MainStory = 40,         // Main 스토리 진입
         EnterSubAction = 50,    // 일반 행동 진입
-        StoryClick = 100,       // 대화창 클릭시 다음 효과 선택
-        StorySelect = 200,      // 선택지 골라야 되는 상태
-        BattleState = 300,      // 전투 Scene 진입
+        StoryStart = 100,       // 대화 진행중
+        StoryRunning = 101,     // 대화 진행중
+        StoryEffectWait = 102,  // 대화창 클릭후 효과 대기
+        NeedStoryClick = 110,   // 대화창 클릭시 다음 효과 선택
+        StorySelect = 300,      // 선택지 골라야 되는 상태
+        BattleState = 400,      // 전투 Scene 진입
     }
 
     enum MainUIImageStateEnum  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
@@ -107,26 +119,35 @@ public class MainScene : BaseScene
 
     enum ClickEffectNum     // 대화창 클릭시 발생효과
     {
-        NextStory = 0,          // 다음스토리
-        StoryEnd = 1,               // 스토리 중지
-        StorySelect = 2,            // 스토리 선택
-        Battle = 3,                 // 전투 발생
-        PlayerNameSelect = 11,    // 플레이어 이름 선택
+        NextStoryStart = 1,                 // 다음스토리
+        StoryEnd = 2,                       // 스토리 중지
+        StorySelect = 3,                    // 스토리 선택
+        BattleStart = 4,                    // 전투 발생
+        MoneyChange = 5,                    // 재화 변동
+        GetItem = 6,                        // 무공서 획득
+        GetFood = 7,                        // 음식 획득
+        PlayerNameWrite = 15,               // 플레이어 이름 설정
+
+
+
+        //        EffectNo    이펙트 내용
+        //1	    다음 대화 시작
+        //2	    대화 종료
+        //3	    선택지 발생
+        //4	    전투 발생
+        //5	    재화 변동
+        //6	    무공서 획득
+        //7	    음식 획득
+        //8	    우호도 변동
+        //9	    명성 변동
+        //10	듀토리얼 진행
+        //11	칭호 획득
+        //12	시나리오 진행
+        //13	기분 변동
+        //14	아이템 획득
+        //15	플레이어 이름 설정
+
     }
-
-    #region StoryDataStats
-    //private int[] StoryID { get; set; }    // StoryID = 시작 100 111,121, 211 이런식
-    //private string[] StoryName { get; set; }  //스토리 제목
-    private string[] StoryBundle { get; set; }    //스토리 #N 단위 한묶음
-    private int[] NeedSelect { get; set; }    // Select 가 필요한 스토리인지
-    private string[] Select1 { get; set; }    // 1번째 선택지 string
-    private string[] Select2 { get; set; }
-    private string[] Select3 { get; set; }
-    private string[] Select1MoveNum { get; set; }    // 1번째 선택지 고르면 이동하는 스토리 넘버
-    private string[] Select2MoveNum { get; set; }
-    private string[] Select3MoveNum { get; set; }
-
-    #endregion
 
     #region ScenarioData // 신버전 2025.05~
     private int ScenarioDataTemplateID { get; set; }   // 소스내부 전역구분 MainScenarioData.DataTemplateID -> 10001번부터 순차적으로 시작, SubSecenarioData.DataTemplateID -> 20001번부터 순차적으로 시작
@@ -167,18 +188,18 @@ public class MainScene : BaseScene
     #endregion
 
     #region StoryEffectData // 신버전 2025.05~
-    private int StoryEffectDataTemplateID { get; set; }       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
-    private int EffectID { get; set; }             // Effect 구분 위한 ID(1~999)
-    private int EffectNo1 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
-    private int EffectValueNo1 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
-    private int EffectNo2 { get; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
-    private int EffectValueNo2 { get; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
-    private int EffectNo3 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
-    private int EffectValueNo3 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
-    private int EffectNo4 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
-    private int EffectValueNo4 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
-    private int EffectNo5 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
-    private int EffectValueNo5 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int[] StoryEffectDataTemplateID { get; set; }       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
+    private int[] EffectID { get; set; }             // Effect 구분 위한 ID(1~999)
+    private int[] EffectNo1 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int[] EffectValueNo1 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int[] EffectNo2 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int[] EffectValueNo2 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int[] EffectNo3 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int[] EffectValueNo3 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int[] EffectNo4 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int[] EffectValueNo4 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
+    private int[] EffectNo5 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
+    private int[] EffectValueNo5 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
 
 
     #endregion
@@ -213,10 +234,12 @@ public class MainScene : BaseScene
             UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
         }
         StartCoroutine(ScenarioLoad());
+        StartCoroutine(StoryEffectLoad());
         UIInit();
         UIEventBind();
         g.LoadAll();
         LoadStatus();
+        ParamSet();
         if (!PlayerInit())
         {
             System.Console.WriteLine("PlayerInit NG");
@@ -228,62 +251,131 @@ public class MainScene : BaseScene
         // 초반 loading 1회 완료후 진행
         if (ScenarioLoadCheck)
         {
-            if (StoryState == (int)MainSceneState.Idle)
+            StoryMainImageLoad();
+            switch ((int)StoryState)
             {
-                //스토리 - Select 진행 - 스토리 
-                StartCoroutine(ScenarioStart());
-            }
-            if (StoryState == (int)MainSceneState.StoryClick)  // 대화창 클릭이후 발생되는 효과
-            {
+                case (int)MainSceneState.Idle:
+                    break;
+                case (int)MainSceneState.StoryStart:
+                    //스토리 시작
+                    StoryState = (int)MainSceneState.StoryRunning;
 
-                switch (ClickEffectID[CurrentScenarioDataNum])
+                    StartCoroutine(ScenarioStart());
+                    break;
+                case (int)MainSceneState.StoryRunning:
+                    if (isStoryTyping)
+                    {
+                        //StoryTyping 중에는 진입 불가
+                    }
+                    else
+                    {
+                        if (!isTextBoxEffectRunning)
+                        {
+                            isTextBoxEffectRunning = true;
+                            StartCoroutine(StoryTextWaitDisplay());
+                        }
+                        if (StoryBoxClick)
+                        {
+                            StoryState = (int)MainSceneState.StoryEffectWait;
+                            StoryBoxClick = false;
+                        }
+                    }
+                    break;
+                case (int)MainSceneState.StorySelect:
+                    break;
+                case (int)MainSceneState.StoryEffectWait:
+                    int clickEffectNum = 0;
+                    if (ClickEffectID[CurrentScenarioDataNum].ToString().Length <= 4)
+                    {
+                        clickEffectNum = int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(0, 1));
+                    }
+                    else
+                    {
+                        clickEffectNum = int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(0, 2));
+                    }
+
+                    switch (clickEffectNum)
+                    {
+                        case (int)ClickEffectNum.NextStoryStart:
+                            NextStoryMove();
+                            break;
+                        case (int)ClickEffectNum.StoryEnd:
+                            StoryEnd();
+                            break;
+                        case (int)ClickEffectNum.StorySelect:
+                            StorySelect();
+                            break;
+                        case (int)ClickEffectNum.PlayerNameWrite:
+                            if (!isNameWriting)
+                            {
+                                StartCoroutine(PlayerNameWrite());
+                            }
+                            break;
+
+                    }
+                    break;
+                case (int)MainSceneState.BattleState:
+                    //값들 저장 및 초기화 시키고 배틀 Scene으로 이동시키기
+                    Managers.Game.SavedMainStoryNum = StoryMainNum;
+
+                    Managers.Scene.LoadScene(EScene.BattleScene);
+                    break;
+            }
+
+            if(StoryState != (int)MainSceneState.StoryRunning)
+            {
+                StopCoroutine(StoryTextWaitDisplay());
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+                isTextBoxEffectRunning = false;
+            }
+            else
+            {
+                if (isStoryTyping)
                 {
-                    case (int)ClickEffectNum.NextStory:
-                        NextStoryMove();
-                        break;
-                    case (int)ClickEffectNum.StoryEnd:
-                        break;
-                    case (int)ClickEffectNum.StorySelect:
-                        break;
-
+                    StopCoroutine(StoryTextWaitDisplay());
+                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+                    isTextBoxEffectRunning = false;
                 }
-
-                //if (StorySelectNum != 0)
-                //{
-                //    if (StorySelectNum == 1)//story click 시 현재 스토리번호와 다음 번호 연동
-                //    {
-                //        NextStoryMove();
-                //        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select1MoveNum[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
-                //    }
-                //    else if (StorySelectNum == 2)
-                //    {
-                //        NextStoryMove();
-                //        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select2MoveNum[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
-                //    }
-                //    else if (StorySelectNum == 3)
-                //    {
-                //        NextStoryMove();
-                //        StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(Select3MoveNum[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
-                //    }
-                //}
-
-
             }
-            else if (StoryState == (int)MainSceneState.BattleState) // 전투 상태
-            {
-                //값들 저장 및 초기화 시키고 배틀 Scene으로 이동시키기
-                Managers.Game.SavedMainStoryNum = StoryMainNum;
 
-                Managers.Scene.LoadScene(EScene.BattleScene);
-
-            }
+            StoryBoxClick = false;
         }
 
     }
     public void NextStoryMove() //다음 스토리 이동
     {
         CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+        StoryState = (int)MainSceneState.StoryStart;
+    }
+    public void StoryEnd() //스토리 종료
+    {
+        CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
         StoryState = (int)MainSceneState.Idle;
+    }
+    public void StorySelect() // 선택지 선택
+    {
+        CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+        StoryState = (int)MainSceneState.StoryRunning;
+    }
+    IEnumerator PlayerNameWrite() // 플레이어 이름 입력
+    {
+        if (!isNameWriting)
+        {
+            isNameWriting = true;
+            // 이름 입력 팝업 
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWritePanel).SetActive(true);
+        }
+        if (isNameWriteComplete)
+        {
+            //이름 입력 완료시
+            CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+            StoryState = (int)MainSceneState.StoryRunning;
+        }
+        yield break;
     }
 
     // 시나리오 DataLoad 하고 시작 
@@ -342,13 +434,71 @@ public class MainScene : BaseScene
 
                 // 스토리 UI image 상태 불러와야됨... StoryMainNum으로 불러오게 나중에 메소드하나만들듯
                 MainUIImageState = (int)MainUIImageStateEnum.StoryState0;
+
+                StoryState = (int)MainSceneState.StoryStart;
             }
             catch
             {
 
             }
         }
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.1f);
+
+        yield break;
+    }
+    // StoryEffect DataLoad 
+    IEnumerator StoryEffectLoad()
+    {
+        if (!StoryEffectLoadCheck)
+        {
+            StoryEffectData = new Data.StoryEffectData();
+            try
+            {
+                for (int templateID = 0; templateID <= (int)Define.STORYEFFECT_TEMPLATE_STARTID - (int)Define.STORYEFFECT_TEMPLATE_ENDID; templateID++) // 스토리번호 1부터 시작
+                {
+                    if (templateID == 0)
+                    {
+                        StoryEffectDataTemplateID = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectID = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectNo1 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectValueNo1 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectNo2 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectValueNo2 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectNo3 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectValueNo3 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectNo4 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectValueNo4 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectNo5 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                        EffectValueNo5 = new int[(int)Define.STORYEFFECT_TEMPLATE_ENDID - (int)Define.STORYEFFECT_TEMPLATE_STARTID + 1];
+                    }
+                    SetStoryEffectInfo(templateID);
+                }
+                StoryEffectLoadCheck = true;
+
+                //// 현재 진행할 스토리번호 불러오기... 첫번째로 일단 진행, Load 기능 생기면 그때 설정
+                //if (Managers.Game.BattleComplete)   // BattleScene 완료하고 올시
+                //{
+                //    Managers.Game.BattleComplete = false;
+                //    CurrentScenarioNum = Managers.Game.SavedMainStoryNum;
+                //}
+                //else
+                //{
+                //    //초기 상태
+                //    CurrentScenarioDataNum = 0;
+                //    CurrentScenarioNum = 0;
+                //    CurrentStoryNum = 0;
+                //    //StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(StoryID[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;   //0
+                //}
+
+                //// 스토리 UI image 상태 불러와야됨... StoryMainNum으로 불러오게 나중에 메소드하나만들듯
+                //MainUIImageState = (int)MainUIImageStateEnum.StoryState0;
+            }
+            catch
+            {
+
+            }
+        }
+        yield return new WaitForSeconds(0.1f);
 
         yield break;
     }
@@ -530,7 +680,6 @@ public class MainScene : BaseScene
         UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = "";
         UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = "";
         UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText3).text = "";
-        StoryMainImageLoad();
 
         // 소제목 표시
         UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = StoryName[StoryMainNum];
@@ -541,58 +690,64 @@ public class MainScene : BaseScene
 
         // 스토리 표시
         // 클릭이나 터치이벤트 발생시 바로 전체 띄우기
-        //for (int i = 0; i < StoryBundle[StoryMainNum].Length; i++)
-        //{
-        //    isStoryTyping = true;
-        //    if (isClickOn)  // 타이핑도중 클릭발생하면 
-        //    {
-        //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum];
-        //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-        //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-        //            ,  UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-        //        yield return new WaitForSeconds(0.02f);
-        //        break;
-        //    }
-        //    else
-        //    {
-        //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum].Substring(0, 0 + i);
-        //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-        //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-        //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-        //        yield return new WaitForSeconds(0.02f);
-        //    }
-        //}
-
-        //즉시 다나오게
-
-        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryDetail[CurrentScenarioDataNum];
-        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-        yield return new WaitForSeconds(0.02f);
-
-        GameObject scrollBox = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox);
-        RectTransform scrollBoxRect = scrollBox.GetComponent<RectTransform>(); // RectTransform 가져오기
-
-        // ScrollRect의 Content 위치를 최상단으로 이동
-        ScrollRect scrollRect = scrollBox.GetComponentInParent<ScrollRect>();
-        if (scrollRect != null)
+        if (!isAlwaysClickOn)
         {
-            RectTransform contentRect = scrollRect.content; // ScrollRect의 content 가져오기
-            if (contentRect != null)
+
+            for (int i = 0; i < StoryDetail[CurrentScenarioDataNum].Length; i++)
             {
-                contentRect.anchoredPosition = new Vector2(contentRect.anchoredPosition.x, 0);
+                isStoryTyping = true;
+                if (StoryBoxClick)  // 타이핑도중 클릭발생하면 즉시 다 입력
+                {
+                    UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryDetail[CurrentScenarioDataNum];
+                    UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+                        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+                        , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+                        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+                    yield return new WaitForSeconds(0.02f);
+                    break;
+                }
+                else
+                {
+                    UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryDetail[CurrentScenarioDataNum].Substring(0, 0 + i + 1);
+                    UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+                        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+                        , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+                        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+                    yield return new WaitForSeconds(0.02f);
+                }
+            }
+
+        }
+        else
+        {
+            //즉시 다나오게
+
+            UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryDetail[CurrentScenarioDataNum];
+            UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
+                , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
+                , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
+                , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
+            yield return new WaitForSeconds(0.02f);
+
+            GameObject scrollBox = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox);
+            RectTransform scrollBoxRect = scrollBox.GetComponent<RectTransform>(); // RectTransform 가져오기
+
+            // ScrollRect의 Content 위치를 최상단으로 이동
+            ScrollRect scrollRect = scrollBox.GetComponentInParent<ScrollRect>();
+            if (scrollRect != null)
+            {
+                RectTransform contentRect = scrollRect.content; // ScrollRect의 content 가져오기
+                if (contentRect != null)
+                {
+                    contentRect.anchoredPosition = new Vector2(contentRect.anchoredPosition.x, 0);
+                }
             }
         }
 
+        yield return new WaitForSeconds(StoryDelayTime);
 
-        isClickOn = false;
+        StoryBoxClick = false;
         isStoryTyping = false;
-
-        StoryState = (int)MainSceneState.StoryClick;
 
         ////선택지 띄우기
         //UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanelBox).SetActive(true);
@@ -682,7 +837,28 @@ public class MainScene : BaseScene
         ClickEffectID[templateID] = ScenarioData.ClickEffectID;
 
     }
+    // 읽어온 story effect 사용 가능하도록 Set
+    public void SetStoryEffectInfo(int templateID)
+    {
+        //DataTemplateID[templateID] = templateID;
+        if (templateID >= Managers.Data.StoryEffectDic.Count)
+        {
+            return;
+        }
+        StoryEffectData = Managers.Data.StoryEffectDic[templateID + (int)Define.STORYEFFECT_TEMPLATE_STARTID];
 
+        EffectID[templateID] = StoryEffectData.EffectID;
+        EffectNo1[templateID] = StoryEffectData.EffectNo1;
+        EffectValueNo1[templateID] = StoryEffectData.EffectValueNo1;
+        EffectNo2[templateID] = StoryEffectData.EffectNo2;
+        EffectValueNo2[templateID] = StoryEffectData.EffectValueNo2;
+        EffectNo3[templateID] = StoryEffectData.EffectNo3;
+        EffectValueNo3[templateID] = StoryEffectData.EffectValueNo3;
+        EffectNo4[templateID] = StoryEffectData.EffectNo4;
+        EffectValueNo4[templateID] = StoryEffectData.EffectValueNo4;
+        EffectNo5[templateID] = StoryEffectData.EffectNo5;
+        EffectValueNo5[templateID] = StoryEffectData.EffectValueNo5;
+    }
     // UI에서 스토리 선택 클릭 이벤트
     public void StorySelectClick()
     {
@@ -712,16 +888,35 @@ public class MainScene : BaseScene
     //Story 상태에 따라 메인 Image 로드
     void StoryMainImageLoad()
     {
-
-        // StoryID 200번대 이상이면...
-        if (StoryID[StoryMainNum] >= 200 && MainUIImageState == (int)MainUIImageStateEnum.StoryState0)
+        if (oldStoryState == StoryState)
         {
-            MainUIImageState = (int)MainUIImageStateEnum.StoryState1;
-            GameObject imagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImagePanel);
-            GameObject ImageObject = Managers.Resource.Load<GameObject>("MainUIImage200");
-            Sprite changeImage = ImageObject.GetComponent<Image>().sprite;
+            return;
+        }
+        oldStoryState = StoryState;
+        // StoryID 200번대 이상이면...
+        GameObject imagePanel;
+        GameObject ImageObject;
+        Sprite changeImage;
 
-            StartCoroutine(UIImageLoad(imagePanel, changeImage));
+        switch ((int)StoryState)
+        {
+            case (int)MainSceneState.Idle:
+                MainUIImageState = (int)MainUIImageStateEnum.StoryState1;
+                imagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImagePanel);
+                ImageObject = Managers.Resource.Load<GameObject>("BackGroundImage_1");
+                changeImage = ImageObject.GetComponent<Image>().sprite;
+
+                StartCoroutine(UIImageLoad(imagePanel, changeImage));
+
+                break;
+            case (int)MainSceneState.Standby:
+                MainUIImageState = (int)MainUIImageStateEnum.StoryState1;
+                imagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImagePanel);
+                ImageObject = Managers.Resource.Load<GameObject>("BackGroundImage_2");
+                changeImage = ImageObject.GetComponent<Image>().sprite;
+
+                StartCoroutine(UIImageLoad(imagePanel, changeImage));
+                break;
         }
     }
     IEnumerator UIImageLoad(GameObject UIPanel, Sprite changeImage)
@@ -856,6 +1051,13 @@ public class MainScene : BaseScene
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerRiskTrainEXPIncreaseButton).BindEvent((evt) =>
         {
             StartCoroutine(PlayerPowerTrainingExternalPowerRiskClick());
+        });
+
+
+        //Name Write Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWriteOKButton).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerNameWriteOKButtonClick());
         });
 
 
@@ -1298,24 +1500,7 @@ public class MainScene : BaseScene
     }
     IEnumerator PlayerPowerTrainingExternalPowerNormalClick()
     {
-        //내공 일반 수련 클릭
-
-        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
-        int min = Mathf.Min(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
-        int max = Mathf.Max(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
-
-        // 해당 범위 안의 랜덤 EXP 값 적용
-        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
-        g.CurrentExternalPower_LevelEXP += randomExp;
-        g.TotalExternalPower_LevelEXP += randomExp;
-        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1])
-        {
-            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1];
-            g.ExternalPower_Level++;
-        }
-        // 수련날짜 차감
-        g.TrainingDayLeft--;
-        StartCoroutine(UIUpdate());
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel1).SetActive(false);
         yield break;
     }
     IEnumerator PlayerPowerTrainingExternalPowerRiskClick()
@@ -1340,6 +1525,12 @@ public class MainScene : BaseScene
         StartCoroutine(UIUpdate());
         yield break;
     }
+    IEnumerator PlayerNameWriteOKButtonClick()
+    {
+        g.Player_Name = UI_MainScene.GetInputField((int)UI_MainScene.InputFields.InputFieldPlayerName).text;
+        isNameWriteComplete = true;
+        yield break;
+    }
     IEnumerator UIUpdate()
     {
         // param 변경시 전체 Param Diplay UI 업데이트
@@ -1350,13 +1541,30 @@ public class MainScene : BaseScene
     }
     IEnumerator TextBoxClick()
     {
-        if (isStoryTyping)
-        {
-            isClickOn = true;
-        }
+        StoryBoxClick = true;
         yield break;
     }
+    IEnumerator StoryTextWaitDisplay()
+    {
 
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(true);
+        yield return new WaitForSeconds(0.2f);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+        yield return new WaitForSeconds(0.3f);
+        isTextBoxEffectRunning = false;
+
+
+        yield break;
+    }
     void LoadStatus()
     {
         // NewGame 일 경우 정보 없으므로 생성
@@ -1366,6 +1574,13 @@ public class MainScene : BaseScene
             g.LoadAll();
         }
 
+    }
+
+    void ParamSet()
+    {
+        // 사용할 Parameter 값 저장
+        StoryDelayTime = 1.0f;
+        isAlwaysClickOn = false;
     }
 
 

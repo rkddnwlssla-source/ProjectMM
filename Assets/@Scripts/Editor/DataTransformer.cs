@@ -22,6 +22,7 @@ public class DataTransformer : EditorWindow
         //ParseExcelDataToJson<TestDataLoader, TestData>("Test");
         ParseExcelDataToJson<StoryDataLoader, StoryData>("Story");
         ParseExcelDataToJson<ScenarioDataLoader, ScenarioData>("Scenario");
+        ParseExcelDataToJson<StoryEffectDataLoader, StoryEffectData>("StoryEffect");
         //LEGACY_ParseTestData("Test");
 
         Debug.Log("DataTransformer Completed");

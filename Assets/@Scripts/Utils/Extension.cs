@@ -62,6 +62,7 @@ public static class Extension
 public static partial class g
 {
     public static int Player_Level;                                     // 플레이어 레벨									
+    public static string Player_Name;                                   // 플레이어 이름									
     public static int AbilityPoint_Total;                               // 성장포인트 전체량(모든 보너스 포함)
     public static int AbilityPoint_Use;                                 // 성장포인트 전체소모량
     public static int AbilityPoint_Remain;                              // 성장포인트 남은량

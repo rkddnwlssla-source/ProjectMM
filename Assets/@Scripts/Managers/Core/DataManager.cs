@@ -13,12 +13,14 @@ public class DataManager
     public Dictionary<int, Data.TestData> TestDic { get; set; } = new Dictionary<int, Data.TestData>();
     public Dictionary<int, Data.StoryData> StoryDic { get; set; } = new Dictionary<int, Data.StoryData>();
     public Dictionary<int, Data.ScenarioData> ScenarioDic { get; set; } = new Dictionary<int, Data.ScenarioData>();
+    public Dictionary<int, Data.StoryEffectData> StoryEffectDic { get; set; } = new Dictionary<int, Data.StoryEffectData>();
 
     public void Init()
     {
         //TestDic = LoadJson<Data.TestDataLoader, int, Data.TestData>("TestData").MakeDict();
         StoryDic = LoadJson<Data.StoryDataLoader, int, Data.StoryData>("StoryData").MakeDict();
         ScenarioDic = LoadJson<Data.ScenarioDataLoader, int, Data.ScenarioData>("ScenarioData").MakeDict();
+        StoryEffectDic = LoadJson<Data.StoryEffectDataLoader, int, Data.StoryEffectData>("StoryEffectData").MakeDict();
     }
 
     private Loader LoadJson<Loader, Key, Value>(string path) where Loader : ILoader<Key, Value>

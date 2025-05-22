@@ -147,6 +147,26 @@ namespace Data
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    //    EffectNo 이펙트 내용                          이펙트 value 룰
+    //          1	다음 대화 시작	                    default=0 다음 대화 시작
+    //          2	대화 종료                           default=0 대화 종료
+    //          3	선택지 발생                         default=0 선택지 발생
+    //          4	전투 발생                           1 = 포목점 유씨, 2 = 풍한위, 3=의문의 무사 등등 value 별 전투 대상 등장
+    //          5	재화 변동                           default=0, value 값이 재화(금전)에 직접 영향, 단위를 초과할 시 단위에 맞춰서 자동으로 지급
+    //          6	무공서 획득                         default=0 랜덤 무공서 획득, 1=칠매검, 2=창궁검법, 3=천성검 등등
+    //          7	음식 획득                           default=0 랜덤 음식 획득, 1=~등등
+    //          8	우호도 변동                         default=0, value 값이 우호도에 직접 영향
+    //          9	명성 변동                           default=0, value 값이 명성에 직접 영향
+    //          10	듀토리얼 진행                       default=0 
+    //          11	칭호 획득                           default=0 , 1=소협, 2= 등등
+    //          12	시나리오 진행                       default=0 
+    //          13	기분 변동                           default=0 , 1= 증가, -1= 감소
+    //          14	아이템 획득                         default=0 , 1=소환단, 2=사용가능한 소환단 등등
+    //          15	플레이어 이름 설정
+
 
     [Serializable]
     public class StoryEffectData

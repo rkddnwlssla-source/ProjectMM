@@ -206,7 +206,11 @@ public static class Define
         GrandMaster                 // 초절정
     }
     public const int SCENARIO_TEMPLATE_STARTID = 10001;    // 시나리오 템플릿 data 수 
-    public const int SCENARIO_TEMPLATE_ENDID = 10999;  // 시나리오 템플릿 data 수
+    public const int SCENARIO_TEMPLATE_ENDID = 19999;  // 시나리오 템플릿 data 수
+
+    public const int STORYEFFECT_TEMPLATE_STARTID = 30001;    // 스토리 이펙트 템플릿 data 수 
+    public const int STORYEFFECT_TEMPLATE_ENDID = 39999;  // 스토리 이펙트 템플릿 data 수
+
     public const int SUB_STORY_ID = 20000;
 }
 

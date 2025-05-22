@@ -36,6 +36,8 @@ public class UI_MainScene : UI_Scene
         PlayerSkillBasePanel,                  //Sub Navi 스킬 상태 기본 Base
         PlayerStatusHeaderSelectButton,
         PlayerSkillHeaderSelectButton,
+        PlayerNameWritePanel,
+        PlayerNameWriteOKButton,
 
         //Training
         PlayerTrainingPanel,
@@ -98,6 +100,10 @@ public class UI_MainScene : UI_Scene
         PlayerSkillContent4_3,
         PlayerSkillContent4_4,
 
+        //StoryTextBoxEffect
+        StoryTextWaitDisplayPanel1,
+        StoryTextWaitDisplayPanel2,
+        StoryTextWaitDisplayPanel3,
 
     }
 
@@ -160,7 +166,10 @@ public class UI_MainScene : UI_Scene
         PowerTrainingExternalPowerNextRealmText2,
         PowerTrainingExternalPowerNextRealmText3,
     }
-
+    public enum InputFields
+    {
+        InputFieldPlayerName,
+    }
     public override bool Init()
     {
         if (base.Init() == false)
@@ -169,6 +178,7 @@ public class UI_MainScene : UI_Scene
         BindObjects(typeof(GameObjects));
         BindImages(typeof(Images));
         BindTexts(typeof(Texts));
+        BindInputField(typeof(InputFields));
 
         //GetObject((int)GameObjects.StartImage).BindEvent((evt) =>
         //{
