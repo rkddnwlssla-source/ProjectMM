@@ -20,12 +20,14 @@ MonoBehaviour:
   - m_GUID: 600a373db68d2d34db9dd98fcb8b2675
     m_Address: BackGroundImage_1
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 59d30db08cc09574baa7e63c813809ef
     m_Address: BackGroundImage_2
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 3b34cd1d0f58d714b8b4fcf9c86bdbb4, type: 2}

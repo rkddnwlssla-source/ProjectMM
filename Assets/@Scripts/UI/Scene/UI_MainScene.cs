@@ -101,6 +101,7 @@ public class UI_MainScene : UI_Scene
         PlayerSkillContent4_4,
 
         //StoryTextBoxEffect
+        StoryTextWaitDisplaySetPanel,
         StoryTextWaitDisplayPanel1,
         StoryTextWaitDisplayPanel2,
         StoryTextWaitDisplayPanel3,
@@ -168,7 +169,7 @@ public class UI_MainScene : UI_Scene
     }
     public enum InputFields
     {
-        InputFieldPlayerName,
+        PlayerNameInputField,
     }
     public override bool Init()
     {

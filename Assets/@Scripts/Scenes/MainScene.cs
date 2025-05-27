@@ -25,7 +25,7 @@ public class MainScene : BaseScene
     private int oldStoryState;                              // StoryState 상태 저장용(상태 바꼈을때만 진입용)
     private bool isNameWriting;                             // 이름 입력중인지
     private bool isNameWriteComplete;                       // 이름 입력완료인지
-    private bool isTextBoxEffectRunning;
+    private bool isTextBoxEffectRunning;                    // 대화창 클릭 대기 중인지, 반복실행 방지용
 
 
 
@@ -310,6 +310,10 @@ public class MainScene : BaseScene
                             {
                                 StartCoroutine(PlayerNameWrite());
                             }
+                            if (isNameWriteComplete)
+                            {
+                                StartCoroutine(PlayerNameWrite());
+                            }
                             break;
 
                     }
@@ -322,25 +326,19 @@ public class MainScene : BaseScene
                     break;
             }
 
-            if(StoryState != (int)MainSceneState.StoryRunning)
-            {
-                StopCoroutine(StoryTextWaitDisplay());
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
-                isTextBoxEffectRunning = false;
-            }
-            else
-            {
-                if (isStoryTyping)
-                {
-                    StopCoroutine(StoryTextWaitDisplay());
-                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
-                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
-                    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
-                    isTextBoxEffectRunning = false;
-                }
-            }
+            //if(StoryState != (int)MainSceneState.StoryRunning)
+            //{
+            //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplaySetPanel).SetActive(false);
+            //    isTextBoxEffectRunning = false;
+            //}
+            //else
+            //{
+            //    if (isStoryTyping)
+            //    {
+            //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplaySetPanel).SetActive(false);
+            //        isTextBoxEffectRunning = false;
+            //    }
+            //}
 
             StoryBoxClick = false;
         }
@@ -365,15 +363,18 @@ public class MainScene : BaseScene
     {
         if (!isNameWriting)
         {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
             isNameWriting = true;
             // 이름 입력 팝업 
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWritePanel).SetActive(true);
         }
         if (isNameWriteComplete)
         {
+            isNameWriteComplete = false;
             //이름 입력 완료시
             CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
             StoryState = (int)MainSceneState.StoryRunning;
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
         }
         yield break;
     }
@@ -686,7 +687,6 @@ public class MainScene : BaseScene
 
         // 스크롤의 수직 위치를 최상단으로 설정
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel).GetComponent<ScrollRect>().verticalNormalizedPosition = 1f;
-        yield return new WaitForSeconds(0.5f);
 
         // 스토리 표시
         // 클릭이나 터치이벤트 발생시 바로 전체 띄우기
@@ -703,7 +703,7 @@ public class MainScene : BaseScene
                         , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
                         , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
                         , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-                    yield return new WaitForSeconds(0.02f);
+                    yield return new WaitForSeconds(0.01f);
                     break;
                 }
                 else
@@ -713,7 +713,7 @@ public class MainScene : BaseScene
                         , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
                         , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
                         , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-                    yield return new WaitForSeconds(0.02f);
+                    yield return new WaitForSeconds(0.01f);
                 }
             }
 
@@ -727,7 +727,7 @@ public class MainScene : BaseScene
                 , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
                 , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
                 , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-            yield return new WaitForSeconds(0.02f);
+            yield return new WaitForSeconds(0.01f);
 
             GameObject scrollBox = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox);
             RectTransform scrollBoxRect = scrollBox.GetComponent<RectTransform>(); // RectTransform 가져오기
@@ -1527,7 +1527,7 @@ public class MainScene : BaseScene
     }
     IEnumerator PlayerNameWriteOKButtonClick()
     {
-        g.Player_Name = UI_MainScene.GetInputField((int)UI_MainScene.InputFields.InputFieldPlayerName).text;
+        g.Player_Name = UI_MainScene.GetInputField((int)UI_MainScene.InputFields.PlayerNameInputField).text;
         isNameWriteComplete = true;
         yield break;
     }
@@ -1547,23 +1547,59 @@ public class MainScene : BaseScene
     IEnumerator StoryTextWaitDisplay()
     {
 
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplaySetPanel).SetActive(true);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        if (!ShouldContinue())
+            yield break;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        if (!ShouldContinue())
+            yield break;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+        yield return new WaitForSeconds(0.2f);
+        if (!ShouldContinue())
+            yield break;
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(true);
         yield return new WaitForSeconds(0.2f);
+        if (!ShouldContinue())
+            yield break;
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(true);
         yield return new WaitForSeconds(0.2f);
+        if (!ShouldContinue())
+            yield break;
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(true);
         yield return new WaitForSeconds(0.2f);
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
-        yield return new WaitForSeconds(0.3f);
+
         isTextBoxEffectRunning = false;
 
-
         yield break;
+    }
+    bool ShouldContinue()
+    {
+        if (StoryState != (int)MainSceneState.StoryRunning || isStoryTyping)
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplaySetPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel1).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(false);
+            isTextBoxEffectRunning = false;
+            return false;
+        }
+        return true;
     }
     void LoadStatus()
     {
