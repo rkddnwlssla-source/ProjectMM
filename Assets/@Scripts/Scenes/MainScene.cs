@@ -26,7 +26,9 @@ public class MainScene : BaseScene
     private bool isNameWriting;                             // 이름 입력중 인지
     private bool isNameWriteComplete;                       // 이름 입력완료 인지
     private bool isStorySelecting;                          // 스토리 선택중 인지
-    private bool isStorySelectComplete;                     // 스토리 선택중 완료인지
+    private bool isStorySelectComplete;                     // 스토리 선택 완료인지
+    private bool isTutorial;                                // 듀토리얼 진행중 인지
+    private bool isTutorialComplete;                        // 듀토리얼 진행 완료인지
     private bool isTextBoxEffectRunning;                    // 대화창 클릭 대기 중인지, 반복실행 방지용
 
 
@@ -128,6 +130,7 @@ public class MainScene : BaseScene
         MoneyChange = 5,                    // 재화 변동
         GetItem = 6,                        // 무공서 획득
         GetFood = 7,                        // 음식 획득
+        Tutorial = 10,                      // 듀토리얼 진행
         PlayerNameWrite = 15,               // 플레이어 이름 설정
 
 
@@ -315,6 +318,16 @@ public class MainScene : BaseScene
                                 StorySelect();
                             }
                             break;
+                        case (int)ClickEffectNum.Tutorial:
+                            if (!isTutorial)
+                            {
+                                StartCoroutine(RunTutorial());
+                            }
+                            if (isTutorialComplete)
+                            {
+                                StartCoroutine(RunTutorial());
+                            }
+                            break;
                         case (int)ClickEffectNum.PlayerNameWrite:
                             if (!isNameWriting)
                             {
@@ -438,10 +451,33 @@ public class MainScene : BaseScene
             CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
             StoryState = (int)MainSceneState.StoryStart;
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWritePanel).SetActive(false);
         }
         yield break;
     }
 
+    IEnumerator RunTutorial() // 플레이어 이름 입력
+    {
+        if (!isTutorial)
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+            UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText).text = "Tutorial "+ int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 1, 1));      
+            isTutorial = true;
+            yield break;
+        }
+        if (isTutorialComplete)
+        {
+            isTutorial = false;
+            isTutorialComplete = false;
+            CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+            StoryState = (int)MainSceneState.StoryStart;
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+
+        }
+        yield break;
+    }
     // 시나리오 DataLoad 하고 시작 
     IEnumerator ScenarioLoad()
     {
@@ -1099,6 +1135,11 @@ public class MainScene : BaseScene
             StartCoroutine(PlayerNameWriteOKButtonClick());
         });
 
+        //TutorialSkip Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialSkipButton).BindEvent((evt) =>
+        {
+            StartCoroutine(TutorialOKButtonClick());
+        });
 
         InitSkills();
         //Skill창에 Skill 바인드?
@@ -1568,6 +1609,11 @@ public class MainScene : BaseScene
     {
         g.Player_Name = UI_MainScene.GetInputField((int)UI_MainScene.InputFields.PlayerNameInputField).text;
         isNameWriteComplete = true;
+        yield break;
+    }
+    IEnumerator TutorialOKButtonClick()
+    {
+        isTutorialComplete = true;
         yield break;
     }
     IEnumerator UIUpdate()

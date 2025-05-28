@@ -1012,7 +1012,7 @@
       "SpeackerID": 0,
       "PortraitID": 0,
       "BackgroundID": 1,
-      "ClickEffectID": 1001
+      "ClickEffectID": 3001
     },
     {
       "DataTemplateID": 10040,
@@ -1818,7 +1818,7 @@
       "SpeackerID": 0,
       "PortraitID": 0,
       "BackgroundID": 1,
-      "ClickEffectID": 1001
+      "ClickEffectID": 3001
     },
     {
       "DataTemplateID": 10071,

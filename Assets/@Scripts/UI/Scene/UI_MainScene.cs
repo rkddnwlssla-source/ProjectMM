@@ -106,6 +106,10 @@ public class UI_MainScene : UI_Scene
         StoryTextWaitDisplayPanel2,
         StoryTextWaitDisplayPanel3,
 
+        //Tutorial
+        TutorialPanel,
+        TutorialSkipButton,
+
     }
 
     public enum Images
@@ -166,6 +170,9 @@ public class UI_MainScene : UI_Scene
         PowerTrainingExternalPowerNextRealmText1,
         PowerTrainingExternalPowerNextRealmText2,
         PowerTrainingExternalPowerNextRealmText3,
+
+        //Tutorial
+        TutorialText,
     }
     public enum InputFields
     {
