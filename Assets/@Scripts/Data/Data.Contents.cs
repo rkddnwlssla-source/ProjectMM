@@ -104,6 +104,7 @@ namespace Data
         public int NextStoryID3;         // (Default 0)선택지 3번 선택 이후 다음 스토리 진행될시, 진행될 StoryID
         public int SpeackerID;           // (Default 0=시스템) 인물 ID 1001~1999, 1001=Player , 1002=, 1003= )		-> 인물ID 와 초상화ID 는 같이 가져가는게 좋을듯(전체ID가 아님, 추후 Speaker =011, PortraitID =021 이런식으로, 수상한노인초상화=055, 011055, 021055 이렇게 가져가는게 맞을듯)
         public int PortraitID;           // (Default 0=초상화 없음) 초상화 ID 1001~1999, 1001=Player, 1002=, 1003= )
+        public int BackgroundID;         // 대화 중 나오는 배경화면 1=서화루, 2=저잣거리
         public int ClickEffectID;        // 대화창 클릭시 발생되는 효과, 0 = 다음대화시작, 1 = 대화종료, 2 =선택지 발생, 3 = 전투발생 ,11 = 플레이어이름입력
     }
     [Serializable]

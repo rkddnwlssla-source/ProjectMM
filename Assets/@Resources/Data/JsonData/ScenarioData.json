@@ -23,6 +23,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -48,6 +49,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -73,6 +75,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -98,6 +101,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -123,6 +127,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -148,6 +153,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -173,6 +179,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 2,
       "ClickEffectID": 1001
     },
     {
@@ -198,6 +205,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -223,6 +231,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 15001
     },
     {
@@ -235,7 +244,7 @@
       "ScenarioID": 1031,
       "StoryID": 103101,
       "StoryName": "저잣거리 수상한 노인2",
-      "StoryDetail": "ㅇㅇㅇ ?, 허허허허허",
+      "StoryDetail": "##PLAYERNAME ?, 허허허허허",
       "Choices1": "0",
       "Choices2": "0",
       "Choices3": "0",
@@ -248,6 +257,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -273,6 +283,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -298,6 +309,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -323,6 +335,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -348,7 +361,8 @@
       "NextStoryID3": 104101,
       "SpeackerID": 1001,
       "PortraitID": 2001,
-      "ClickEffectID": 1001
+      "BackgroundID": 1,
+      "ClickEffectID": 3001
     },
     {
       "DataTemplateID": 10015,
@@ -373,6 +387,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -398,6 +413,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -423,7 +439,8 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
-      "ClickEffectID": 1001
+      "BackgroundID": 1,
+      "ClickEffectID": 3001
     },
     {
       "DataTemplateID": 10018,
@@ -448,6 +465,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -473,6 +491,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 10001
     },
     {
@@ -498,6 +517,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -523,6 +543,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 10002
     },
     {
@@ -548,6 +569,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -573,6 +595,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -598,6 +621,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -623,6 +647,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -648,6 +673,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -673,6 +699,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 10003
     },
     {
@@ -698,6 +725,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -723,6 +751,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -748,6 +777,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -773,6 +803,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -798,6 +829,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 10004
     },
     {
@@ -823,6 +855,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1002,
       "PortraitID": 2002,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -848,6 +881,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -873,6 +907,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -898,6 +933,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -923,6 +959,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1003,
       "PortraitID": 2003,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -948,6 +985,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -973,6 +1011,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -998,6 +1037,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1023,6 +1063,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1048,6 +1089,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10005
     },
     {
@@ -1073,6 +1115,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1098,6 +1141,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1123,6 +1167,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10007
     },
     {
@@ -1148,6 +1193,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1173,6 +1219,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1198,6 +1245,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10006
     },
     {
@@ -1223,6 +1271,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1248,6 +1297,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1273,6 +1323,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1298,6 +1349,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1003,
       "PortraitID": 2003,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1323,6 +1375,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10008
     },
     {
@@ -1348,6 +1401,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1373,6 +1427,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1398,6 +1453,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1423,6 +1479,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10009
     },
     {
@@ -1448,6 +1505,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1004,
       "PortraitID": 2004,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1473,6 +1531,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1498,6 +1557,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1523,6 +1583,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1003,
       "PortraitID": 2003,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1548,6 +1609,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10010
     },
     {
@@ -1573,6 +1635,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1598,6 +1661,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1623,6 +1687,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1005,
       "PortraitID": 2005,
+      "BackgroundID": 1,
       "ClickEffectID": 10011
     },
     {
@@ -1648,6 +1713,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1673,6 +1739,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1001,
       "PortraitID": 2001,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1698,6 +1765,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1723,6 +1791,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1005,
       "PortraitID": 2005,
+      "BackgroundID": 1,
       "ClickEffectID": 10012
     },
     {
@@ -1748,6 +1817,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 1001
     },
     {
@@ -1773,6 +1843,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 1,
       "ClickEffectID": 10013
     },
     {
@@ -1798,6 +1869,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 1005,
       "PortraitID": 2005,
+      "BackgroundID": 1,
       "ClickEffectID": 10013
     },
     {
@@ -1823,6 +1895,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1848,6 +1921,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1873,6 +1947,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1898,6 +1973,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1923,6 +1999,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1948,6 +2025,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1973,6 +2051,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -1998,6 +2077,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2023,6 +2103,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2048,6 +2129,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2073,6 +2155,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2098,6 +2181,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2123,6 +2207,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2148,6 +2233,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2173,6 +2259,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2198,6 +2285,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2223,6 +2311,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2248,6 +2337,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2273,6 +2363,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2298,6 +2389,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2323,6 +2415,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2348,6 +2441,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2373,6 +2467,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2398,6 +2493,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2423,6 +2519,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2448,6 +2545,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2473,6 +2571,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2498,6 +2597,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2523,6 +2623,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2548,6 +2649,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2573,6 +2675,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2598,6 +2701,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2623,6 +2727,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2648,6 +2753,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2673,6 +2779,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2698,6 +2805,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2723,6 +2831,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2748,6 +2857,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2773,6 +2883,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2798,6 +2909,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2823,6 +2935,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2848,6 +2961,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2873,6 +2987,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2898,6 +3013,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2923,6 +3039,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2948,6 +3065,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2973,6 +3091,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -2998,6 +3117,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3023,6 +3143,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3048,6 +3169,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3073,6 +3195,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3098,6 +3221,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3123,6 +3247,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3148,6 +3273,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3173,6 +3299,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3198,6 +3325,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3223,6 +3351,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3248,6 +3377,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3273,6 +3403,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3298,6 +3429,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3323,6 +3455,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3348,6 +3481,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3373,6 +3507,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3398,6 +3533,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3423,6 +3559,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3448,6 +3585,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3473,6 +3611,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3498,6 +3637,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3523,6 +3663,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3548,6 +3689,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3573,6 +3715,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3598,6 +3741,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3623,6 +3767,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3648,6 +3793,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3673,6 +3819,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3698,6 +3845,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3723,6 +3871,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3748,6 +3897,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3773,6 +3923,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3798,6 +3949,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3823,6 +3975,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3848,6 +4001,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3873,6 +4027,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3898,6 +4053,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3923,6 +4079,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3948,6 +4105,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3973,6 +4131,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -3998,6 +4157,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4023,6 +4183,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4048,6 +4209,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4073,6 +4235,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4098,6 +4261,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4123,6 +4287,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4148,6 +4313,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4173,6 +4339,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4198,6 +4365,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4223,6 +4391,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4248,6 +4417,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4273,6 +4443,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4298,6 +4469,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4323,6 +4495,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4348,6 +4521,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4373,6 +4547,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4398,6 +4573,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4423,6 +4599,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4448,6 +4625,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4473,6 +4651,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4498,6 +4677,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4523,6 +4703,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4548,6 +4729,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4573,6 +4755,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4598,6 +4781,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4623,6 +4807,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4648,6 +4833,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4673,6 +4859,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4698,6 +4885,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4723,6 +4911,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4748,6 +4937,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4773,6 +4963,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4798,6 +4989,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4823,6 +5015,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4848,6 +5041,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4873,6 +5067,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4898,6 +5093,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4923,6 +5119,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4948,6 +5145,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4973,6 +5171,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -4998,6 +5197,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5023,6 +5223,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5048,6 +5249,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5073,6 +5275,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5098,6 +5301,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5123,6 +5327,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5148,6 +5353,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5173,6 +5379,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5198,6 +5405,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5223,6 +5431,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5248,6 +5457,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5273,6 +5483,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5298,6 +5509,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5323,6 +5535,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5348,6 +5561,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5373,6 +5587,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5398,6 +5613,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5423,6 +5639,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5448,6 +5665,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5473,6 +5691,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5498,6 +5717,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5523,6 +5743,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5548,6 +5769,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5573,6 +5795,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5598,6 +5821,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5623,6 +5847,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5648,6 +5873,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5673,6 +5899,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5698,6 +5925,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5723,6 +5951,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5748,6 +5977,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5773,6 +6003,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5798,6 +6029,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5823,6 +6055,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5848,6 +6081,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5873,6 +6107,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5898,6 +6133,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5923,6 +6159,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5948,6 +6185,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5973,6 +6211,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -5998,6 +6237,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6023,6 +6263,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6048,6 +6289,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6073,6 +6315,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6098,6 +6341,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6123,6 +6367,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6148,6 +6393,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6173,6 +6419,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6198,6 +6445,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6223,6 +6471,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6248,6 +6497,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6273,6 +6523,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6298,6 +6549,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6323,6 +6575,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6348,6 +6601,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6373,6 +6627,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6398,6 +6653,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6423,6 +6679,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6448,6 +6705,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6473,6 +6731,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6498,6 +6757,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6523,6 +6783,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6548,6 +6809,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6573,6 +6835,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6598,6 +6861,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6623,6 +6887,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6648,6 +6913,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6673,6 +6939,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6698,6 +6965,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6723,6 +6991,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6748,6 +7017,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6773,6 +7043,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6798,6 +7069,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6823,6 +7095,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6848,6 +7121,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6873,6 +7147,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6898,6 +7173,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6923,6 +7199,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6948,6 +7225,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6973,6 +7251,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -6998,6 +7277,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7023,6 +7303,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7048,6 +7329,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7073,6 +7355,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7098,6 +7381,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7123,6 +7407,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7148,6 +7433,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7173,6 +7459,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7198,6 +7485,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7223,6 +7511,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7248,6 +7537,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7273,6 +7563,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7298,6 +7589,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7323,6 +7615,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7348,6 +7641,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7373,6 +7667,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7398,6 +7693,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7423,6 +7719,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7448,6 +7745,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7473,6 +7771,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7498,6 +7797,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7523,6 +7823,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7548,6 +7849,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7573,6 +7875,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7598,6 +7901,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7623,6 +7927,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7648,6 +7953,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7673,6 +7979,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7698,6 +8005,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7723,6 +8031,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7748,6 +8057,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7773,6 +8083,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7798,6 +8109,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7823,6 +8135,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7848,6 +8161,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7873,6 +8187,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7898,6 +8213,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7923,6 +8239,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7948,6 +8265,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7973,6 +8291,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -7998,6 +8317,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8023,6 +8343,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8048,6 +8369,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8073,6 +8395,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8098,6 +8421,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8123,6 +8447,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8148,6 +8473,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8173,6 +8499,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8198,6 +8525,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8223,6 +8551,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8248,6 +8577,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8273,6 +8603,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8298,6 +8629,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8323,6 +8655,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8348,6 +8681,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8373,6 +8707,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8398,6 +8733,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8423,6 +8759,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8448,6 +8785,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8473,6 +8811,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8498,6 +8837,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8523,6 +8863,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8548,6 +8889,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8573,6 +8915,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8598,6 +8941,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8623,6 +8967,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8648,6 +8993,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8673,6 +9019,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8698,6 +9045,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8723,6 +9071,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8748,6 +9097,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8773,6 +9123,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8798,6 +9149,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8823,6 +9175,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8848,6 +9201,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8873,6 +9227,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8898,6 +9253,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8923,6 +9279,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8948,6 +9305,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8973,6 +9331,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -8998,6 +9357,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9023,6 +9383,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9048,6 +9409,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9073,6 +9435,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9098,6 +9461,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9123,6 +9487,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9148,6 +9513,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9173,6 +9539,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9198,6 +9565,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9223,6 +9591,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9248,6 +9617,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9273,6 +9643,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9298,6 +9669,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9323,6 +9695,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9348,6 +9721,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9373,6 +9747,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9398,6 +9773,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9423,6 +9799,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9448,6 +9825,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9473,6 +9851,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9498,6 +9877,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9523,6 +9903,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9548,6 +9929,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9573,6 +9955,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9598,6 +9981,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9623,6 +10007,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9648,6 +10033,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9673,6 +10059,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9698,6 +10085,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9723,6 +10111,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9748,6 +10137,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9773,6 +10163,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9798,6 +10189,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9823,6 +10215,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9848,6 +10241,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9873,6 +10267,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9898,6 +10293,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9923,6 +10319,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9948,6 +10345,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9973,6 +10371,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -9998,6 +10397,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10023,6 +10423,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10048,6 +10449,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10073,6 +10475,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10098,6 +10501,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10123,6 +10527,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10148,6 +10553,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10173,6 +10579,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10198,6 +10605,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10223,6 +10631,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10248,6 +10657,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10273,6 +10683,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10298,6 +10709,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10323,6 +10735,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10348,6 +10761,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10373,6 +10787,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10398,6 +10813,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10423,6 +10839,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10448,6 +10865,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10473,6 +10891,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10498,6 +10917,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10523,6 +10943,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10548,6 +10969,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10573,6 +10995,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10598,6 +11021,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10623,6 +11047,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10648,6 +11073,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10673,6 +11099,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10698,6 +11125,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10723,6 +11151,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10748,6 +11177,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10773,6 +11203,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10798,6 +11229,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10823,6 +11255,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10848,6 +11281,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10873,6 +11307,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10898,6 +11333,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10923,6 +11359,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10948,6 +11385,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10973,6 +11411,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -10998,6 +11437,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11023,6 +11463,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11048,6 +11489,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11073,6 +11515,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11098,6 +11541,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11123,6 +11567,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11148,6 +11593,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11173,6 +11619,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11198,6 +11645,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11223,6 +11671,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11248,6 +11697,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11273,6 +11723,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11298,6 +11749,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11323,6 +11775,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11348,6 +11801,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11373,6 +11827,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11398,6 +11853,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11423,6 +11879,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11448,6 +11905,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11473,6 +11931,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11498,6 +11957,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11523,6 +11983,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11548,6 +12009,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11573,6 +12035,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11598,6 +12061,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11623,6 +12087,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11648,6 +12113,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11673,6 +12139,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11698,6 +12165,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11723,6 +12191,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11748,6 +12217,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11773,6 +12243,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11798,6 +12269,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11823,6 +12295,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11848,6 +12321,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11873,6 +12347,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11898,6 +12373,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11923,6 +12399,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11948,6 +12425,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11973,6 +12451,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -11998,6 +12477,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12023,6 +12503,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12048,6 +12529,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12073,6 +12555,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12098,6 +12581,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12123,6 +12607,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12148,6 +12633,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12173,6 +12659,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12198,6 +12685,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12223,6 +12711,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12248,6 +12737,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12273,6 +12763,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12298,6 +12789,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12323,6 +12815,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12348,6 +12841,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12373,6 +12867,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12398,6 +12893,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12423,6 +12919,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12448,6 +12945,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12473,6 +12971,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12498,6 +12997,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12523,6 +13023,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12548,6 +13049,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12573,6 +13075,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12598,6 +13101,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12623,6 +13127,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12648,6 +13153,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12673,6 +13179,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12698,6 +13205,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12723,6 +13231,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12748,6 +13257,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12773,6 +13283,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12798,6 +13309,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12823,6 +13335,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12848,6 +13361,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12873,6 +13387,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12898,6 +13413,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12923,6 +13439,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12948,6 +13465,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12973,6 +13491,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -12998,6 +13517,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13023,6 +13543,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13048,6 +13569,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13073,6 +13595,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13098,6 +13621,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13123,6 +13647,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13148,6 +13673,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13173,6 +13699,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13198,6 +13725,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13223,6 +13751,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13248,6 +13777,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13273,6 +13803,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13298,6 +13829,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13323,6 +13855,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13348,6 +13881,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13373,6 +13907,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13398,6 +13933,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13423,6 +13959,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13448,6 +13985,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13473,6 +14011,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13498,6 +14037,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13523,6 +14063,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13548,6 +14089,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13573,6 +14115,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13598,6 +14141,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13623,6 +14167,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13648,6 +14193,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13673,6 +14219,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13698,6 +14245,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13723,6 +14271,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13748,6 +14297,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13773,6 +14323,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13798,6 +14349,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13823,6 +14375,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13848,6 +14401,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13873,6 +14427,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13898,6 +14453,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13923,6 +14479,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13948,6 +14505,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13973,6 +14531,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -13998,6 +14557,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14023,6 +14583,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14048,6 +14609,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14073,6 +14635,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14098,6 +14661,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14123,6 +14687,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14148,6 +14713,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14173,6 +14739,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14198,6 +14765,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14223,6 +14791,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14248,6 +14817,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14273,6 +14843,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14298,6 +14869,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14323,6 +14895,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14348,6 +14921,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14373,6 +14947,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14398,6 +14973,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14423,6 +14999,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14448,6 +15025,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14473,6 +15051,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14498,6 +15077,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14523,6 +15103,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14548,6 +15129,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14573,6 +15155,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14598,6 +15181,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14623,6 +15207,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14648,6 +15233,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14673,6 +15259,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14698,6 +15285,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14723,6 +15311,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14748,6 +15337,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14773,6 +15363,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14798,6 +15389,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14823,6 +15415,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14848,6 +15441,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14873,6 +15467,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14898,6 +15493,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14923,6 +15519,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14948,6 +15545,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14973,6 +15571,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -14998,6 +15597,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15023,6 +15623,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15048,6 +15649,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15073,6 +15675,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15098,6 +15701,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15123,6 +15727,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15148,6 +15753,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15173,6 +15779,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15198,6 +15805,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15223,6 +15831,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15248,6 +15857,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15273,6 +15883,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15298,6 +15909,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15323,6 +15935,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15348,6 +15961,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15373,6 +15987,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15398,6 +16013,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15423,6 +16039,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15448,6 +16065,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15473,6 +16091,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15498,6 +16117,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     },
     {
@@ -15523,6 +16143,7 @@
       "NextStoryID3": 0,
       "SpeackerID": 0,
       "PortraitID": 0,
+      "BackgroundID": 0,
       "ClickEffectID": 0
     }
   ]
