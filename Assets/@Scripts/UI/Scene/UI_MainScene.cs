@@ -20,6 +20,9 @@ public class UI_MainScene : UI_Scene
         StoryContentBox,
         RealmTrainingInnerPowerLevelSlider,
         RealmTrainingExternalPowerLevelSlider,
+        UpSideMenuPanel,
+        MainNaviPanel,
+        SmallStoryTitlePanel,
 
 
         //Popup
@@ -110,6 +113,35 @@ public class UI_MainScene : UI_Scene
         TutorialPanel,
         TutorialSkipButton,
 
+        //Lobby
+        LobbyPanel,
+        LobbyBackGroundPanel,
+        LobbyFocus1Panel,
+        LobbyFocus2Panel,
+        LobbyPlayerImagePanel,
+        PlayerTouchButton,
+        LobbyBackGroundClickButton,
+        LobbyInnClickButton,
+        LobbyQuestBoardClickButton,
+        InnPanel,
+        InnBackGroundPanel,
+        InnFocus1Panel,
+        InnFocus2Panel,
+        InnBackGroundClickButton,
+        InnFocus1ClickButton,
+        InnFocus2ClickButton,
+        QuestBoardPanel,
+        MainNaviLockPanel,
+        UIBackButton,
+
+        //ActionPoint
+        ActivePointOnImage1,
+        ActivePointOnImage2,
+        ActivePointOnImage3,
+        ActivePointOnImage4,
+
+        //Skip
+        StorySkipButton,
     }
 
     public enum Images
@@ -173,6 +205,12 @@ public class UI_MainScene : UI_Scene
 
         //Tutorial
         TutorialText,
+
+        //Lobby
+        LobbyInnClickText,
+        QuestBoardClickText,
+        InnFocus1ClickText,
+        InnFocus2ClickText,
     }
     public enum InputFields
     {

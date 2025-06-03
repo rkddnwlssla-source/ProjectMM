@@ -55,7 +55,19 @@ public static class Extension
             (list[k], list[n]) = (list[n], list[k]); //swap
         }
     }
+    public static IEnumerator FadeOut(this CanvasGroup canvasGroup, float duration)
+    {
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            canvasGroup.alpha = Mathf.Lerp(1f, 0f, time / duration);
+            yield return null;
+        }
 
+        canvasGroup.alpha = 0f;
+        canvasGroup.gameObject.SetActive(false);
+    }
 }
 
 // Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯
@@ -95,6 +107,9 @@ public static partial class g
     public static int[] ExternalPower_RiskTrain_GetEXP;                 // 외공 수련 도전 수련 얻는 경험치 [최소,최대]
 
     public static bool NewGame;                                         // 새로운 게임 시작시
+
+    public static int CurrentActivePoint;                               // 현재 ActivePoint, 4 최대
+
 
 
 

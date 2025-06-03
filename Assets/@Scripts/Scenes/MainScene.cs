@@ -28,8 +28,11 @@ public class MainScene : BaseScene
     private bool isStorySelecting;                          // 스토리 선택중 인지
     private bool isStorySelectComplete;                     // 스토리 선택 완료인지
     private bool isTutorial;                                // 듀토리얼 진행중 인지
-    private bool isTutorialComplete;                        // 듀토리얼 진행 완료인지
+    private bool isTutorialEnd;                             // 듀토리얼 진행 완료인지
+    private bool FirstTutorialComplete;                     // 처음 필수 듀토리얼 완료 후 본게임 진입
     private bool isTextBoxEffectRunning;                    // 대화창 클릭 대기 중인지, 반복실행 방지용
+    private bool firstTutorialSkip;                         // 초기듀토리얼 스킵
+
 
 
 
@@ -79,9 +82,10 @@ public class MainScene : BaseScene
     enum MainSceneState         // MainScene 현재 상태
     {
         Idle = 0,               // 초기 Load 전 상태
-        Standby = 10,           // 행동 대기 상태
-        Request = 20,           // 의뢰 진입
-        Shop = 30,              // 상점 진입
+        Standby = 5,            // 행동 대기 상태
+        Lobby = 10,             // 로비 대기 상태
+        QuestBoard = 20,        // 의뢰 진입
+        Inn = 30,               // 객잔 진입
         MainStory = 40,         // Main 스토리 진입
         EnterSubAction = 50,    // 일반 행동 진입
         StoryStart = 100,       // 대화 진행중
@@ -92,14 +96,6 @@ public class MainScene : BaseScene
         BattleState = 400,      // 전투 Scene 진입
     }
 
-    enum MainUIImageStateEnum  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
-    {
-        StoryState0 = 0, // 초기 상태
-        StoryState1 = 1,
-        StoryState2 = 2,
-        StoryState3 = 3,
-        StoryState4 = 4,
-    }
     enum MainNaviPanelName  // 하단 네비바 클릭시 UI 변경 목적으로 설정 
     {
         Store = 0,
@@ -262,6 +258,11 @@ public class MainScene : BaseScene
             {
                 case (int)MainSceneState.Idle:
                     break;
+                case (int)MainSceneState.Standby:
+                    StartCoroutine(LobbyStart());
+                    break;
+                case (int)MainSceneState.Lobby:
+                    break;
                 case (int)MainSceneState.StoryStart:
                     //스토리 시작
                     StoryState = (int)MainSceneState.StoryRunning;
@@ -313,7 +314,7 @@ public class MainScene : BaseScene
                             {
                                 StorySelect();
                             }
-                            if(isStorySelectComplete)
+                            if (isStorySelectComplete)
                             {
                                 StorySelect();
                             }
@@ -323,7 +324,7 @@ public class MainScene : BaseScene
                             {
                                 StartCoroutine(RunTutorial());
                             }
-                            if (isTutorialComplete)
+                            if (isTutorialEnd)
                             {
                                 StartCoroutine(RunTutorial());
                             }
@@ -462,18 +463,34 @@ public class MainScene : BaseScene
         {
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-            UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText).text = "Tutorial "+ int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 1, 1));      
+            UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText).text = "Tutorial " + int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2));
+            if (int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2)) == 13)
+            {
+                FirstTutorialComplete = true;
+            }
             isTutorial = true;
             yield break;
         }
-        if (isTutorialComplete)
+        if (isTutorialEnd)
         {
             isTutorial = false;
-            isTutorialComplete = false;
-            CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
-            StoryState = (int)MainSceneState.StoryStart;
-            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
-            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+            isTutorialEnd = false;
+
+            //특정 듀토리얼 클리어시 본게임 진입
+            if (FirstTutorialComplete)
+            {
+                //CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+                StoryState = (int)MainSceneState.Standby;
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+            }
+            else
+            {
+                CurrentScenarioDataNum = (Managers.Data.ScenarioDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(NextStoryID0[CurrentScenarioDataNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;
+                StoryState = (int)MainSceneState.StoryStart;
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+            }
 
         }
         yield break;
@@ -532,9 +549,6 @@ public class MainScene : BaseScene
                     CurrentStoryNum = 0;
                     //StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(StoryID[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;   //0
                 }
-
-                // 스토리 UI image 상태 불러와야됨... StoryMainNum으로 불러오게 나중에 메소드하나만들듯
-                MainUIImageState = (int)MainUIImageStateEnum.StoryState0;
 
                 StoryState = (int)MainSceneState.StoryStart;
             }
@@ -768,14 +782,176 @@ public class MainScene : BaseScene
     //    yield break;
     //}
 
-
-    IEnumerator ScenarioStart()
+    //로비 상태 UI on Off  등등                                                                                                                        
+    IEnumerator LobbyStart()
     {
-        if (UI_MainScene == null)
+
+        StartCoroutine(LobbyUIClear());
+
+        StartCoroutine(AcitvePointUISet());
+        StartCoroutine(LobbySmallStoryTitleSet());
+
+        StoryState = (int)MainSceneState.Lobby;
+
+        yield break;
+    }
+
+    IEnumerator LobbyUIClear()
+    {
+        //Lobby UI 초기상태로
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImageBasePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPanel).SetActive(true);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyBackGroundPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus1Panel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus2Panel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPlayerImagePanel).SetActive(true);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1Panel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2Panel).SetActive(false);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.QuestBoardPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UpSideMenuPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SmallStoryTitlePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanelBox).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).SetActive(false);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLockPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UIBackButton).SetActive(false);
+
+
+        yield break;
+    }
+
+    //객잔 이동 상태 UI on Off  등등                                                                                                                        
+    IEnumerator InnStart()
+    {
+
+        StartCoroutine(InnUIClear());
+
+        StoryState = (int)MainSceneState.Inn;
+
+        yield break;
+    }
+    IEnumerator InnUIClear()
+    {
+
+        StartCoroutine(LobbyUIClear());
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnBackGroundPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1Panel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2Panel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UIBackButton).SetActive(true);
+
+        yield break;
+    }
+    //의뢰 이동 상태 UI on Off  등등                                                                                                                        
+    IEnumerator QuestBoardStart()
+    {
+        StartCoroutine(LobbyUIClear());
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.QuestBoardPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UIBackButton).SetActive(true);
+
+
+        StoryState = (int)MainSceneState.QuestBoard;
+
+        yield break;
+    }
+    IEnumerator AcitvePointUISet()
+    {
+        //활동력 UI 초기 Set 효과, 감소나 증가는 따로 
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage2).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage3).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage4).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).GetComponent<Image>().fillAmount = 0;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage2).GetComponent<Image>().fillAmount = 0;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage3).GetComponent<Image>().fillAmount = 0;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage4).GetComponent<Image>().fillAmount = 0;
+        float fillTime = 1f;
+        switch (g.CurrentActivePoint)
         {
-            UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
+            case 1:
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).GetComponent<Image>(), fillTime));
+                break;
+            case 2:
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage2).GetComponent<Image>(), fillTime));
+                break;
+            case 3:
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage2).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage3).GetComponent<Image>(), fillTime));
+                break;
+            case 4:
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage1).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage2).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage3).GetComponent<Image>(), fillTime));
+                StartCoroutine(FillImageOverTime(UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActivePointOnImage4).GetComponent<Image>(), fillTime));
+
+                break;
         }
 
+        yield break;
+    }
+    IEnumerator LobbySmallStoryTitleSet()
+    {
+        //// Lobby 시작시 처음 위치 표시
+        var panel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SmallStoryTitlePanel);
+        panel.SetActive(true);
+
+        UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = "장안 저잣거리";
+
+        var canvasGroup = panel.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+            canvasGroup = panel.AddComponent<CanvasGroup>();
+        canvasGroup.alpha = 1f;
+
+        yield return new WaitForSeconds(1f); // 1초 정도 노출 유지
+
+        yield return StartCoroutine(canvasGroup.FadeOut(5f)); // 5초간 서서히 사라짐
+
+        yield break;
+    }
+
+    IEnumerator FillImageOverTime(Image image, float duration)  //이미지 Fill 증가
+    {
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            image.fillAmount = Mathf.Lerp(0f, 1f, time / duration);
+            yield return null;
+        }
+        image.fillAmount = 1f; // 마지막에 정확히 1로 설정
+    }
+    IEnumerator ReduceImageOverTime(Image image, float duration) //이미지 Fill감소
+    {
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            image.fillAmount = Mathf.Lerp(1f, 0f, time / duration);
+            yield return null;
+        }
+        image.fillAmount = 0f; // 마지막에 정확히 0로 설정
+    }
+    IEnumerator ScenarioStart()
+    {
+        //if (UI_MainScene == null)
+        //{
+        //    UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
+        //}
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPanel).SetActive(false);
         UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = "";
         UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = "";
         UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = "";
@@ -933,24 +1109,27 @@ public class MainScene : BaseScene
     //Story 상태에 따라 메인 Image 로드
     void StoryMainImageLoad()
     {
+        // StoryState 바뀔때만 진행...?
+        // 대화도중에 바뀔수도 있긴한데
         if (oldStoryState == StoryState)
         {
             return;
         }
         oldStoryState = StoryState;
-        // StoryID 200번대 이상이면...
+
+
         GameObject imagePanel;
         GameObject ImageObject;
         Sprite changeImage;
 
         string backGroundID = BackgroundID[CurrentScenarioDataNum].ToString();
-        // 숫자만 추출 (정규식 사용)
+        // 숫자만 추출 (정규식 사용) Background_1 ~ Background_99
         string numberOnly = System.Text.RegularExpressions.Regex.Replace(backGroundID, @"\D", "");
         int.TryParse(numberOnly, out int backGroundNum);
 
         // 추후 StoryState 에 따라 배경 달라지도록 추가해야됨
         imagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImagePanel);
-        ImageObject = Managers.Resource.Load<GameObject>($"BackGroundImage_"+$"{BackgroundID[CurrentScenarioDataNum]}");
+        ImageObject = Managers.Resource.Load<GameObject>($"BackGroundImage_" + $"{BackgroundID[CurrentScenarioDataNum]}");
         changeImage = ImageObject.GetComponent<Image>().sprite;
 
         StartCoroutine(UIImageLoad(imagePanel, changeImage));
@@ -1032,11 +1211,26 @@ public class MainScene : BaseScene
     //초기 Load시 Init
     void UIInit()
     {
-        //PopUp 화면 false 상태로
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundImageBasePanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.QuestBoardPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UpSideMenuPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SmallStoryTitlePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanelBox).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).SetActive(true);
+        if (!FirstTutorialComplete)
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLockPanel).SetActive(true);
+        }
+
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).AddComponent<PopUpDragClose>();
+
     }
     void UIEventBind()
     {
@@ -1139,6 +1333,48 @@ public class MainScene : BaseScene
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialSkipButton).BindEvent((evt) =>
         {
             StartCoroutine(TutorialOKButtonClick());
+        });
+        //StorySkip Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).BindEvent((evt) =>
+        {
+            StartCoroutine(StorySkipButtonClick());
+        });
+
+
+        //Lobby Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyBackGroundClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(LobbyBackGroundClick());
+        });
+        //Lobby Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyInnClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(LobbyInnClick());
+        });
+        //Lobby Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyQuestBoardClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(LobbyQuestBoardClick());
+        });
+        //Inn Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnBackGroundClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(InnBackGroundClick());
+        });
+        //Inn Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1ClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(InnFocus1Click());
+        });
+        //Inn Focus Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2ClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(InnFocus2Click());
+        });
+        //UI Back Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.UIBackButton).BindEvent((evt) =>
+        {
+            StartCoroutine(UIBackButtonClick());
         });
 
         InitSkills();
@@ -1613,7 +1849,112 @@ public class MainScene : BaseScene
     }
     IEnumerator TutorialOKButtonClick()
     {
-        isTutorialComplete = true;
+        isTutorialEnd = true;
+        yield break;
+    }
+    IEnumerator StorySkipButtonClick()
+    {
+        firstTutorialSkip = true;
+        StoryState = (int)MainSceneState.Standby;
+        FirstTutorialComplete = true;
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).SetActive(false);
+        yield break;
+    }
+    IEnumerator LobbyBackGroundClick()
+    {
+        StartCoroutine(LobbyUIClear());
+
+        yield break;
+    }
+    IEnumerator LobbyInnClick()
+    {
+        if (!UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus1Panel).activeSelf)
+        {
+            StartCoroutine(LobbyUIClear());
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyBackGroundPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus1Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus2Panel).SetActive(false);
+        }
+        else
+        {
+            //Inn 이동
+            StartCoroutine(InnStart());
+        }
+        yield break;
+    }
+    IEnumerator LobbyQuestBoardClick()
+    {
+        if (!UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus2Panel).activeSelf)
+        {
+            StartCoroutine(LobbyUIClear());
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyBackGroundPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus1Panel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.LobbyFocus2Panel).SetActive(true);
+        }
+        else
+        {
+            //QuestBoard 이동
+            StartCoroutine(QuestBoardStart());
+        }
+
+        yield break;
+    }
+
+    IEnumerator InnBackGroundClick()
+    {
+        StartCoroutine(InnUIClear());
+
+        yield break;
+    }
+    IEnumerator InnFocus1Click()
+    {
+        if (!UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1Panel).activeSelf)
+        {
+            StartCoroutine(InnUIClear());
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnBackGroundPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2Panel).SetActive(false);
+        }
+        else
+        {
+            //무공서 구입
+        }
+
+        yield break;
+    }
+    IEnumerator InnFocus2Click()
+    {
+        if (!UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2Panel).activeSelf)
+        {
+            StartCoroutine(InnUIClear());
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnBackGroundPanel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus1Panel).SetActive(false);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InnFocus2Panel).SetActive(true);
+        }
+        else
+        {
+            //요리
+        }
+
+        yield break;
+    }
+    IEnumerator UIBackButtonClick()
+    {
+        switch ((int)StoryState)
+        {
+            case (int)MainSceneState.Lobby:
+                break;
+            case (int)MainSceneState.Inn:
+                StartCoroutine(LobbyUIClear());
+                StoryState = (int)MainSceneState.Lobby;
+                break;
+            case (int)MainSceneState.QuestBoard:
+                StartCoroutine(LobbyUIClear());
+                StoryState = (int)MainSceneState.Lobby;
+                break;
+        }
+
+
         yield break;
     }
     IEnumerator UIUpdate()
@@ -1702,6 +2043,7 @@ public class MainScene : BaseScene
         // 사용할 Parameter 값 저장
         StoryDelayTime = 0.2f;
         isAlwaysClickOn = false;
+        g.CurrentActivePoint = 4;
     }
 
 
