@@ -180,7 +180,7 @@ public class MainScene : BaseScene
 
     #region StoryEventData // 신버전 2025.05~
 
-    private int StoryEventDataTemplateID { get; set; }       // 소스내부 전역구분용, EventData.DataTemplateID -> 30001번부터 순차적으로 시작 
+    private int StoryEventDataTemplateID { get; set; }       // 소스내부 전역구분용, EventData.DataTemplateID -> 20001번부터 순차적으로 시작 
     private int EventID { get; set; }              // 기획자가 Story구분하기 위한 ID (최소 3자리 생각중) -> 영문 + 숫자 
     private string EventName { get; set; }         // 이벤트 명칭(부제 -> 흉, 길, 대길)
     private string EventDetail { get; set; }       // 이벤트 내용
@@ -190,7 +190,7 @@ public class MainScene : BaseScene
     #endregion
 
     #region StoryEffectData // 신버전 2025.05~
-    private int[] StoryEffectDataTemplateID { get; set; }       // 소스내부 전역구분용, EffectData.DataTemplateID -> 40001번부터 순차적으로 시작
+    private int[] StoryEffectDataTemplateID { get; set; }       // 소스내부 전역구분용, EffectData.DataTemplateID -> 30001번부터 순차적으로 시작
     private int[] EffectID { get; set; }             // Effect 구분 위한 ID(1~999)
     private int[] EffectNo1 { get; set; }            // (Default 0=효과 없음)첫번째 발생 effect(미정, 규칙 설정 필요, 1~99특정 효과 및 이벤트 발생, 1= 우호도 변동, 2=명성변동, 10= 전투발생, 50 = 다음 스토리 시작, 51= 우호도 변동하며 다음스토리 시작)
     private int[] EffectValueNo1 { get; set; }       // (Default 0=효과 없음)첫번째 발생 effect 효과 값,(-가능, 소수점은 추후 고려)
