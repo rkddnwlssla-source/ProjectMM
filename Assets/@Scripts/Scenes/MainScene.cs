@@ -10,7 +10,7 @@ public class MainScene : BaseScene
 {
     UI_MainScene UI_MainScene;
     public static int MainStoryNum;                         // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
-    public Data.StoryData StoryData;                        //Data 참조용
+
     public Data.ScenarioData ScenarioData;                  //Data 참조용
     public Data.StoryEffectData StoryEffectData;            //Data 참조용
 
@@ -1954,9 +1954,26 @@ public class MainScene : BaseScene
                 break;
         }
 
+        yield break;
+    }
+
+    IEnumerator GetItem(int itemID)
+    {
+        GameObject Item = Extension.LoadItemPrefabObjectFromItemID(itemID);
+        Managers.Inventory.AddItem(Item);
 
         yield break;
     }
+
+    IEnumerator UseItem(int clickIndex)
+    {
+        // 인벤토리에서 클릭한 item index 번호
+        int index = 0;
+        Managers.Inventory.UseItem(index);
+
+        yield break;
+    }
+
     IEnumerator UIUpdate()
     {
         // param 변경시 전체 Param Diplay UI 업데이트

@@ -68,6 +68,33 @@ public static class Extension
         canvasGroup.alpha = 0f;
         canvasGroup.gameObject.SetActive(false);
     }
+
+    // Item 컴포넌트를 가져오는 확장 함수
+    public static Item LoadItemPrefabFromItemID(this int itemId)
+    {
+        GameObject prefab = Managers.Resource.Load<GameObject>($"Item_{itemId}");
+        if (prefab == null)
+        {
+            Debug.LogError($"[ItemExtensions] 프리팹 로드 실패: Item_{itemId}");
+            return null;
+        }
+
+        GameObject instance = GameObject.Instantiate(prefab);
+        return instance.GetComponent<Item>();
+    }
+
+    // 프리팹 GameObject만 리턴하는 버전 (원한다면)
+    public static GameObject LoadItemPrefabObjectFromItemID(this int itemId)
+    {
+        GameObject prefab = Managers.Resource.Load<GameObject>($"Item_{itemId}");
+        if (prefab == null)
+        {
+            Debug.LogError($"[ItemExtensions] 프리팹 로드 실패: Item_{itemId}");
+            return null;
+        }
+
+        return GameObject.Instantiate(prefab);
+    }
 }
 
 // Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯

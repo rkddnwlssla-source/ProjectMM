@@ -17,12 +17,6 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 4ef6f93e6dc9c1540812bda65fca63fe
   m_SerializeEntries:
-  - m_GUID: 25fd6bd779895be419fc9e7ff7c90afe
-    m_Address: StoryData
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6957fd0c0229ea4478af69df0ed7d851
     m_Address: ScenarioData
     m_ReadOnly: 0

@@ -138,9 +138,40 @@ public class UI_TitleScene : UI_Scene
                 GetTMP_Text((int)TMP_Texts.LoadingCompleteText).text = "Touch To Start";
                 tempLoadingText = "Load Complete";
                 StartCoroutine(RotateTextY(GetTMP_Text((int)TMP_Texts.LoadingCompleteText)));
+                
+                //Item Prefab 1차 Load 된거 쓰고, Dic 에 있는거 덮어 씌우는 용도
+                ApplyAllItemData();
             }
         });
     }
+    public static void ApplyAllItemData()
+    {
+        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs(); // 이 함수는 직접 구현 필요
+
+        if (loadedPrefabs == null || loadedPrefabs.Count == 0)
+        {
+            Debug.LogWarning("[ItemInitializer] 로딩된 프리팹이 없습니다.");
+            return;
+        }
+
+        foreach (var prefab in loadedPrefabs)
+        {
+            var item = prefab.GetComponent<Item>();
+            if (item == null)
+                continue;
+
+            if (Managers.Data.ItemDic.TryGetValue(item.id, out var data))
+            {
+                item.ApplyData(data); //  ItemData 존재하면 덮어쓰기
+                Debug.Log($"[ItemInitializer] ItemData 적용 완료: ID {item.id}, 프리팹: {prefab.name}");
+            }
+            else
+            {
+                Debug.Log($"[ItemInitializer] ItemData 없음: ID {item.id}, 프리팹 그대로 사용: {prefab.name}");
+            }
+        }
+    }
+
     IEnumerator RotateTextX(TMP_Text titleText)
     {
         float rotationDuration = 1f; // 한 바퀴 도는 시간

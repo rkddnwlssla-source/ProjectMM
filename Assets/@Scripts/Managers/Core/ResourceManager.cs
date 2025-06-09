@@ -122,6 +122,21 @@ public class ResourceManager
 
     }
 
+    public List<GameObject> GetLoadedPrefabs()
+    {
+        List<GameObject> result = new List<GameObject>();
+
+        foreach (var kvp in _resources)
+        {
+            if (kvp.Value is GameObject go)
+            {
+                result.Add(go);
+            }
+        }
+
+        return result;
+    }
+
 
     public void Clear()
     {

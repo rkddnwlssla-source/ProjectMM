@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public interface ILoader<Key, Value>
@@ -10,17 +11,18 @@ public interface ILoader<Key, Value>
 
 public class DataManager
 {
-    public Dictionary<int, Data.TestData> TestDic { get; set; } = new Dictionary<int, Data.TestData>();
-    public Dictionary<int, Data.StoryData> StoryDic { get; set; } = new Dictionary<int, Data.StoryData>();
     public Dictionary<int, Data.ScenarioData> ScenarioDic { get; set; } = new Dictionary<int, Data.ScenarioData>();
     public Dictionary<int, Data.StoryEffectData> StoryEffectDic { get; set; } = new Dictionary<int, Data.StoryEffectData>();
+    public Dictionary<int, Data.ItemData> ItemDic { get; private set; } = new();
+
+    private string inventorySavePath => Path.Combine(Application.persistentDataPath, "inventory.json");
 
     public void Init()
     {
-        //TestDic = LoadJson<Data.TestDataLoader, int, Data.TestData>("TestData").MakeDict();
-        StoryDic = LoadJson<Data.StoryDataLoader, int, Data.StoryData>("StoryData").MakeDict();
         ScenarioDic = LoadJson<Data.ScenarioDataLoader, int, Data.ScenarioData>("ScenarioData").MakeDict();
         StoryEffectDic = LoadJson<Data.StoryEffectDataLoader, int, Data.StoryEffectData>("StoryEffectData").MakeDict();
+        //ItemDic = LoadJson<Data.ItemDataLoader, int, Data.ItemData>("ItemData").MakeDict();
+
     }
 
     private Loader LoadJson<Loader, Key, Value>(string path) where Loader : ILoader<Key, Value>
@@ -28,4 +30,45 @@ public class DataManager
         TextAsset textAsset = Managers.Resource.Load<TextAsset>(path);
         return JsonConvert.DeserializeObject<Loader>(textAsset.text);
     }
+
+    // 인벤토리 저장
+    public void SaveInventory(List<int> itemIds, List<int> quantities)
+    {
+        InventoryJsonData data = new InventoryJsonData
+        {
+            itemIds = itemIds,
+            quantities = quantities
+        };
+
+        string json = JsonConvert.SerializeObject(data, Formatting.Indented);
+        File.WriteAllText(inventorySavePath, json);
+        Debug.Log($"[DataManager] 인벤토리 저장 완료: {inventorySavePath}");
+    }
+
+    // 인벤토리 로드
+    public void LoadInventory(out List<int> itemIds, out List<int> quantities)
+    {
+        itemIds = new List<int>();
+        quantities = new List<int>();
+
+        if (!File.Exists(inventorySavePath))
+        {
+            Debug.LogWarning("[DataManager] 인벤토리 저장 파일 없음");
+            return;
+        }
+
+        string json = File.ReadAllText(inventorySavePath);
+        InventoryJsonData data = JsonConvert.DeserializeObject<InventoryJsonData>(json);
+
+        itemIds = data.itemIds;
+        quantities = data.quantities;
+
+        Debug.Log($"[DataManager] 인벤토리 로드 완료: {inventorySavePath}");
+    }
+}
+[System.Serializable]
+public class InventoryJsonData
+{
+    public List<int> itemIds = new List<int>();
+    public List<int> quantities = new List<int>();
 }

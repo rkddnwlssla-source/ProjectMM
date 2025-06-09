@@ -9,7 +9,7 @@ using static Define;
 public class BattleScene : BaseScene
 {
     UI_BattleScene UI_BattleScene;
-    public Data.StoryData StoryData;   //Data 참조용
+
     private int[] DataTemplateID { get; set; }               // TemplateID 외부에서 사용할떄?
     private bool playerInitOK;                               // player 로드 완료
     private bool enemyInitOK;                                // enemy 로드 완료
