@@ -133,6 +133,7 @@ public class UI_TitleScene : UI_Scene
             if (count == totalCount)
             {
                 Managers.Data.Init();
+                Managers.Inventory.Init();
 
                 GetObject((int)GameObjects.StartImage).gameObject.SetActive(true);
                 GetTMP_Text((int)TMP_Texts.LoadingCompleteText).text = "Touch To Start";

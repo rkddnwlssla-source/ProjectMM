@@ -86,6 +86,30 @@ public class UI_MainScene : UI_Scene
         PowerTrainingExternalPowerNormalTrainEXPIncreaseButton,
         PowerTrainingExternalPowerRiskTrainEXPIncreaseButton,
 
+        //Inventory
+        MainNavi_PlayerInventoryButton,
+        InventoryPanel,
+        InventoryBackGroundImage,
+        InventorySlot1,
+        InventorySlot2,
+        InventorySlot3,
+        InventorySlot4,
+        InventorySlot5,
+        InventorySlot6,
+        InventorySlot7,
+        InventorySlot8,
+        InventorySlot9,
+        InventorySlot10,
+        InventorySlot11,
+        InventorySlot12,
+        InventorySlot13,
+        InventorySlot14,
+        InventorySlot15,
+        InventorySlot16,
+        InventorySlot17,
+        InventorySlot18,
+        InventorySlot19,
+        InventorySlot20,
 
         //Skill
         PlayerSkillContent1_1,
@@ -132,6 +156,11 @@ public class UI_MainScene : UI_Scene
         InnFocus2ClickButton,
         QuestBoardPanel,
         MainNaviLockPanel,
+        MainNaviLock1Panel,
+        MainNaviLock2Panel,
+        MainNaviLock3Panel,
+        MainNaviLock4Panel,
+        MainNaviLock5Panel,
         UIBackButton,
 
         //ActionPoint
@@ -142,6 +171,8 @@ public class UI_MainScene : UI_Scene
 
         //Skip
         StorySkipButton,
+
+
     }
 
     public enum Images

@@ -17,6 +17,7 @@ public class InventoryManager
             {
                 GameObject go = new GameObject("Inventory");
                 Inventory = go.AddComponent<Inventory>();
+                UnityEngine.Object.DontDestroyOnLoad(go);
             }
         }
 
@@ -62,9 +63,20 @@ public class InventoryManager
     {
         Inventory.ShowItemInfo(index);
     }
-
+    public Item GetItem(int index)
+    {
+        return Inventory.GetItemAt(index);
+    }
+    public GameObject GetPrefab(int index)
+    {
+        return Inventory.GetPrefabAt(index);
+    }
     public void Sort(Inventory.SortMode mode)
     {
         Inventory.SortInventory(mode);
+    }
+    public int GetSlotUsedNum()
+    {
+        return Inventory.GetSlotUsedNum();
     }
 }

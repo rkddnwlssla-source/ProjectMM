@@ -6,8 +6,8 @@ public class Inventory : MonoBehaviour
 {
     public int maxSlotCount = 20;
 
-    private List<GameObject> itemObjects = new List<GameObject>();
-    private List<int> quantities = new List<int>();
+    public List<GameObject> itemObjects = new List<GameObject>();
+    public List<int> quantities = new List<int>();
 
     public enum SortMode
     {
@@ -70,7 +70,10 @@ public class Inventory : MonoBehaviour
 
         return false;
     }
-
+    public int GetSlotUsedNum()
+    {
+        return itemObjects.Count;
+    }
     public Item GetItemAt(int index)
     {
         if (index < 0 || index >= itemObjects.Count)
@@ -78,16 +81,24 @@ public class Inventory : MonoBehaviour
 
         return itemObjects[index].GetComponent<Item>();
     }
+    public GameObject GetPrefabAt(int index)
+    {
+        if (index < 0 || index >= itemObjects.Count)
+            return null;
 
+        return itemObjects[index].GetComponent<GameObject>();
+    }
     public int GetQuantityAt(int index) => (index >= 0 && index < quantities.Count) ? quantities[index] : 0;
     public int GetItemCount() => itemObjects.Count;
 
     public void UseItem(int index)
     {
-        if (index < 0 || index >= itemObjects.Count) return;
+        if (index < 0 || index >= itemObjects.Count)
+            return;
 
         var item = GetItemAt(index);
-        if (item == null) return;
+        if (item == null)
+            return;
 
         switch (item.type)
         {
@@ -114,7 +125,8 @@ public class Inventory : MonoBehaviour
     public void ShowItemInfo(int index)
     {
         var item = GetItemAt(index);
-        if (item == null) return;
+        if (item == null)
+            return;
 
         int qty = quantities[index];
         string info = $"<b>{item.itemName}</b>\n{item.description}\n보유 수량: {qty}";

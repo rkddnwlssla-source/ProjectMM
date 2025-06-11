@@ -461,6 +461,7 @@ public class MainScene : BaseScene
     {
         if (!isTutorial)
         {
+            PopupClear();
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
             UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText).text = "Tutorial " + int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2));
@@ -475,6 +476,10 @@ public class MainScene : BaseScene
         {
             isTutorial = false;
             isTutorialEnd = false;
+
+            int tutorialNum = int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2));
+            StartCoroutine(TutorialEffect(tutorialNum));
+
 
             //특정 듀토리얼 클리어시 본게임 진입
             if (FirstTutorialComplete)
@@ -1227,6 +1232,11 @@ public class MainScene : BaseScene
         if (!FirstTutorialComplete)
         {
             UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLockPanel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock1Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock2Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock3Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock4Panel).SetActive(true);
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock5Panel).SetActive(true);
         }
 
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).AddComponent<PopUpDragClose>();
@@ -1321,6 +1331,12 @@ public class MainScene : BaseScene
         {
             StartCoroutine(PlayerPowerTrainingExternalPowerRiskClick());
         });
+        // Popup inventory 창
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerInventoryButton).BindEvent((evt) =>
+        {
+            StartCoroutine(MainNaviClick(MainNaviPanelName.Inventory));
+        });
+
 
 
         //Name Write Button
@@ -1480,17 +1496,20 @@ public class MainScene : BaseScene
         switch (mainNaviPanelName)
         {
             case MainNaviPanelName.Status:
+                StartCoroutine(PopupClear());
+
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(true);
                 //Status
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(true);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusBasePanel).SetActive(true);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillBasePanel).SetActive(false);
-                //다른팝업
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
+
                 StartCoroutine(PlayerStatusPanelSet());
                 break;
 
             case MainNaviPanelName.Training:
+                StartCoroutine(PopupClear());
+
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(true);
                 //Training
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingDayLeftPanel).SetActive(true);
@@ -1503,10 +1522,17 @@ public class MainScene : BaseScene
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPowerTrainTabPagePanel).SetActive(false);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(false);
 
-                //다른 팝업
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
                 StartCoroutine(PlayerRealmTrainingPanelSet());
                 break;
+
+            case MainNaviPanelName.Inventory:
+                StartCoroutine(PopupClear());
+
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(true);
+
+                StartCoroutine(PlayerRealmTrainingPanelSet());
+                break;
+
 
             default:
                 break;
@@ -1598,7 +1624,16 @@ public class MainScene : BaseScene
 
         yield break;
     }
-
+    IEnumerator PopupClear()
+    {
+        //팝업창 클리어
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWritePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+        yield break;
+    }
     IEnumerator PlayerStatusPanelSet()
     {
         UI_MainScene.GetText((int)UI_MainScene.Texts.PlayerStatusLevelText).text = $"<color=purple>종합 레벨 = [{g.Player_Level}]</color>";
@@ -1839,6 +1874,59 @@ public class MainScene : BaseScene
         // 수련날짜 차감
         g.TrainingDayLeft--;
         StartCoroutine(UIUpdate());
+        yield break;
+    }
+
+    IEnumerator TutorialEffect(int tutorialNum)
+    {
+        //튜토리얼 클리어 효과?
+
+        switch (tutorialNum)
+        {
+            case 1:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock3Panel).SetActive(false);
+                GameObject item1 = Managers.Resource.Load<GameObject>($"Item_" + $"Cat");
+                Managers.Inventory.AddItem(item1);
+                StartCoroutine(InventoryUIUpdate());
+                break;
+            case 2:
+                break;
+            case 3:
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock3Panel).SetActive(false);
+                GameObject item2 = Managers.Resource.Load<GameObject>($"Item_" + $"Cow");
+                Managers.Inventory.AddItem(item2);
+                StartCoroutine(InventoryUIUpdate());
+                break;
+            case 4:
+                break;
+        }
+
+
+        yield break;
+    }
+    IEnumerator InventoryUIUpdate()
+    {
+        // 인벤토리에서 실제 들어있는 prefab UI상에 업데이트
+        int usedSlotNum = Managers.Inventory.GetSlotUsedNum();
+
+        for (int i = 0; i < usedSlotNum; i++)
+        {
+            GameObject slotObj = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i);
+            //Item item = Managers.Inventory.GetItem(i).GetComponent<Item>();
+            GameObject prefab = Managers.Inventory.GetPrefab(i).GetComponent<GameObject>();
+
+            if (slotObj != null && prefab != null)
+            {
+                slotObj.GetComponent<Item>().id = prefab.GetComponent<Item>().id;
+                slotObj.GetComponent<Item>().itemName = prefab.GetComponent<Item>().itemName;
+                slotObj.GetComponent<Image>().sprite = prefab.GetComponent<Item>().icon;
+                slotObj.GetComponent<Item>().description = prefab.GetComponent<Item>().description;
+                slotObj.GetComponent<Item>().type = prefab.GetComponent<Item>().type;
+                slotObj.GetComponent<Item>().maxStack = prefab.GetComponent<Item>().maxStack;
+            }
+        }
+
+
         yield break;
     }
     IEnumerator PlayerNameWriteOKButtonClick()

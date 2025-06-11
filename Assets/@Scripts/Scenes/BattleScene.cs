@@ -25,12 +25,11 @@ public class BattleScene : BaseScene
     private bool EnemySkillRunning;                          // 적 스킬 시전중
 
 
-
     Player player;                                           // 배틀중 사용될 player 객채
     Enemy enemy;                                             // 배틀중 사욜될 enemy 객채
     Skill ClickSkill;                                        // 현재 클릭한 스킬
-    string ClickSkillName;                                        // 현재 클릭한 스킬번호(순서)
-    GameObject ClickSkillObject;                                        // 현재 클릭한 스킬번호(순서)
+    string ClickSkillName;                                   // 현재 클릭한 스킬번호(순서)
+    GameObject ClickSkillObject;                             // 현재 클릭한 스킬번호(순서)
     Skill SkillAttack;                                       // Skill Attack
     Skill SkillDefense;                                      // Skill 
     Skill Skill_A;                                           // Skill 
@@ -136,7 +135,7 @@ public class BattleScene : BaseScene
         Idle = 0, // 초기 상태
         PlayerTurnNum = 1,     // 플레이어턴
         EnemyTurnNum = 2,      // 상대턴
-        Select = 3,              // Select 단계, 플레이어 혹은 적의 선턴 고려
+        Select = 3,            // Select 단계, 플레이어 혹은 적의 선턴 고려
     }
     public override bool Init()
     {
