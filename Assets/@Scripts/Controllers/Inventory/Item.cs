@@ -17,8 +17,7 @@ public class Item : MonoBehaviour
         Equipment,          //  장비
         Material,           //  재료
         Quest,              //  퀘스트용
-        SkillBook,          //  무공서
-        Misc,               //  분류 안되는 기타 잡템        
+        SkillBook,          //  무공서   
     }
     public void ApplyData(Data.ItemData data)
     {
