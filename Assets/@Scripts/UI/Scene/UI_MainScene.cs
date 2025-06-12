@@ -110,6 +110,9 @@ public class UI_MainScene : UI_Scene
         InventorySlot18,
         InventorySlot19,
         InventorySlot20,
+        InventoryDescriptionExternalPanel,
+        InventoryDescriptionBackMask,
+        InventoryDescriptionInnerPanel,
 
         //Skill
         PlayerSkillContent1_1,
@@ -242,6 +245,9 @@ public class UI_MainScene : UI_Scene
         QuestBoardClickText,
         InnFocus1ClickText,
         InnFocus2ClickText,
+
+        //Inventory
+        InventoryDescriptionText,
     }
     public enum InputFields
     {

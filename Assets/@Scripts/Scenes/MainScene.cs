@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static Define;
 
@@ -1336,6 +1338,21 @@ public class MainScene : BaseScene
         {
             StartCoroutine(MainNaviClick(MainNaviPanelName.Inventory));
         });
+        // Popup inventory 창 back mask 클릭시 아이템정보 꺼지게
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionBackMask).BindEvent((evt) =>
+        {
+            StartCoroutine(InventoryInformationClear());
+        });
+
+
+        for (int i = 0; i < Managers.Inventory.GetIMaxSlotNum(); i++)
+        {
+            // Popup inventory 내부 슬롯 클릭시 설명창 켜지게
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i).BindEvent((evt) =>
+            {
+                StartCoroutine(ShowItemInfoPopup());
+            });
+        }
 
 
 
@@ -1530,7 +1547,7 @@ public class MainScene : BaseScene
 
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(true);
 
-                StartCoroutine(PlayerRealmTrainingPanelSet());
+                StartCoroutine(InventoryUIUpdate());
                 break;
 
 
@@ -1621,6 +1638,33 @@ public class MainScene : BaseScene
         }
 
 
+
+        yield break;
+    }
+
+    IEnumerator ShowItemInfoPopup()
+    {
+        GameObject clickObject = EventSystem.current.currentSelectedGameObject;
+        string name = clickObject.name;
+
+        // name 끝의 숫자 추출 (예: InventorySlot17 → 17)
+        Match match = Regex.Match(name, @"\d+$");
+        if (!match.Success)
+        {
+            Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
+            yield break;
+        }
+        int index = int.Parse(match.Value);
+
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
+        // 인벤토리 클릭시 아이템 정보 뜨게
+        UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index);
+        yield break;
+    }
+    IEnumerator InventoryInformationClear()
+    {
+        //팝업창 클리어
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionExternalPanel).SetActive(false);
 
         yield break;
     }

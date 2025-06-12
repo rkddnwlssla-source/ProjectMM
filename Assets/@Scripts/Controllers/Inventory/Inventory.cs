@@ -70,6 +70,11 @@ public class Inventory : MonoBehaviour
 
         return false;
     }
+
+    public int GetIMaxSlotNum()
+    {
+        return maxSlotCount;
+    }
     public int GetSlotUsedNum()
     {
         return itemObjects.Count;
@@ -122,15 +127,18 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    public void ShowItemInfo(int index)
+    public string ShowItemInfo(int index)
     {
         var item = GetItemAt(index);
         if (item == null)
-            return;
+        {
+            return null;
+        }
 
         int qty = quantities[index];
-        string info = $"<b>{item.itemName}</b>\n{item.description}\n보유 수량: {qty}";
-        Debug.Log(info);
+        string info = $"<b>{item.itemName}</b>\n{item.description}\n보유 수량: {qty}" +
+            $"\r\n{item.description}";
+        return info;
     }
 
     public void SortInventory(SortMode mode)

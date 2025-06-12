@@ -59,9 +59,9 @@ public class InventoryManager
         Inventory.UseItem(index);
     }
 
-    public void ShowInfo(int index)
+    public string ShowInfo(int index)
     {
-        Inventory.ShowItemInfo(index);
+        return Inventory.ShowItemInfo(index);
     }
     public Item GetItem(int index)
     {
@@ -78,5 +78,9 @@ public class InventoryManager
     public int GetSlotUsedNum()
     {
         return Inventory.GetSlotUsedNum();
+    }
+    public int GetIMaxSlotNum()
+    {
+        return Inventory.GetIMaxSlotNum();
     }
 }
