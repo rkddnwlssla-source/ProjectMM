@@ -54,7 +54,7 @@ MonoBehaviour:
   itemName: Cat
   icon: {fileID: 21300000, guid: 5ba6aba01eb985440bb6481e89a888cb, type: 3}
   description: Yellow Cat
-  type: 2
+  type: 0
   maxStack: 5
 --- !u!222 &8819783284638060213
 CanvasRenderer:

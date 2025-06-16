@@ -10,6 +10,8 @@ public class ResourceManager
 {
     private Dictionary<string, UnityEngine.Object> _resources = new Dictionary<string, UnityEngine.Object>();
     private Dictionary<string, AsyncOperationHandle> _handles = new Dictionary<string, AsyncOperationHandle>();
+    public Dictionary<int, GameObject> ItemPrefabs = new();
+
 
     #region Load Resource
     public T Load<T>(string key) where T : Object
@@ -48,6 +50,13 @@ public class ResourceManager
 
         Object.Destroy(go);
     }
+
+    // Load 하여 들고 있는  ItemPrefabs Dic 에서 Item 가져오기
+    public GameObject GetItemPrefab(int id)
+    {
+        return ItemPrefabs.TryGetValue(id, out var prefab) ? prefab : null;
+    }
+
     #endregion
 
     #region Addressable
@@ -100,6 +109,21 @@ public class ResourceManager
                     {
                         loadCount++;
                         callback?.Invoke(result.PrimaryKey, loadCount, totalCount);
+
+                        //  GameObject 또는 Component → GameObject 안전 추출
+                        GameObject go = obj as GameObject;
+                        if (go == null && obj is Component comp)
+                            go = comp.gameObject;
+
+                        if (go != null)
+                        {
+                            var item = go.GetComponent<Item>();
+                            if (item != null && !ItemPrefabs.ContainsKey(item.id))
+                            {
+                                ItemPrefabs[item.id] = go;
+                                Debug.Log($"[Item 등록] ID {item.id} - {item.itemName}");
+                            }
+                        }
                     });
                 }
             }

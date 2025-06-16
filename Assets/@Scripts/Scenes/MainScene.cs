@@ -121,15 +121,27 @@ public class MainScene : BaseScene
 
     enum ClickEffectNum     // 대화창 클릭시 발생효과
     {
-        NextStoryStart = 1,                 // 다음스토리
-        StoryEnd = 2,                       // 스토리 중지
-        StorySelect = 3,                    // 스토리 선택
-        BattleStart = 4,                    // 전투 발생
-        MoneyChange = 5,                    // 재화 변동
-        GetItem = 6,                        // 무공서 획득
-        GetFood = 7,                        // 음식 획득
-        Tutorial = 10,                      // 듀토리얼 진행
-        PlayerNameWrite = 15,               // 플레이어 이름 설정
+        NextStoryStart = 1,                 // 다음 대화 시작
+        StoryEnd = 2,                       // 대화 종료
+        BattleStart = 3,                    // 전투 발생
+
+        ChangeCurrency = 5,                 // 재화 변동
+        GainItem = 6,                       // 아이템 획득
+
+        ChangeFavorability = 8,             // 우호도 변동
+        ChangeReputation = 9,               // 명성 변동
+        RunTutorial = 10,                   // 듀토리얼 진행
+        GainTitle = 11,                     // 칭호 획득
+        ChangeMood = 13,                    // 기분 변동
+        MultiEffect = 20,                   // 다중 변동
+
+
+
+        SpecialEvent_ItemRange = 30,        // 특이이벤트 - 범위 내 아이템 획득
+        SpecialEvent_ItemRandom = 31,       // 특이이벤트 - 후보 중 랜덤 아이템 획득
+        SpecialEvent_SkillBookRange = 32,   // 특이이벤트 - 범위 내 무공서 획득
+        SpecialEvent_SetPlayerName = 33,    // 특이이벤트 - 플레이어 이름 설정
+        SpecialEvent_SkillBookByGrade = 34  // 특이이벤트 - 특정 등급 무공서 랜덤 획득
 
 
 
@@ -291,6 +303,14 @@ public class MainScene : BaseScene
                     }
                     break;
                 case (int)MainSceneState.StorySelect:
+                    if (!isStorySelecting)
+                    {
+                        StorySelect();
+                    }
+                    if (isStorySelectComplete)
+                    {
+                        StorySelect();
+                    }
                     break;
                 case (int)MainSceneState.StoryEffectWait:
                     int clickEffectNum = 0;
@@ -311,27 +331,27 @@ public class MainScene : BaseScene
                         case (int)ClickEffectNum.StoryEnd:
                             StoryEnd();
                             break;
-                        case (int)ClickEffectNum.StorySelect:
-                            if (!isStorySelecting)
-                            {
-                                StorySelect();
-                            }
-                            if (isStorySelectComplete)
-                            {
-                                StorySelect();
-                            }
-                            break;
-                        case (int)ClickEffectNum.Tutorial:
+                        //case (int)ClickEffectNum.StorySelect:
+                        //    if (!isStorySelecting)
+                        //    {
+                        //        StorySelect();
+                        //    }
+                        //    if (isStorySelectComplete)
+                        //    {
+                        //        StorySelect();
+                        //    }
+                        //    break;
+                        case (int)ClickEffectNum.RunTutorial:
                             if (!isTutorial)
                             {
-                                StartCoroutine(RunTutorial());
+                                StartCoroutine(ReadyTutorial());
                             }
                             if (isTutorialEnd)
                             {
-                                StartCoroutine(RunTutorial());
+                                StartCoroutine(ReadyTutorial());
                             }
                             break;
-                        case (int)ClickEffectNum.PlayerNameWrite:
+                        case (int)ClickEffectNum.SpecialEvent_SetPlayerName:
                             if (!isNameWriting)
                             {
                                 StartCoroutine(PlayerNameWrite());
@@ -418,26 +438,102 @@ public class MainScene : BaseScene
     public void StorySelectClick()
     {
         GameObject clickObject = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.transform.parent.gameObject;
+        int effectID = 0;
+
         if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1))  //1번 선택지
         {
             StorySelectNum = 1;
+            effectID = ChoiceEffectID1[CurrentScenarioDataNum];
         }
         else if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2))//2번 선택지
         {
             StorySelectNum = 2;
+            effectID = ChoiceEffectID2[CurrentScenarioDataNum];
         }
         else if (clickObject == UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel3))//3번 선택지
         {
             StorySelectNum = 3;
+            effectID = ChoiceEffectID3[CurrentScenarioDataNum];
         }
         else
         {
             StorySelectNum = 10; // error
             return;
         }
+
+        StartCoroutine(ChoiceEffectRun(effectID));
+
         isStorySelectComplete = true;
     }
+    IEnumerator ChoiceEffectRun(int effectNum) // 선택 Effect 발동
+    {
+        int choiceEffectNum = 0;
+        if (effectNum.ToString().Length <= 4)
+        {
+            choiceEffectNum = int.Parse(effectNum.ToString().Substring(0, 1));
+        }
+        else
+        {
+            choiceEffectNum = int.Parse(effectNum.ToString().Substring(0, 2));
+        }
 
+        switch (choiceEffectNum)
+        {
+            case (int)ClickEffectNum.NextStoryStart:
+                break;
+            case (int)ClickEffectNum.StoryEnd:
+                break;
+            case (int)ClickEffectNum.BattleStart:
+                break;
+            case (int)ClickEffectNum.ChangeCurrency:
+                break;
+            case (int)ClickEffectNum.GainItem:
+
+                //int itemID = EffectValueNo1[0];
+                int itemID = int.Parse(effectNum.ToString().Substring(choiceEffectNum.ToString().Length, effectNum.ToString().Length- choiceEffectNum.ToString().Length));
+                GameObject item = Managers.Resource.GetItemPrefab(itemID);
+                Managers.Inventory.AddItem(item);
+                break;
+            case (int)ClickEffectNum.ChangeFavorability:
+                break;
+            case (int)ClickEffectNum.ChangeReputation:
+                break;
+            case (int)ClickEffectNum.RunTutorial:
+                break;
+            case (int)ClickEffectNum.GainTitle:
+                break;
+            case (int)ClickEffectNum.ChangeMood:
+                break;
+            case (int)ClickEffectNum.MultiEffect:
+                break;
+            case (int)ClickEffectNum.SpecialEvent_ItemRange:
+                break;
+        }
+
+
+        //NextStoryStart = 1,                 // 다음 대화 시작
+        //StoryEnd = 2,                       // 대화 종료
+        //BattleStart = 3,                    // 전투 발생
+
+        //ChangeCurrency = 5,                 // 재화 변동
+        //GainItem = 6,                       // 아이템 획득
+
+        //ChangeFavorability = 8,             // 우호도 변동
+        //ChangeReputation = 9,               // 명성 변동
+        //RunTutorial = 10,                   // 듀토리얼 진행
+        //GainTitle = 11,                     // 칭호 획득
+        //ChangeMood = 13,                    // 기분 변동
+        //MultiEffect = 20,                   // 다중 변동
+
+
+        //SpecialEvent_ItemRange = 30,        // 특이이벤트 - 범위 내 아이템 획득
+        //SpecialEvent_ItemRandom = 31,       // 특이이벤트 - 후보 중 랜덤 아이템 획득
+        //SpecialEvent_SkillBookRange = 32,   // 특이이벤트 - 범위 내 무공서 획득
+        //SpecialEvent_SetPlayerName = 33,    // 특이이벤트 - 플레이어 이름 설정
+        //SpecialEvent_SkillBookByGrade = 34  // 특이이벤트 - 특정 등급 무공서 랜덤 획득
+
+        yield break;
+    }
     IEnumerator PlayerNameWrite() // 플레이어 이름 입력
     {
         if (!isNameWriting)
@@ -459,7 +555,7 @@ public class MainScene : BaseScene
         yield break;
     }
 
-    IEnumerator RunTutorial() // 플레이어 이름 입력
+    IEnumerator ReadyTutorial() // 듀토리얼 준비 혹은 다음 스토리 준비
     {
         if (!isTutorial)
         {
@@ -472,6 +568,9 @@ public class MainScene : BaseScene
                 FirstTutorialComplete = true;
             }
             isTutorial = true;
+            int tutorialNum = int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2));
+            StartCoroutine(RunTutorial(tutorialNum));
+
             yield break;
         }
         if (isTutorialEnd)
@@ -480,7 +579,7 @@ public class MainScene : BaseScene
             isTutorialEnd = false;
 
             int tutorialNum = int.Parse(ClickEffectID[CurrentScenarioDataNum].ToString().Substring(ClickEffectID[CurrentScenarioDataNum].ToString().Length - 2, 2));
-            StartCoroutine(TutorialEffect(tutorialNum));
+            //StartCoroutine(TutorialEffect(tutorialNum));
 
 
             //특정 듀토리얼 클리어시 본게임 진입
@@ -502,6 +601,41 @@ public class MainScene : BaseScene
         }
         yield break;
     }
+    IEnumerator RunTutorial(int tutorialNum) // 듀토리얼 진행
+    {
+        switch (tutorialNum + 1)
+        {
+            case 1:
+                StartCoroutine(RunTutorial_1());
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+        }
+
+        yield break;
+    }
+
+    IEnumerator RunTutorial_1() // 듀토리얼 진행
+    {
+        string infoText1 = "[이제부터 무공을 사용할 수 있습니다.]";
+        string infoText2 = "[하단에 소지품을 클릭해 보세요.]";
+        string infoText3 = "[얻은 무공서를 사용해 보세요.]";
+        string infoText4 = $"[{Managers.Inventory.GetPrefab(0).GetComponent<Item>().name}을 습득했습니다.]";       // 인벤토리 첫번째꺼
+        string infoText5 = $"[무공서는 크게 내공심법서, 보법서, 무술서로 나뉩니다.]  ";
+        string infoText6 = $"[같은 계열의 심법, 보법, 무술 사용 시 추가 효과를 얻을 수 있습니다.]  ";
+        string infoText7 = $"[심법은 한가지만 활성화 시킬 수 있습니다.] ";
+        string infoText8 = $"[무림에 첫 발을 들인 걸 축하합니다. 당신의 여정에 행운이 가득하길.]";
+        yield break;
+    }
+
     // 시나리오 DataLoad 하고 시작 
     IEnumerator ScenarioLoad()
     {
@@ -1033,6 +1167,12 @@ public class MainScene : BaseScene
 
         StoryBoxClick = false;
         isStoryTyping = false;
+
+        // 선택지 존재시 선택 상태로 이동
+        if (Choices1[CurrentScenarioDataNum] != null && Choices1[CurrentScenarioDataNum] != 0.ToString())
+        {
+            StoryState = (int)MainSceneState.StorySelect;
+        }
 
         yield break;
     }
@@ -1667,11 +1807,14 @@ public class MainScene : BaseScene
         }
 
         int index = int.Parse(match.Value);
-
+        if (index <= 0)
+        {
+            yield break;
+        }
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionExternalPanel).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionBackMask).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
-        UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index);
+        UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index - 1);
         yield break;
     }
     //IEnumerator ShowItemInfoPopup()

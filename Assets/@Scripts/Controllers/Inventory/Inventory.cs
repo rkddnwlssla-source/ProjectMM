@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static Item;
 
 public class Inventory : MonoBehaviour
 {
@@ -136,8 +137,34 @@ public class Inventory : MonoBehaviour
         }
 
         int qty = quantities[index];
-        string info = $"<b>{item.itemName}</b>\n{item.description}\n보유 수량: {qty}" +
-            $"\r\n{item.description}";
+        string itemTypeString = "";
+        switch ((int)item.type)
+        {
+            case (int)ItemType.Consumable:
+                itemTypeString = ColorDefine.Magenta + "소비품" + ColorDefine.Reset;
+                break;
+            case (int)ItemType.Equipment:
+                itemTypeString = ColorDefine.Orange + "장비" + ColorDefine.Reset;
+                break;
+            case (int)ItemType.Material:
+                itemTypeString = ColorDefine.Cyan + "재료" + ColorDefine.Reset;
+                break;
+            case (int)ItemType.Quest:
+                itemTypeString = ColorDefine.Green + "귀중품" + ColorDefine.Reset;
+                break;
+            case (int)ItemType.SkillBook:
+                itemTypeString = ColorDefine.Aqua + "무공서" + ColorDefine.Reset;
+                break;
+
+        }
+
+        string info =
+        $"<size=60><b>{item.itemName}</b></size>" +
+        $"\n<size=40>보유 수량: {qty}</size>" +
+        $"\n\n<size=40>{item.description}</size>" +
+        $"\n\n<size=40>{itemTypeString}</size>";
+
+
         return info;
     }
 

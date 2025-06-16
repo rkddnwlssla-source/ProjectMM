@@ -95,6 +95,7 @@ public static class Extension
 
         return GameObject.Instantiate(prefab);
     }
+
 }
 
 // Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯
