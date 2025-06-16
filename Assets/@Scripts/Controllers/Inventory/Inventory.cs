@@ -91,7 +91,7 @@ public class Inventory : MonoBehaviour
         if (index < 0 || index >= itemObjects.Count)
             return null;
 
-        return itemObjects[index].GetComponent<GameObject>();
+        return itemObjects[index];
     }
     public int GetQuantityAt(int index) => (index >= 0 && index < quantities.Count) ? quantities[index] : 0;
     public int GetItemCount() => itemObjects.Count;

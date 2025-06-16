@@ -1345,15 +1345,24 @@ public class MainScene : BaseScene
         });
 
 
+        //for (int i = 0; i < Managers.Inventory.GetIMaxSlotNum(); i++)
+        //{
+        //    // Popup inventory 내부 슬롯 클릭시 설명창 켜지게
+        //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i).BindEvent((evt) =>
+        //    {
+        //        StartCoroutine(ShowItemInfoPopup());
+        //    });
+        //}
         for (int i = 0; i < Managers.Inventory.GetIMaxSlotNum(); i++)
         {
-            // Popup inventory 내부 슬롯 클릭시 설명창 켜지게
-            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i).BindEvent((evt) =>
+            int capturedIndex = i;
+            var slotObj = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i);
+
+            slotObj.BindEvent((evt) =>
             {
-                StartCoroutine(ShowItemInfoPopup());
+                StartCoroutine(ShowItemInfoPopup(slotObj));
             });
         }
-
 
 
         //Name Write Button
@@ -1641,26 +1650,49 @@ public class MainScene : BaseScene
 
         yield break;
     }
-
-    IEnumerator ShowItemInfoPopup()
+    IEnumerator ShowItemInfoPopup(GameObject clickObject)
     {
-        GameObject clickObject = EventSystem.current.currentSelectedGameObject;
-        string name = clickObject.name;
+        if (clickObject == null)
+        {
+            Debug.LogWarning("[Inventory] 클릭된 오브젝트가 null입니다.");
+            yield break;
+        }
 
-        // name 끝의 숫자 추출 (예: InventorySlot17 → 17)
+        string name = clickObject.name;
         Match match = Regex.Match(name, @"\d+$");
         if (!match.Success)
         {
             Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
             yield break;
         }
+
         int index = int.Parse(match.Value);
 
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionExternalPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionBackMask).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
-        // 인벤토리 클릭시 아이템 정보 뜨게
         UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index);
         yield break;
     }
+    //IEnumerator ShowItemInfoPopup()
+    //{
+    //    GameObject clickObject = EventSystem.current.currentSelectedGameObject;
+    //    string name = clickObject.name;
+
+    //    // name 끝의 숫자 추출 (예: InventorySlot17 → 17)
+    //    Match match = Regex.Match(name, @"\d+$");
+    //    if (!match.Success)
+    //    {
+    //        Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
+    //        yield break;
+    //    }
+    //    int index = int.Parse(match.Value);
+
+    //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
+    //    // 인벤토리 클릭시 아이템 정보 뜨게
+    //    UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index);
+    //    yield break;
+    //}
     IEnumerator InventoryInformationClear()
     {
         //팝업창 클리어
@@ -1957,7 +1989,7 @@ public class MainScene : BaseScene
         {
             GameObject slotObj = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1 + i);
             //Item item = Managers.Inventory.GetItem(i).GetComponent<Item>();
-            GameObject prefab = Managers.Inventory.GetPrefab(i).GetComponent<GameObject>();
+            GameObject prefab = Managers.Inventory.GetPrefab(i);
 
             if (slotObj != null && prefab != null)
             {
@@ -1990,6 +2022,8 @@ public class MainScene : BaseScene
         StoryState = (int)MainSceneState.Standby;
         FirstTutorialComplete = true;
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).SetActive(false);
+        StartCoroutine(TutorialEffect(1));
+        StartCoroutine(TutorialEffect(3));
         yield break;
     }
     IEnumerator LobbyBackGroundClick()
