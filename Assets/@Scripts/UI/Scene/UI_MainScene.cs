@@ -139,6 +139,9 @@ public class UI_MainScene : UI_Scene
         //Tutorial
         TutorialPanel,
         TutorialSkipButton,
+        TutorialClickButton,
+        TutorialHighlighPanel1,
+        TutorialHighlighPanel2,
 
         //Lobby
         LobbyPanel,

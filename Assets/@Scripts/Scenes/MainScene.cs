@@ -31,6 +31,8 @@ public class MainScene : BaseScene
     private bool isStorySelectComplete;                     // 스토리 선택 완료인지
     private bool isTutorial;                                // 듀토리얼 진행중 인지
     private bool isTutorialEnd;                             // 듀토리얼 진행 완료인지
+    private bool isTutorialButtonClick;                     // 듀토리얼 진행 버튼 클릭
+    private bool isTutorialCanClick;                        // 듀토리얼 진행 버튼 클릭 가능한지
     private bool FirstTutorialComplete;                     // 처음 필수 듀토리얼 완료 후 본게임 진입
     private bool isTextBoxEffectRunning;                    // 대화창 클릭 대기 중인지, 반복실행 방지용
     private bool firstTutorialSkip;                         // 초기듀토리얼 스킵
@@ -490,7 +492,7 @@ public class MainScene : BaseScene
             case (int)ClickEffectNum.GainItem:
 
                 //int itemID = EffectValueNo1[0];
-                int itemID = int.Parse(effectNum.ToString().Substring(choiceEffectNum.ToString().Length, effectNum.ToString().Length- choiceEffectNum.ToString().Length));
+                int itemID = int.Parse(effectNum.ToString().Substring(choiceEffectNum.ToString().Length, effectNum.ToString().Length - choiceEffectNum.ToString().Length));
                 GameObject item = Managers.Resource.GetItemPrefab(itemID);
                 Managers.Inventory.AddItem(item);
                 break;
@@ -603,7 +605,7 @@ public class MainScene : BaseScene
     }
     IEnumerator RunTutorial(int tutorialNum) // 듀토리얼 진행
     {
-        switch (tutorialNum )
+        switch (tutorialNum)
         {
             case 1:
                 StartCoroutine(RunTutorial_1());
@@ -623,19 +625,209 @@ public class MainScene : BaseScene
         yield break;
     }
 
-    IEnumerator RunTutorial_1() // 듀토리얼 진행
+    IEnumerator RunTutorial_1()
     {
-        string infoText1 = "[이제부터 무공을 사용할 수 있습니다.]";
-        string infoText2 = "[하단에 소지품을 클릭해 보세요.]";
-        string infoText3 = "[얻은 무공서를 사용해 보세요.]";
-        string infoText4 = $"[{Managers.Inventory.GetPrefab(0).GetComponent<Item>().name}을 습득했습니다.]";       // 인벤토리 첫번째꺼
-        string infoText5 = $"[무공서는 크게 내공심법서, 보법서, 무술서로 나뉩니다.]  ";
-        string infoText6 = $"[같은 계열의 심법, 보법, 무술 사용 시 추가 효과를 얻을 수 있습니다.]  ";
-        string infoText7 = $"[심법은 한가지만 활성화 시킬 수 있습니다.] ";
-        string infoText8 = $"[무림에 첫 발을 들인 걸 축하합니다. 당신의 여정에 행운이 가득하길.]";
+        Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
+
+        GameObject highlight1 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1);
+        GameObject highlight2 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2);
+        GameObject clickButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton);
+
+        RectTransform highlightRect1 = highlight1.GetComponent<RectTransform>();
+        RectTransform highlightRect2 = highlight2.GetComponent<RectTransform>();
+        RectTransform clickButtonRect = clickButton.GetComponent<RectTransform>();
+
+        RectTransform InventoryMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerInventoryButton).GetComponent<RectTransform>();
+        RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
+
+        string[] infoTexts = new string[]
+        {
+        "[이제부터 무공을 사용할 수 있습니다.]",
+        "[하단에 소지품을 클릭해 보세요.]",
+        "[얻은 무공서를 사용해 보세요.]",
+        $"[{Managers.Inventory.GetPrefab(0).GetComponent<Item>().itemName}을 습득했습니다.]",
+        "[무공서는 크게 내공심법서, 보법서, 무술서로 나뉩니다.]",
+        "[같은 계열의 심법, 보법, 무술 사용 시 추가 효과를 얻을 수 있습니다.]",
+        "[심법은 한가지만 활성화 시킬 수 있습니다.]",
+        "[무림에 첫 발을 들인 걸 축하합니다. 당신의 여정에 행운이 가득하길.]"
+        };
+
+        for (int i = 0; i < infoTexts.Length; i++)
+        {
+            if (i == 1) // 두 번째
+            {
+                //인벤토리 잠금오픈
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock3Panel).SetActive(false);
+                StartCoroutine(InventoryUIUpdate());
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(InventoryMainNaviRect, clickButtonRect);
+                CopyRectTransformAccurate(InventoryMainNaviRect, highlightRect1);
+                //// Anchor Preset: Bottom Center
+                //clickButtonRect.anchorMin = new Vector2(0.5f, 0f);
+                //clickButtonRect.anchorMax = new Vector2(0.5f, 0f);
+                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f); // 보통 기본값
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
+                //clickButtonRect.anchoredPosition = new Vector2(0f, 100f); // 아래 기준 위로 200
+
+                //// 하이라이트도 동일 설정
+                //highlightRect.anchorMin = new Vector2(0.5f, 0f);
+                //highlightRect.anchorMax = new Vector2(0.5f, 0f);
+                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
+
+                highlightRect1.sizeDelta = new Vector2(200f, 200f);
+                //highlightRect.anchoredPosition = new Vector2(0f, 100f);
+            }
+            else if (i == 2) // 세 번째
+            {
+                StartCoroutine(MainNaviClick(MainNaviPanelName.Inventory));
+
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                highlight1.SetActive(false);
+                highlight2.SetActive(true);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
+                CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
+
+                //// Anchor Preset: Middle Center
+                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+
+                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
+                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
+
+                //// 하이라이트도 동일하게
+                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
+                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
+                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
+
+                highlightRect2.sizeDelta = new Vector2(200f, 200f);
+                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
+            }
+            else if (i == 3) // 세 번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+
+                //CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
+                //CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
+
+                //// Anchor Preset: Middle Center
+                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+
+                //clickButtonRect.sizeDelta = new Vector2(200f, 200f);
+                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
+
+                //// 하이라이트도 동일하게
+                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
+                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
+                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
+
+                //highlightRect2.sizeDelta = new Vector2(200f, 200f);
+                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
+            }
+            else
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+
+            yield return StartCoroutine(ShowTextWithFadein(tutorialText, infoTexts[i]));
+
+            isTutorialButtonClick = false;
+            yield return StartCoroutine(WaitUntilClick());
+            yield return StartCoroutine(ShowTextWithFadeOut(tutorialText, infoTexts[i]));
+        }
+
+        isTutorialEnd = true;
         yield break;
     }
+    //위치 복사해서 이동
+    void CopyRectTransformAccurate(RectTransform source, RectTransform target)
+    {
+        // 사이즈는 같게
+        target.sizeDelta = source.rect.size;
 
+        // World → Local 변환
+        Vector3 worldPos = source.position;
+
+        // 대상 부모의 local space 기준 위치로 변환
+        Vector3 localPos = target.transform.parent.InverseTransformPoint(worldPos);
+        target.localPosition = localPos;
+
+        // 피벗/앵커는 보정할 필요 없음
+    }
+    IEnumerator WaitUntilClick()
+    {
+        while (!isTutorialButtonClick)
+        {
+            yield return null;
+        }
+    }
+    IEnumerator ShowTextWithFadein(Text uiText, string content)
+    {
+        uiText.text = content;
+        Color color = uiText.color;
+
+        isTutorialCanClick = false; // 클릭 금지   
+        // 페이드 인
+        for (float t = 0; t < 1f; t += Time.deltaTime)
+        {
+            color.a = Mathf.Lerp(0, 1, t / 0.5f);
+            uiText.color = color;
+            yield return null;
+        }
+        color.a = 1f;
+        uiText.color = color;
+
+        //  유지 시간 동안은 클릭 불가
+        yield return new WaitForSeconds(0.5f);
+        isTutorialCanClick = true; // 클릭 허용 시작
+    }
+    IEnumerator ShowTextWithFadeOut(Text uiText, string content)
+    {
+        uiText.text = content;
+        Color color = uiText.color;
+
+        // 페이드 아웃
+        for (float t = 0; t < 1f; t += Time.deltaTime)
+        {
+            color.a = Mathf.Lerp(1, 0, t / 0.5f);
+            uiText.color = color;
+            yield return null;
+        }
+        color.a = 0f;
+        uiText.color = color;
+        yield break;
+
+    }
     // 시나리오 DataLoad 하고 시작 
     IEnumerator ScenarioLoad()
     {
@@ -758,170 +950,7 @@ public class MainScene : BaseScene
 
         yield break;
     }
-    //// Story 메인 num Check 하고 시작 
-    //IEnumerator StoryLoad()
-    //{
-    //    if (!StoryLoadCheck)
-    //    {
-    //        StoryData = new Data.StoryData();
-    //        try
-    //        {
-    //            for (int templateID = 0; templateID <= (int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID; templateID++) // 스토리번호 1부터 시작
-    //            {
-    //                if (templateID == 0)
-    //                {
-    //                    StoryID = new int[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    StoryName = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    StoryBundle = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    NeedSelect = new int[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select1 = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select2 = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select3 = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select1MoveNum = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select2MoveNum = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                    Select3MoveNum = new string[(int)Define.SCENARIO_TEMPLATE_ENDID - (int)Define.SCENARIO_TEMPLATE_STARTID + 1];
-    //                }
-    //                SetInfo(templateID);
-    //            }
-    //            StoryLoadCheck = true;
 
-    //            // 현재 진행할 스토리번호 불러오기... 첫번째로 일단 진행, Load 기능 생기면 그때 설정
-    //            if (Managers.Game.BattleComplete)   // BattleScene 완료하고 올시
-    //            {
-    //                Managers.Game.BattleComplete = false;
-    //                StoryMainNum = Managers.Game.SavedMainStoryNum;
-    //            }
-    //            else
-    //            {
-    //                StoryMainNum = (Managers.Data.StoryDic.FirstOrDefault(x => x.Value.StoryID == System.Convert.ToInt32(StoryID[StoryMainNum])).Key) - (int)Define.SCENARIO_TEMPLATE_STARTID;   //0
-    //            }
-
-    //            // 스토리 UI image 상태 불러와야됨... StoryMainNum으로 불러오게 나중에 메소드하나만들듯
-    //            MainUIImageState = (int)MainUIImageStateEnum.StoryState0;
-    //        }
-    //        catch
-    //        {
-    //            int abcx = 123123;
-
-    //        }
-    //    }
-    //    yield return new WaitForSeconds(0.5f);
-
-    //    yield break;
-    //}
-
-
-    ////Story Load
-    //IEnumerator StoryStart()
-    //{
-    //    if (UI_MainScene == null)
-    //    {
-    //        UI_MainScene = GameObject.Find("@UI_MainScene").GetComponent<UI_MainScene>();
-    //    }
-
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = "";
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = "";
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = "";
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = "";
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText3).text = "";
-    //    StoryMainImageLoad();
-
-    //    // 소제목 표시
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.SmallStoryTitleText).text = StoryName[StoryMainNum];
-
-    //    // 스크롤의 수직 위치를 최상단으로 설정
-    //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel).GetComponent<ScrollRect>().verticalNormalizedPosition = 1f;
-    //    yield return new WaitForSeconds(0.5f);
-
-    //    // 스토리 표시
-    //    // 클릭이나 터치이벤트 발생시 바로 전체 띄우기
-    //    //for (int i = 0; i < StoryBundle[StoryMainNum].Length; i++)
-    //    //{
-    //    //    isStoryTyping = true;
-    //    //    if (isClickOn)  // 타이핑도중 클릭발생하면 
-    //    //    {
-    //    //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum];
-    //    //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-    //    //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-    //    //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-    //    //            ,  UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-    //    //        yield return new WaitForSeconds(0.02f);
-    //    //        break;
-    //    //    }
-    //    //    else
-    //    //    {
-    //    //        UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum].Substring(0, 0 + i);
-    //    //        UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-    //    //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-    //    //            , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-    //    //            , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-    //    //        yield return new WaitForSeconds(0.02f);
-    //    //    }
-    //    //}
-
-    //    //즉시 다나오게
-
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text = StoryBundle[StoryMainNum];
-    //    UpdateTextBoxHeight((RectTransform)UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox).transform
-    //        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText)
-    //        , (RectTransform)UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).transform
-    //        , UI_MainScene.GetText((int)UI_MainScene.Texts.StoryText).text);
-    //    yield return new WaitForSeconds(0.02f);
-
-    //    GameObject scrollBox = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryContentBox);
-    //    RectTransform scrollBoxRect = scrollBox.GetComponent<RectTransform>(); // RectTransform 가져오기
-
-    //    // ScrollRect의 Content 위치를 최상단으로 이동
-    //    ScrollRect scrollRect = scrollBox.GetComponentInParent<ScrollRect>();
-    //    if (scrollRect != null)
-    //    {
-    //        RectTransform contentRect = scrollRect.content; // ScrollRect의 content 가져오기
-    //        if (contentRect != null)
-    //        {
-    //            contentRect.anchoredPosition = new Vector2(contentRect.anchoredPosition.x, 0);
-    //        }
-    //    }
-
-
-    //    isClickOn = false;
-    //    isStoryTyping = false;
-
-
-    //    //선택지 띄우기
-    //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanelBox).SetActive(true);
-
-    //    yield return new WaitForSeconds(0.1f);
-    //    //선택지 없음
-    //    if (NeedSelect[StoryMainNum] == 0)
-    //    {
-    //        StoryState = (int)MainSceneState.Idle;
-    //        yield break;
-    //    }
-    //    if (Select2[StoryMainNum] == null || Select2[StoryMainNum] == "" || Select2[StoryMainNum] == "0")       // 선택지1번만 활성화
-    //    {
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
-
-    //    }
-    //    else if (Select3[StoryMainNum] == null || Select3[StoryMainNum] == "" || Select3[StoryMainNum] == "0")      // 선택지 1,2번만 활성화
-    //    {
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2).SetActive(true);
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = Select2[StoryMainNum];
-    //    }
-    //    else// 선택지1,2,3번만 활성화
-    //    {
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel1).SetActive(true);
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel2).SetActive(true);
-    //        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.SelectPanel3).SetActive(true);
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText1).text = Select1[StoryMainNum];
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText2).text = Select2[StoryMainNum];
-    //        UI_MainScene.GetText((int)UI_MainScene.Texts.SelectText3).text = Select3[StoryMainNum];
-
-    //    }
-    //    yield break;
-    //}
 
     //로비 상태 UI on Off  등등                                                                                                                        
     IEnumerator LobbyStart()
@@ -1520,6 +1549,11 @@ public class MainScene : BaseScene
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StorySkipButton).BindEvent((evt) =>
         {
             StartCoroutine(StorySkipButtonClick());
+        });
+        //StorySkip Button
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton).BindEvent((evt) =>
+        {
+            StartCoroutine(TutorialClickButtonClick());
         });
 
 
@@ -2154,6 +2188,12 @@ public class MainScene : BaseScene
         isNameWriteComplete = true;
         yield break;
     }
+    IEnumerator TutorialClickButtonClick()
+    {
+        if (isTutorialCanClick)
+            isTutorialButtonClick = true;
+        yield break;
+    }
     IEnumerator TutorialOKButtonClick()
     {
         isTutorialEnd = true;
@@ -2335,7 +2375,8 @@ public class MainScene : BaseScene
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel2).SetActive(false);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryTextWaitDisplayPanel3).SetActive(true);
         yield return new WaitForSeconds(0.2f);
-
+        if (!ShouldContinue())
+            yield break;
         isTextBoxEffectRunning = false;
 
         yield break;
