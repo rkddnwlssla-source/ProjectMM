@@ -603,7 +603,7 @@ public class MainScene : BaseScene
     }
     IEnumerator RunTutorial(int tutorialNum) // 듀토리얼 진행
     {
-        switch (tutorialNum + 1)
+        switch (tutorialNum )
         {
             case 1:
                 StartCoroutine(RunTutorial_1());
