@@ -1838,16 +1838,15 @@ public class MainScene : BaseScene
 
     }
 
-    IEnumerator MainNaviClick(MainNaviPanelName mainNaviPanelName)
+    IEnumerator MainNaviClick(MainNaviPanelName mainNaviPanelName)  //하단 메뉴 바 클릭시
     {
-
+        StartCoroutine(PopupClear());
         //PopUp 화면 오픈
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PopUpPanel).SetActive(true);
 
         switch (mainNaviPanelName)
         {
             case MainNaviPanelName.Status:
-                StartCoroutine(PopupClear());
 
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(true);
                 //Status
@@ -1983,59 +1982,119 @@ public class MainScene : BaseScene
             yield break;
         }
 
-        string name = clickObject.name;
+        string name = clickObject.name; // Slot1~Slot20
         Match match = Regex.Match(name, @"\d+$");
         if (!match.Success)
         {
             Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
             yield break;
         }
-
+        
         int index = int.Parse(match.Value);
         if (index <= 0)
         {
             yield break;
         }
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionExternalPanel).SetActive(true);
+
+        // 인벤토리 있는 수보다 적으면 popup 안띄우게
+        int inventoryItemCount = Managers.Inventory.GetSlotUsedNum();
+        if (index > inventoryItemCount)
+        {
+            yield break;
+        }
+
+
+        // InfoPopup UI 활성화
+        GameObject popup = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel);
+        popup.SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionBackMask).SetActive(true);
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
         UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index - 1);
+
+        // 슬롯 위치를 기준으로 InfoPopup 위치 설정
+        RectTransform slotRect = clickObject.GetComponent<RectTransform>();
+        RectTransform popupRect = popup.GetComponent<RectTransform>();
+        RectTransform canvasRect = popup.GetComponentInParent<Canvas>().GetComponent<RectTransform>();
+
+        // 슬롯의 중심을 localPosition 기준으로 변환
+        Vector2 anchoredPos;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect,
+            RectTransformUtility.WorldToScreenPoint(Camera.main, slotRect.position),
+            Camera.main,
+            out anchoredPos
+        );
+
+        // 클릭한 slot 기준 popu 창 축이동
+        if (index % 4 ==1 || index % 4 == 2)
+        {
+            anchoredPos.x += 400f;
+        }
+        else
+        {
+            anchoredPos.x -= 400f;
+        }
+        anchoredPos.y -= 200f;
+        popupRect.anchoredPosition = anchoredPos;
+
         yield break;
     }
-    //IEnumerator ShowItemInfoPopup()
-    //{
-    //    GameObject clickObject = EventSystem.current.currentSelectedGameObject;
-    //    string name = clickObject.name;
 
-    //    // name 끝의 숫자 추출 (예: InventorySlot17 → 17)
-    //    Match match = Regex.Match(name, @"\d+$");
-    //    if (!match.Success)
-    //    {
-    //        Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
-    //        yield break;
-    //    }
-    //    int index = int.Parse(match.Value);
-
-    //    UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(true);
-    //    // 인벤토리 클릭시 아이템 정보 뜨게
-    //    UI_MainScene.GetText((int)UI_MainScene.Texts.InventoryDescriptionText).text = Managers.Inventory.ShowInfo(index);
-    //    yield break;
-    //}
     IEnumerator InventoryInformationClear()
     {
-        //팝업창 클리어
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionExternalPanel).SetActive(false);
+        //인벤토리 정보창 클리어
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(false);
 
         yield break;
     }
     IEnumerator PopupClear()
     {
         //팝업창 클리어
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
+        StartCoroutine(PlayerStatusUIClear());
+        StartCoroutine(PlayerTrainingUIClear());
+        StartCoroutine(InventoryUIClear());
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerNameWritePanel).SetActive(false);
+        StartCoroutine(TutorialUIClear());
+        yield break;
+    }
+    IEnumerator PlayerStatusUIClear()
+    {
+        // 플레이어 정보창 처음 상태로 Clear
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusTabPagePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusHeaderPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillHeaderPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerStatusBasePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillBasePanel).SetActive(false);
+        yield break;
+    }
+    IEnumerator PlayerTrainingUIClear()
+    {
+        // 플레이어 훈련창 처음 상태로 Clear
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingTabPagePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingBasePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel2).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerSkillTrainingBasePanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerTrainingDayLeftPanel).SetActive(false);
+        yield break;
+    }
+    IEnumerator InventoryUIClear()
+    {
+        // 인벤토리창 처음 상태로 Clear
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryDescriptionInnerPanel).SetActive(false);
+        yield break;
+    }
+    IEnumerator TutorialUIClear()
+    {
+        // 듀토리얼창 처음 상태로 Clear
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2).SetActive(false);
         yield break;
     }
     IEnumerator PlayerStatusPanelSet()

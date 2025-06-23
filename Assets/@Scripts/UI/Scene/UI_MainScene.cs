@@ -110,7 +110,6 @@ public class UI_MainScene : UI_Scene
         InventorySlot18,
         InventorySlot19,
         InventorySlot20,
-        InventoryDescriptionExternalPanel,
         InventoryDescriptionBackMask,
         InventoryDescriptionInnerPanel,
 
