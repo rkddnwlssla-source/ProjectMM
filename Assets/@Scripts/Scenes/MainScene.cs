@@ -627,7 +627,7 @@ public class MainScene : BaseScene
         yield break;
     }
 
-    IEnumerator RunTutorial_1()
+    IEnumerator RunTutorial_1() //무공 듀토리얼
     {
         Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
 
@@ -668,22 +668,10 @@ public class MainScene : BaseScene
 
                 CopyRectTransformAccurate(InventoryMainNaviRect, clickButtonRect);
                 CopyRectTransformAccurate(InventoryMainNaviRect, highlightRect1);
-                //// Anchor Preset: Bottom Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f); // 보통 기본값
 
                 // 크기 및 위치
                 clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(0f, 100f); // 아래 기준 위로 200
-
-                //// 하이라이트도 동일 설정
-                //highlightRect.anchorMin = new Vector2(0.5f, 0f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
-
                 highlightRect1.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(0f, 100f);
             }
             else if (i == 2) // 세 번째
             {
@@ -697,21 +685,8 @@ public class MainScene : BaseScene
                 CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
                 CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
 
-                //// Anchor Preset: Middle Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
-
                 clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
-
-                //// 하이라이트도 동일하게
-                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
-
                 highlightRect2.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
             }
             else if (i == 3) // 세 번째
             {
@@ -727,24 +702,6 @@ public class MainScene : BaseScene
                 clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
                 clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
 
-                //CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
-                //CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
-
-                //// Anchor Preset: Middle Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
-
-                //clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
-
-                //// 하이라이트도 동일하게
-                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
-
-                //highlightRect2.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
             }
             else
             {
@@ -771,7 +728,7 @@ public class MainScene : BaseScene
         isTutorialEnd = true;
         yield break;
     }
-    IEnumerator RunTutorial_2()
+    IEnumerator RunTutorial_2() //수련 듀토리얼
     {
         Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
 
@@ -791,15 +748,14 @@ public class MainScene : BaseScene
         "[이제부터 수련을 사용할 수 있습니다.]",
         "[하단에 수련하기를 클릭해보세요.]",
         "[수련은 크게 내공수련, 외공수련, 무공수련으로 나뉩니다.]",
-        "[내공수련을 클릭해보세요.]",
-        "[내공수련을 클릭해보세요.]",
-        "[축하합니다. 내공레벨이 올랐습니다.]",
+        "[내공수련을 클릭해보세요.]",  //>	1. 안정적으로 수련하기 아이콘 강조 및 활성화
+        "[축하합니다. 내공레벨이 올랐습니다.]",    //>	1. 레벨업 이펙트
+        "[수련은 행동력을 소모하여 실행할 수 있습니다..]",
         "[내공레벨과 외공레벨에 따라 경지를 상승시킬 수 있습니다.]",
         "[외공수련을 클릭해보세요.]",
-        "[안정적으로 수련하기를 클릭해보세요.]",
         "[축하합니다. 외공레벨이 올랐습니다.]",
         "[이제 경지상승을 클릭해보세요.]",
-        "[축하합니다. 삼류 경지에 도달하셨습니다.]",
+        "[축하합니다. 삼류 경지에 도달하셨습니다.]", //>	1. 경지상승 이펙트
         "[수련을 통해 더 높은 경지에 도달해보세요.]",
         };
 
@@ -807,7 +763,7 @@ public class MainScene : BaseScene
         {
             if (i == 1) // 두 번째
             {
-                //인벤토리 잠금오픈
+                //수련 잠금오픈
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
                 StartCoroutine(InventoryUIUpdate());
 
@@ -817,52 +773,26 @@ public class MainScene : BaseScene
 
                 CopyRectTransformAccurate(TrainingMainNaviRect, clickButtonRect);
                 CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
-                //// Anchor Preset: Bottom Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f); // 보통 기본값
 
                 // 크기 및 위치
                 clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(0f, 100f); // 아래 기준 위로 200
-
-                //// 하이라이트도 동일 설정
-                //highlightRect.anchorMin = new Vector2(0.5f, 0f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
-
                 highlightRect1.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(0f, 100f);
             }
             else if (i == 2) // 세 번째
             {
-                StartCoroutine(MainNaviClick(MainNaviPanelName.Inventory));
-
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
                 highlight1.SetActive(false);
-                highlight2.SetActive(true);
+                highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
-                CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
-
-                //// Anchor Preset: Middle Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
-
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
-
-                //// 하이라이트도 동일하게
-                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
-
-                highlightRect2.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
-            else if (i == 3) // 세 번째
+            else if (i == 3) // 네 번째 내공수련 클릭
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
@@ -876,24 +806,91 @@ public class MainScene : BaseScene
                 clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
                 clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
 
-                //CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
-                //CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
+            }
+            else if (i == 4) // 5번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
 
-                //// Anchor Preset: Middle Center
-                //clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 5) // 6번째 
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
 
-                //clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                //clickButtonRect.anchoredPosition = new Vector2(-200f, 0f); // 중앙 기준 왼쪽으로 200
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 6) // 7번째 외공수련 클릭
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
 
-                //// 하이라이트도 동일하게
-                //highlightRect.anchorMin = new Vector2(0.5f, 0.5f);
-                //highlightRect.anchorMax = new Vector2(0.5f, 0.5f);
-                //highlightRect.pivot = new Vector2(0.5f, 0.5f);
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
 
-                //highlightRect2.sizeDelta = new Vector2(200f, 200f);
-                //highlightRect.anchoredPosition = new Vector2(-200f, 0f);
+            }
+            else if (i == 7) // 8번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 8) // 9번째, 경지상승 클릭
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 9) // 10번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
             else
             {
@@ -915,6 +912,252 @@ public class MainScene : BaseScene
             isTutorialButtonClick = false;
             yield return StartCoroutine(WaitUntilClick());
             yield return StartCoroutine(ShowTextWithFadeOut(tutorialText, infoTexts[i]));
+        }
+
+        isTutorialEnd = true;
+        yield break;
+    }
+    IEnumerator RunTutorial_3() //무공서 구매 듀토리얼
+    {
+        Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
+
+        GameObject highlight1 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1);
+        GameObject highlight2 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2);
+        GameObject clickButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton);
+
+        RectTransform highlightRect1 = highlight1.GetComponent<RectTransform>();
+        RectTransform highlightRect2 = highlight2.GetComponent<RectTransform>();
+        RectTransform clickButtonRect = clickButton.GetComponent<RectTransform>();
+
+        RectTransform TrainingMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).GetComponent<RectTransform>();
+        RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
+
+        string[] infoTexts = new string[]
+        {
+        "[수상한 노인에게 돈 또는 음식을 주고 무공서를 얻을 수 있습니다.]",
+        "[수상한 노인은 객잔에서 항상 만날 수 있습니다.]",     //>	1. 객잔 아이콘 강조 (활성화 x)
+        "[무공서 구매는 행동력을 소모하지 않습니다.]",
+        };
+
+        for (int i = 0; i < infoTexts.Length; i++)
+        {
+            if (i == 1) // 두 번째
+            {
+                //수련 잠금오픈
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
+                StartCoroutine(InventoryUIUpdate());
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(TrainingMainNaviRect, clickButtonRect);
+                CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
+                highlightRect1.sizeDelta = new Vector2(200f, 200f);
+            }
+            else if (i == 2) // 세 번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+
+            yield return StartCoroutine(ShowTextWithFadein(tutorialText, infoTexts[i]));
+
+            isTutorialButtonClick = false;
+            yield return StartCoroutine(WaitUntilClick());
+            yield return StartCoroutine(ShowTextWithFadeOut(tutorialText, infoTexts[i]));
+        }
+
+        isTutorialEnd = true;
+        yield break;
+    }
+    IEnumerator RunTutorial_4() //명성 듀토리얼
+    {
+        Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
+
+        GameObject highlight1 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1);
+        GameObject highlight2 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2);
+        GameObject clickButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton);
+
+        RectTransform highlightRect1 = highlight1.GetComponent<RectTransform>();
+        RectTransform highlightRect2 = highlight2.GetComponent<RectTransform>();
+        RectTransform clickButtonRect = clickButton.GetComponent<RectTransform>();
+
+        RectTransform TrainingMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).GetComponent<RectTransform>();
+        RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
+
+        string[] infoTexts = new string[]
+        {
+        "[명성이 개방되었습니다.]",
+        "[정파 성향 명성이 올랐습니다.]",    // 1. 캐릭터 정보 아이콘 강조 및 활성, 2. 캐릭터 정보창 활성화, 3. 명성 스탯 강조
+        "[캐릭터 정보를 클릭해보세요.]",
+        "[명성은 앞으로의 갈림길에 중요한 영향을 끼칩니다.]",
+        };
+
+        for (int i = 0; i < infoTexts.Length; i++)
+        {
+            if (i == 1) // 두 번째
+            {
+                //수련 잠금오픈
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
+                StartCoroutine(InventoryUIUpdate());
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(TrainingMainNaviRect, clickButtonRect);
+                CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
+                highlightRect1.sizeDelta = new Vector2(200f, 200f);
+            }
+            else if (i == 2) // 세 번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+
+            yield return StartCoroutine(ShowTextWithFadein(tutorialText, infoTexts[i]));
+
+            isTutorialButtonClick = false;
+            yield return StartCoroutine(WaitUntilClick());
+            yield return StartCoroutine(ShowTextWithFadeOut(tutorialText, infoTexts[i]));
+        }
+
+        isTutorialEnd = true;
+        yield break;
+    }
+    IEnumerator RunTutorial_5() //전투 듀토리얼
+    {
+        Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
+
+        GameObject highlight1 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1);
+        GameObject highlight2 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2);
+        GameObject clickButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton);
+
+        RectTransform highlightRect1 = highlight1.GetComponent<RectTransform>();
+        RectTransform highlightRect2 = highlight2.GetComponent<RectTransform>();
+        RectTransform clickButtonRect = clickButton.GetComponent<RectTransform>();
+
+        RectTransform tutorialTextRect = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText).GetComponent<RectTransform>();
+        RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
+
+        string[] infoTexts = new string[]
+        {
+        "[전투가 개방되었습니다.]",
+        "[전투는 생사가 갈리는 생사결과 비무로 나뉩니다.]",
+        "[생사결에서 패배할 시 처음부터 다시 시작해야 합니다.]",
+        "[전투 시작]", //>	1. 전투 씬 활성화
+        "[전투 종료]",
+        };
+
+        for (int i = 0; i < infoTexts.Length; i++)
+        {
+            if (i == 3) // 4 번째
+            {
+                //전투 시작 -> 클릭하면 전투 씬 이동되게
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(tutorialTextRect, clickButtonRect);
+                CopyRectTransformAccurate(tutorialTextRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(tutorialTextRect.sizeDelta.x, tutorialTextRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(tutorialTextRect.sizeDelta.x, tutorialTextRect.sizeDelta.y);
+            }
+            else if (i == 4) // 5 번째
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+
+            yield return StartCoroutine(ShowTextWithFadein(tutorialText, infoTexts[i]));
+
+            isTutorialButtonClick = false;
+            yield return StartCoroutine(WaitUntilClick());
+            yield return StartCoroutine(ShowTextWithFadeOut(tutorialText, infoTexts[i]));
+            if (i == 3)
+            {
+                //클릭후 글자 Fade out 기다리면서 전투씬이동
+                Managers.Scene.LoadScene(EScene.BattleScene);
+            }
         }
 
         isTutorialEnd = true;

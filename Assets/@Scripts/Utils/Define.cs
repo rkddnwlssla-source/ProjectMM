@@ -195,7 +195,7 @@ public static class Define
         //BarrierPerTick,          // BPT (BARRIER_PER_TICK)
         //DamagePerTick,           // DPT (DAMAGE_PER_TICK)
         //StandardHp,              // 표준 체력 (STANDARD_HP)
-        //CombatPower               // 전투력 (COMBAT_POWER)
+        //CombatPower              // 전투력 (COMBAT_POWER)
     }
     public enum RealmTypes  // 경지 명칭
     {
@@ -204,6 +204,12 @@ public static class Define
         First_rateExpert,           // 일류
         PeakMaster,                 // 절정 
         GrandMaster                 // 초절정
+    }
+    public enum BattleTypes  // 전투 종류
+    {
+        Deathmatch,   // 생사결
+        Duel,         // 비무
+        Tutorial      // 듀토리얼전투
     }
     public const int SCENARIO_TEMPLATE_STARTID = 10001;    // 시나리오 템플릿 data 수 
     public const int SCENARIO_TEMPLATE_ENDID = 19999;  // 시나리오 템플릿 data 수

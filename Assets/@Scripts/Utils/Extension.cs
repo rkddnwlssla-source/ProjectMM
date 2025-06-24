@@ -135,6 +135,8 @@ public static partial class g
     public static int[] ExternalPower_RiskTrain_GetEXP;                 // 외공 수련 도전 수련 얻는 경험치 [최소,최대]
 
     public static bool NewGame;                                         // 새로운 게임 시작시
+    public static BattleTypes BattleType;                               // BattleScene 진입시 어떤 종류의 전투인지
+    public static int BattleNum;                                        // BattleScene 진입시 Num 으로 Battle 상세 로드되게
 
     public static int CurrentActivePoint;                               // 현재 ActivePoint, 4 최대
 
