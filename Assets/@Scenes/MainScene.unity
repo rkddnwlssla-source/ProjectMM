@@ -19037,7 +19037,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uC2A4\uD0AC \uC218\uB828"
+  m_Text: "\uBB34\uACF5 \uC218\uB828"
 --- !u!222 &1117940955
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19404,7 +19404,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1153038563
 RectTransform:
   m_ObjectHideFlags: 0

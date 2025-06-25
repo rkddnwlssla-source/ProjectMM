@@ -608,13 +608,11 @@ public class MainScene : BaseScene
         switch (tutorialNum)
         {
             case 1:
-                StartCoroutine(RunTutorial_1());
+                StartCoroutine(RunTutorial_2());
                 break;
             case 2:
-                StartCoroutine(RunTutorial_1());
                 break;
             case 3:
-                StartCoroutine(RunTutorial_2());
                 break;
             case 4:
                 break;
@@ -622,6 +620,23 @@ public class MainScene : BaseScene
                 break;
             case 6:
                 break;
+
+
+                //case 1:
+                //    StartCoroutine(RunTutorial_1());
+                //    break;
+                //case 2:
+                //    StartCoroutine(RunTutorial_1());
+                //    break;
+                //case 3:
+                //    StartCoroutine(RunTutorial_2());
+                //    break;
+                //case 4:
+                //    break;
+                //case 5:
+                //    break;
+                //case 6:
+                //    break;
         }
 
         yield break;
@@ -670,8 +685,8 @@ public class MainScene : BaseScene
                 CopyRectTransformAccurate(InventoryMainNaviRect, highlightRect1);
 
                 // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                highlightRect1.sizeDelta = new Vector2(200f, 200f);
+                clickButtonRect.sizeDelta = new Vector2(InventoryMainNaviRect.sizeDelta.x, InventoryMainNaviRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(InventoryMainNaviRect.sizeDelta.x, InventoryMainNaviRect.sizeDelta.y);
             }
             else if (i == 2) // 세 번째
             {
@@ -685,8 +700,8 @@ public class MainScene : BaseScene
                 CopyRectTransformAccurate(InventorySlot1Rect, clickButtonRect);
                 CopyRectTransformAccurate(InventorySlot1Rect, highlightRect2);
 
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                highlightRect2.sizeDelta = new Vector2(200f, 200f);
+                clickButtonRect.sizeDelta = new Vector2(InventorySlot1Rect.sizeDelta.x, InventorySlot1Rect.sizeDelta.y);
+                highlightRect2.sizeDelta = new Vector2(InventorySlot1Rect.sizeDelta.x, InventorySlot1Rect.sizeDelta.y);
             }
             else if (i == 3) // 세 번째
             {
@@ -741,31 +756,35 @@ public class MainScene : BaseScene
         RectTransform clickButtonRect = clickButton.GetComponent<RectTransform>();
 
         RectTransform TrainingMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).GetComponent<RectTransform>();
-        RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
+        RectTransform innerPowerTrainingRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerNormalTrainEXPIncreaseButton).GetComponent<RectTransform>();
+        RectTransform externalPowerTrainingRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerNormalTrainEXPIncreaseButton).GetComponent<RectTransform>();
+        RectTransform playerRealmTrainingHeaderButtonRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingHeaderButton).GetComponent<RectTransform>();
+        RectTransform realmTrainingNextRealmButtonRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingNextRealmButton).GetComponent<RectTransform>();
 
         string[] infoTexts = new string[]
         {
-        "[이제부터 수련을 사용할 수 있습니다.]",
-        "[하단에 수련하기를 클릭해보세요.]",
-        "[수련은 크게 내공수련, 외공수련, 무공수련으로 나뉩니다.]",
-        "[내공수련을 클릭해보세요.]",  //>	1. 안정적으로 수련하기 아이콘 강조 및 활성화
-        "[축하합니다. 내공레벨이 올랐습니다.]",    //>	1. 레벨업 이펙트
-        "[수련은 행동력을 소모하여 실행할 수 있습니다..]",
-        "[내공레벨과 외공레벨에 따라 경지를 상승시킬 수 있습니다.]",
-        "[외공수련을 클릭해보세요.]",
-        "[축하합니다. 외공레벨이 올랐습니다.]",
-        "[이제 경지상승을 클릭해보세요.]",
-        "[축하합니다. 삼류 경지에 도달하셨습니다.]", //>	1. 경지상승 이펙트
-        "[수련을 통해 더 높은 경지에 도달해보세요.]",
+        "[이제부터 수련을 사용할 수 있습니다.]",                                                           //0
+        "[하단에 수련하기를 클릭해보세요.]",                                                               //1
+        "[수련은 크게 내공수련, 외공수련, 무공수련으로 나뉩니다.]",                                        //2
+        "[내공수련을 클릭해보세요.]",  //>	1. 안정적으로 수련하기 아이콘 강조 및 활성화                   //3
+        "[축하합니다. 내공레벨이 올랐습니다.]",    //>	1. 레벨업 이펙트                                   //4
+        "[수련은 행동력을 소모하여 실행할 수 있습니다..]",                                                 //5
+        "[외공 수련으로 이동하세요.]",                                                                     //6
+        "[외공수련을 클릭해보세요.]",                                                                      //7
+        "[축하합니다. 외공레벨이 올랐습니다.]",                                                            //8
+        "[경지 수련으로 이동하세요.]",                                                                     //9
+        "[내공레벨과 외공레벨에 따라 경지를 상승시킬 수 있습니다.]",                                       //10
+        "[이제 경지상승을 클릭해보세요.]",                                                                 //11
+        "[축하합니다. 삼류 경지에 도달하셨습니다.]", //>	1. 경지상승 이펙트                             //12
+        "[수련을 통해 더 높은 경지에 도달해보세요.]",                                                      //13
         };
 
         for (int i = 0; i < infoTexts.Length; i++)
         {
-            if (i == 1) // 두 번째
+            if (i == 1) // 1, 수련하기 클릭 활성화
             {
                 //수련 잠금오픈
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
-                StartCoroutine(InventoryUIUpdate());
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNaviLock4Panel).SetActive(false);
 
                 highlight1.SetActive(true);
                 highlight2.SetActive(false);
@@ -775,10 +794,61 @@ public class MainScene : BaseScene
                 CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
 
                 // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                highlightRect1.sizeDelta = new Vector2(200f, 200f);
+                clickButtonRect.sizeDelta = new Vector2(TrainingMainNaviRect.sizeDelta.x, TrainingMainNaviRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(TrainingMainNaviRect.sizeDelta.x, TrainingMainNaviRect.sizeDelta.y);
             }
-            else if (i == 2) // 세 번째
+            else if (i == 2) // 2, 내공 수련창 오픈
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+
+                StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
+                StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerPowerTraining)); // 공력수련 오픈
+                StartCoroutine(PlayerPowerTrainingInnerPowerPanelSet());    // 내공수련창
+
+
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 3) // 3,  내공수련 클릭 활성화
+            {
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(innerPowerTrainingRect, clickButtonRect);
+                CopyRectTransformAccurate(innerPowerTrainingRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(innerPowerTrainingRect.sizeDelta.x, innerPowerTrainingRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(innerPowerTrainingRect.sizeDelta.x, innerPowerTrainingRect.sizeDelta.y);
+
+            }
+            else if (i == 4) // 4, 내공 레벨업 
+            {
+                StartCoroutine(PlayerPowerTrainingInnerPowerNormalClick(10));   // 1레벨 업
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                // 기본 사이즈 & 위치 초기화
+                highlight1.SetActive(false);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+            }
+            else if (i == 5) // 5, 행동력 강조 
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
                 // 기본 사이즈 & 위치 초기화
@@ -792,22 +862,23 @@ public class MainScene : BaseScene
                 clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
                 clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
-            else if (i == 3) // 네 번째 내공수련 클릭
+            else if (i == 6) // 6, 외공수련 이동
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
-                highlight1.SetActive(false);
+
+                highlight1.SetActive(true);
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                CopyRectTransformAccurate(externalPowerTrainingRect, clickButtonRect);
+                CopyRectTransformAccurate(externalPowerTrainingRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(externalPowerTrainingRect.sizeDelta.x, externalPowerTrainingRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(externalPowerTrainingRect.sizeDelta.x, externalPowerTrainingRect.sizeDelta.y);
 
             }
-            else if (i == 4) // 5번째
+            else if (i == 7) // 7, 외공 수련 활성화
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
                 // 기본 사이즈 & 위치 초기화
@@ -821,76 +892,68 @@ public class MainScene : BaseScene
                 clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
                 clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
-            else if (i == 5) // 6번째 
+            else if (i == 8) // 8, 외공 레벨업 
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
+
+                StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
+                StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerRealmTraining)); // 공력수련 오픈
+
+                highlight1.SetActive(true);
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                CopyRectTransformAccurate(playerRealmTrainingHeaderButtonRect, clickButtonRect);
+                CopyRectTransformAccurate(playerRealmTrainingHeaderButtonRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(playerRealmTrainingHeaderButtonRect.sizeDelta.x, playerRealmTrainingHeaderButtonRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(playerRealmTrainingHeaderButtonRect.sizeDelta.x, playerRealmTrainingHeaderButtonRect.sizeDelta.y);
             }
-            else if (i == 6) // 7번째 외공수련 클릭
+            else if (i == 9) // 9, 경지 수련이동
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventoryPanel).SetActive(false);
-                highlight1.SetActive(false);
+
+                highlight1.SetActive(true);
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
 
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
             }
-            else if (i == 7) // 8번째
+            else if (i == 10) // 10, 내공 외공 강조
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
+
+                highlight1.SetActive(true);
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
             }
-            else if (i == 8) // 9번째, 경지상승 클릭
+            else if (i == 11) // 11, 경지 상승 활성화
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
+
+                highlight1.SetActive(true);
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
-            }
-            else if (i == 9) // 10번째
-            {
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
+                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
             }
             else
             {
@@ -2232,7 +2295,7 @@ public class MainScene : BaseScene
             Debug.LogWarning($"[Inventory] 이름에서 인덱스를 추출할 수 없습니다: {name}");
             yield break;
         }
-        
+
         int index = int.Parse(match.Value);
         if (index <= 0)
         {
@@ -2269,7 +2332,7 @@ public class MainScene : BaseScene
         );
 
         // 클릭한 slot 기준 popu 창 축이동
-        if (index % 4 ==1 || index % 4 == 2)
+        if (index % 4 == 1 || index % 4 == 2)
         {
             anchoredPos.x += 400f;
         }
@@ -2511,7 +2574,7 @@ public class MainScene : BaseScene
         UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerBasePanel2).SetActive(true);
         yield break;
     }
-    IEnumerator PlayerPowerTrainingInnerPowerNormalClick()
+    IEnumerator PlayerPowerTrainingInnerPowerNormalClick(int exp = 0)
     {
         //내공 일반 수련 클릭
 
@@ -2521,6 +2584,10 @@ public class MainScene : BaseScene
 
         // 해당 범위 안의 랜덤 EXP 값 적용
         int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        if(exp != 0)    // exp 값 지정시
+        {
+            randomExp = exp;
+        }
         g.CurrentInnerPower_LevelEXP += randomExp;
         g.TotalInnerPower_LevelEXP += randomExp;
         if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[g.InnerPower_Level - 1])
@@ -2555,14 +2622,35 @@ public class MainScene : BaseScene
         StartCoroutine(UIUpdate());
         yield break;
     }
-    IEnumerator PlayerPowerTrainingExternalPowerNormalClick()
+    IEnumerator PlayerPowerTrainingExternalPowerNormalClick(int exp = 0)
     {
-        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingInnerPowerBasePanel1).SetActive(false);
+        //외공 일반 수련 클릭
+
+        // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
+        int min = Mathf.Min(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
+        int max = Mathf.Max(g.ExternalPower_NormalTrain_GetEXP[0], g.ExternalPower_NormalTrain_GetEXP[1]);
+
+        // 해당 범위 안의 랜덤 EXP 값 적용
+        int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
+        if (exp != 0)    // exp 값 지정시
+        {
+            randomExp = exp;
+        }
+        g.CurrentExternalPower_LevelEXP += randomExp;
+        g.TotalExternalPower_LevelEXP += randomExp;
+        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1])
+        {
+            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[g.ExternalPower_Level - 1];
+            g.ExternalPower_Level++;
+        }
+        // 수련날짜 차감
+        g.TrainingDayLeft--;
+        StartCoroutine(UIUpdate());
         yield break;
     }
     IEnumerator PlayerPowerTrainingExternalPowerRiskClick()
     {
-        //내공 도전 수련 클릭
+        //외공 도전 수련 클릭
 
         // 두 값 중 작은 값과 큰 값을 안전하게 구해줌
         int min = Mathf.Min(g.ExternalPower_RiskTrain_GetEXP[0], g.ExternalPower_RiskTrain_GetEXP[1]);
