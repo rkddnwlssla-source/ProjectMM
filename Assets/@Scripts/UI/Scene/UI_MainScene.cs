@@ -70,6 +70,10 @@ public class UI_MainScene : UI_Scene
         RealmTrainingRealmDisplayText3,
         RealmTrainingRealmDisplayText4,
         RealmTrainingRequirementsFragmentofEnlightenmentText, //깨달음의 단편 보유량 Text
+        PlayerRealmTrainingPowerInfoPanel,
+        PowerTrainingInnerPowerNormalTrainEXPIncreasePanel,
+        PowerTrainingExternalPowerNormalTrainEXPIncreasePanel,
+
 
         //PowerTraining
         PlayerTrainingPowerTrainTabPagePanel,               // 하단 수련 선택바
@@ -141,6 +145,11 @@ public class UI_MainScene : UI_Scene
         TutorialClickButton,
         TutorialHighlighPanel1,
         TutorialHighlighPanel2,
+        TutorialShadowRoundPanel,
+        TutorialShadowTopPanel,
+        TutorialShadowBottomPanel,
+        TutorialShadowLeftPanel,
+        TutorialShadowRightPanel,
 
         //Lobby
         LobbyPanel,
@@ -169,6 +178,7 @@ public class UI_MainScene : UI_Scene
         UIBackButton,
 
         //ActionPoint
+        ActionPointPanel,
         ActivePointOnImage1,
         ActivePointOnImage2,
         ActivePointOnImage3,

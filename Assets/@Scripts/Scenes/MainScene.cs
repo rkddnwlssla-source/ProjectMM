@@ -611,8 +611,10 @@ public class MainScene : BaseScene
                 StartCoroutine(RunTutorial_2());
                 break;
             case 2:
+                StartCoroutine(RunTutorial_1());
                 break;
             case 3:
+                StartCoroutine(RunTutorial_2());
                 break;
             case 4:
                 break;
@@ -621,22 +623,6 @@ public class MainScene : BaseScene
             case 6:
                 break;
 
-
-                //case 1:
-                //    StartCoroutine(RunTutorial_1());
-                //    break;
-                //case 2:
-                //    StartCoroutine(RunTutorial_1());
-                //    break;
-                //case 3:
-                //    StartCoroutine(RunTutorial_2());
-                //    break;
-                //case 4:
-                //    break;
-                //case 5:
-                //    break;
-                //case 6:
-                //    break;
         }
 
         yield break;
@@ -750,6 +736,9 @@ public class MainScene : BaseScene
         GameObject highlight1 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel1);
         GameObject highlight2 = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialHighlighPanel2);
         GameObject clickButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialClickButton);
+        GameObject powerTrainingInnerPowerNormalTrainEXPIncreasePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerNormalTrainEXPIncreasePanel);
+        GameObject powerTrainingExternalPowerNormalTrainEXPIncreasePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerNormalTrainEXPIncreasePanel);
+
 
         RectTransform highlightRect1 = highlight1.GetComponent<RectTransform>();
         RectTransform highlightRect2 = highlight2.GetComponent<RectTransform>();
@@ -758,8 +747,12 @@ public class MainScene : BaseScene
         RectTransform TrainingMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).GetComponent<RectTransform>();
         RectTransform innerPowerTrainingRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingInnerPowerNormalTrainEXPIncreaseButton).GetComponent<RectTransform>();
         RectTransform externalPowerTrainingRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PowerTrainingExternalPowerNormalTrainEXPIncreaseButton).GetComponent<RectTransform>();
+        RectTransform playerPowerTrainingExternalPowerTrainHeaderButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerPowerTrainingExternalPowerTrainHeaderButton).GetComponent<RectTransform>();
         RectTransform playerRealmTrainingHeaderButtonRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingHeaderButton).GetComponent<RectTransform>();
-        RectTransform realmTrainingNextRealmButtonRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingNextRealmButton).GetComponent<RectTransform>();
+        RectTransform ActionPointPanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.ActionPointPanel).GetComponent<RectTransform>();
+        RectTransform playerRealmTrainingPowerInfoPanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PlayerRealmTrainingPowerInfoPanel).GetComponent<RectTransform>();
+        RectTransform realmTrainingNextRealmButton = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.RealmTrainingNextRealmButton).GetComponent<RectTransform>();
+
 
         string[] infoTexts = new string[]
         {
@@ -797,14 +790,15 @@ public class MainScene : BaseScene
                 clickButtonRect.sizeDelta = new Vector2(TrainingMainNaviRect.sizeDelta.x, TrainingMainNaviRect.sizeDelta.y);
                 highlightRect1.sizeDelta = new Vector2(TrainingMainNaviRect.sizeDelta.x, TrainingMainNaviRect.sizeDelta.y);
             }
-            else if (i == 2) // 2, 내공 수련창 오픈
+            else if (i == 2) //
+                             // 2, 내공 수련창 오픈
             {
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
 
                 StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
                 StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerPowerTraining)); // 공력수련 오픈
                 StartCoroutine(PlayerPowerTrainingInnerPowerPanelSet());    // 내공수련창
 
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
 
                 // 기본 사이즈 & 위치 초기화
                 highlight1.SetActive(false);
@@ -832,9 +826,38 @@ public class MainScene : BaseScene
                 clickButtonRect.sizeDelta = new Vector2(innerPowerTrainingRect.sizeDelta.x, innerPowerTrainingRect.sizeDelta.y);
                 highlightRect1.sizeDelta = new Vector2(innerPowerTrainingRect.sizeDelta.x, innerPowerTrainingRect.sizeDelta.y);
 
+                UpdateShadowPanelsAroundHighlight(highlightRect1);
+                //// 1. PanelA 이미지 가져오기
+                //Image panelAImage = powerTrainingInnerPowerNormalTrainEXPIncreasePanel.GetComponent<Image>();
+                //Sprite bgSprite = panelAImage.sprite;
+
+                //// 3. 새로운 자식 Image 오브젝트 생성
+                //GameObject highlightBgGO = new GameObject("HighlightBackground");
+                //highlightBgGO.transform.SetParent(highlight1.transform, false);
+
+                //// 4. 컴포넌트 추가
+                //Image highlightBgImage = highlightBgGO.AddComponent<Image>();
+                //RectTransform highlightBgRect = highlightBgGO.GetComponent<RectTransform>();
+
+                //// 5. 이미지 설정
+                //highlightBgImage.sprite = bgSprite;
+                //highlightBgImage.preserveAspect = true;
+                //highlightBgImage.raycastTarget = false; // 클릭 방해 안 되도록
+
+                //// 6. RectTransform을 부모(hightlight1)에 맞게 꽉 채우기
+                //highlightBgRect.anchorMin = Vector2.zero;
+                //highlightBgRect.anchorMax = Vector2.one;
+                //highlightBgRect.offsetMin = Vector2.zero;
+                //highlightBgRect.offsetMax = Vector2.zero;
+                //CopyRectTransformAccurate(highlightRect1, highlightBgRect);
+                //highlightBgRect.sizeDelta = new Vector2(highlightRect1.sizeDelta.x, highlightRect1.sizeDelta.y);
+
             }
             else if (i == 4) // 4, 내공 레벨업 
             {
+                // 전체 shadow true
+                TutorialRoundShadowOn();
+
                 StartCoroutine(PlayerPowerTrainingInnerPowerNormalClick(10));   // 1레벨 업
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
                 // 기본 사이즈 & 위치 초기화
@@ -851,10 +874,18 @@ public class MainScene : BaseScene
             else if (i == 5) // 5, 행동력 강조 
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+                AcitvePointUISet();
+                g.CurrentActivePoint -= 1;     //행동력 1감소
+
                 // 기본 사이즈 & 위치 초기화
                 highlight1.SetActive(false);
-                highlight2.SetActive(false);
+                highlight2.SetActive(true);
                 clickButton.SetActive(true);
+
+                CopyRectTransformAccurate(ActionPointPanel, highlightRect2);
+
+                // 크기 및 위치
+                highlightRect2.sizeDelta = new Vector2(ActionPointPanel.sizeDelta.x, ActionPointPanel.sizeDelta.y);
 
                 clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
                 clickButtonRect.anchoredPosition = Vector2.zero;
@@ -870,17 +901,44 @@ public class MainScene : BaseScene
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
+                CopyRectTransformAccurate(playerPowerTrainingExternalPowerTrainHeaderButton, clickButtonRect);
+                CopyRectTransformAccurate(playerPowerTrainingExternalPowerTrainHeaderButton, highlightRect1);
+
+                // 크기 및 위치
+                clickButtonRect.sizeDelta = new Vector2(playerPowerTrainingExternalPowerTrainHeaderButton.sizeDelta.x, playerPowerTrainingExternalPowerTrainHeaderButton.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(playerPowerTrainingExternalPowerTrainHeaderButton.sizeDelta.x, playerPowerTrainingExternalPowerTrainHeaderButton.sizeDelta.y);
+
+            }
+            else if (i == 7) // 7, 외공 수련 활성화
+            {
+
+                StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
+                StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerPowerTraining)); // 공력수련 오픈
+                StartCoroutine(PlayerPowerTrainingExternalPowerPanelSet());    // 외공수련창
+
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+
+                highlight1.SetActive(true);
+                highlight2.SetActive(false);
+                clickButton.SetActive(true);
+
                 CopyRectTransformAccurate(externalPowerTrainingRect, clickButtonRect);
                 CopyRectTransformAccurate(externalPowerTrainingRect, highlightRect1);
 
                 // 크기 및 위치
                 clickButtonRect.sizeDelta = new Vector2(externalPowerTrainingRect.sizeDelta.x, externalPowerTrainingRect.sizeDelta.y);
                 highlightRect1.sizeDelta = new Vector2(externalPowerTrainingRect.sizeDelta.x, externalPowerTrainingRect.sizeDelta.y);
-
             }
-            else if (i == 7) // 7, 외공 수련 활성화
+            else if (i == 8) // 8, 외공 레벨업 
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+
+                AcitvePointUISet();
+                g.CurrentActivePoint -= 1;     //행동력 1감소
+
+
+                StartCoroutine(PlayerPowerTrainingExternalPowerNormalClick(10));   // 1레벨 업
+
                 // 기본 사이즈 & 위치 초기화
                 highlight1.SetActive(false);
                 highlight2.SetActive(false);
@@ -892,12 +950,9 @@ public class MainScene : BaseScene
                 clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
                 clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
-            else if (i == 8) // 8, 외공 레벨업 
+            else if (i == 9) // 9, 경지 수련이동
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-
-                StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
-                StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerRealmTraining)); // 공력수련 오픈
 
                 highlight1.SetActive(true);
                 highlight2.SetActive(false);
@@ -910,35 +965,28 @@ public class MainScene : BaseScene
                 clickButtonRect.sizeDelta = new Vector2(playerRealmTrainingHeaderButtonRect.sizeDelta.x, playerRealmTrainingHeaderButtonRect.sizeDelta.y);
                 highlightRect1.sizeDelta = new Vector2(playerRealmTrainingHeaderButtonRect.sizeDelta.x, playerRealmTrainingHeaderButtonRect.sizeDelta.y);
             }
-            else if (i == 9) // 9, 경지 수련이동
-            {
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-
-                highlight1.SetActive(true);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
-
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
-
-                // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
-                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
-            }
             else if (i == 10) // 10, 내공 외공 강조
             {
+
+                StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
+                StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerRealmTraining)); // 경지수련 오픈
+
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
 
-                highlight1.SetActive(true);
-                highlight2.SetActive(false);
+                highlight1.SetActive(false);
+                highlight2.SetActive(true);
                 clickButton.SetActive(true);
 
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
+                CopyRectTransformAccurate(playerRealmTrainingPowerInfoPanel, highlightRect2);
 
                 // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
-                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
+                highlightRect2.sizeDelta = new Vector2(playerRealmTrainingPowerInfoPanel.sizeDelta.x, playerRealmTrainingPowerInfoPanel.sizeDelta.y);
+
+                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
+                clickButtonRect.anchoredPosition = Vector2.zero;
+                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
+                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
+                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
             else if (i == 11) // 11, 경지 상승 활성화
             {
@@ -948,12 +996,12 @@ public class MainScene : BaseScene
                 highlight2.SetActive(false);
                 clickButton.SetActive(true);
 
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, clickButtonRect);
-                CopyRectTransformAccurate(realmTrainingNextRealmButtonRect, highlightRect1);
+                CopyRectTransformAccurate(realmTrainingNextRealmButton, clickButtonRect);
+                CopyRectTransformAccurate(realmTrainingNextRealmButton, highlightRect1);
 
                 // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
-                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButtonRect.sizeDelta.x, realmTrainingNextRealmButtonRect.sizeDelta.y);
+                clickButtonRect.sizeDelta = new Vector2(realmTrainingNextRealmButton.sizeDelta.x, realmTrainingNextRealmButton.sizeDelta.y);
+                highlightRect1.sizeDelta = new Vector2(realmTrainingNextRealmButton.sizeDelta.x, realmTrainingNextRealmButton.sizeDelta.y);
             }
             else
             {
@@ -1229,17 +1277,40 @@ public class MainScene : BaseScene
     //위치 복사해서 이동
     void CopyRectTransformAccurate(RectTransform source, RectTransform target)
     {
-        // 사이즈는 같게
-        target.sizeDelta = source.rect.size;
+        //// 사이즈는 같게
+        //target.sizeDelta = source.rect.size;
 
-        // World → Local 변환
-        Vector3 worldPos = source.position;
+        //// World → Local 변환
+        //Vector3 worldPos = source.position;
 
-        // 대상 부모의 local space 기준 위치로 변환
-        Vector3 localPos = target.transform.parent.InverseTransformPoint(worldPos);
-        target.localPosition = localPos;
+        //// 대상 부모의 local space 기준 위치로 변환
+        //Vector3 localPos = target.transform.parent.InverseTransformPoint(worldPos);
+        //target.localPosition = localPos;
 
-        // 피벗/앵커는 보정할 필요 없음
+        //// 피벗/앵커는 보정할 필요 없음
+
+
+        // 1. 소스의 4개 코너를 월드 좌표로 가져오기
+        Vector3[] sourceWorldCorners = new Vector3[4];
+        source.GetWorldCorners(sourceWorldCorners);
+
+        // 2. 대상 부모의 공간 기준으로 좌표 변환
+        Vector3[] localCorners = new Vector3[4];
+        for (int i = 0; i < 4; i++)
+        {
+            localCorners[i] = target.transform.parent.InverseTransformPoint(sourceWorldCorners[i]);
+        }
+
+        // 3. 중심점과 크기 계산
+        Vector3 bottomLeft = localCorners[0];
+        Vector3 topRight = localCorners[2];
+
+        Vector2 size = topRight - bottomLeft;
+        Vector2 center = (bottomLeft + topRight) / 2f;
+
+        // 4. 대상 RectTransform에 적용 (현재 앵커, 피벗 유지)
+        target.sizeDelta = size;
+        target.localPosition = center;
     }
     IEnumerator WaitUntilClick()
     {
@@ -1257,7 +1328,7 @@ public class MainScene : BaseScene
         // 페이드 인
         for (float t = 0; t < 1f; t += Time.deltaTime)
         {
-            color.a = Mathf.Lerp(0, 1, t / 0.5f);
+            color.a = Mathf.Lerp(0, 1, t / 0.3f);
             uiText.color = color;
             yield return null;
         }
@@ -1265,7 +1336,7 @@ public class MainScene : BaseScene
         uiText.color = color;
 
         //  유지 시간 동안은 클릭 불가
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.1f);
         isTutorialCanClick = true; // 클릭 허용 시작
     }
     IEnumerator ShowTextWithFadeOut(Text uiText, string content)
@@ -1276,7 +1347,7 @@ public class MainScene : BaseScene
         // 페이드 아웃
         for (float t = 0; t < 1f; t += Time.deltaTime)
         {
-            color.a = Mathf.Lerp(1, 0, t / 0.5f);
+            color.a = Mathf.Lerp(1, 0, t / 0.2f);
             uiText.color = color;
             yield return null;
         }
@@ -2584,7 +2655,7 @@ public class MainScene : BaseScene
 
         // 해당 범위 안의 랜덤 EXP 값 적용
         int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
-        if(exp != 0)    // exp 값 지정시
+        if (exp != 0)    // exp 값 지정시
         {
             randomExp = exp;
         }
@@ -2949,7 +3020,7 @@ public class MainScene : BaseScene
     void ParamSet()
     {
         // 사용할 Parameter 값 저장
-        StoryDelayTime = 0.2f;
+        StoryDelayTime = 0.1f;
         isAlwaysClickOn = false;
         g.CurrentActivePoint = 4;
     }
@@ -2984,6 +3055,87 @@ public class MainScene : BaseScene
         {
             return false;
         }
+    }
+
+    void UpdateShadowPanelsAroundHighlight(RectTransform highlight)
+    {
+        RectTransform canvasRect = highlight.GetComponentInParent<Canvas>().GetComponent<RectTransform>();
+
+        Vector3[] worldCorners = new Vector3[4];
+        highlight.GetWorldCorners(worldCorners);
+
+        Vector3 bottomLeft = worldCorners[0];
+        Vector3 topRight = worldCorners[2];
+
+        Vector2 hlMin = RectTransformUtility.WorldToScreenPoint(null, bottomLeft);
+        Vector2 hlMax = RectTransformUtility.WorldToScreenPoint(null, topRight);
+
+        float highlightHeight = hlMax.y - hlMin.y;
+        float halfHeight = highlightHeight * 0.5f;
+
+        // 전체 shadow false
+        TutorialRoundShadowOff();
+
+        // 1. Top 패널: highlight 위 영역 + 여유
+        SetPanelRect(
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowTopPanel).GetComponent<RectTransform>(),
+            new Vector2(0, hlMax.y + halfHeight),
+            new Vector2(Screen.width, Screen.height)
+        );
+
+        // 2. Bottom 패널: highlight 아래 영역 + 여유
+        SetPanelRect(
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowBottomPanel).GetComponent<RectTransform>(),
+            new Vector2(0, 0),
+            new Vector2(Screen.width, hlMin.y - halfHeight)
+        );
+
+        // 3. Left 패널 (기존 그대로)
+        SetPanelRect(
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowLeftPanel).GetComponent<RectTransform>(),
+            new Vector2(0, hlMin.y),
+            new Vector2(hlMin.x, hlMax.y)
+        );
+
+        // 4. Right 패널 (기존 그대로)
+        SetPanelRect(
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowRightPanel).GetComponent<RectTransform>(),
+            new Vector2(hlMax.x, hlMin.y),
+            new Vector2(Screen.width, hlMax.y)
+        );
+    }
+    void TutorialRoundShadowOn()
+    {
+        // 전체 shadow on
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowRoundPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowTopPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowBottomPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowLeftPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowRightPanel).SetActive(false);
+    }
+    void TutorialRoundShadowOff()
+    {
+        // 전체 shadow false
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowRoundPanel).SetActive(false);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowTopPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowBottomPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowLeftPanel).SetActive(true);
+        UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialShadowRightPanel).SetActive(true);
+    }
+    void SetPanelRect(RectTransform panel, Vector2 screenMin, Vector2 screenMax)
+    {
+        RectTransform canvasRect = panel.parent.GetComponent<RectTransform>();
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenMin, null, out Vector2 localMin);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenMax, null, out Vector2 localMax);
+
+        Vector2 size = localMax - localMin;
+
+        panel.anchorMin = Vector2.zero;
+        panel.anchorMax = Vector2.zero;
+        panel.pivot = Vector2.zero;
+        panel.anchoredPosition = localMin;
+        panel.sizeDelta = size;
     }
 
     public override void Clear()
