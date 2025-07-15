@@ -23,6 +23,7 @@ public class UI_MainScene : UI_Scene
         UpSideMenuPanel,
         MainNaviPanel,
         SmallStoryTitlePanel,
+        BackGroundIPlayerImagePanel,
 
 
         //Popup

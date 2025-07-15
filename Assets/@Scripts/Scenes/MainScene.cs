@@ -82,6 +82,7 @@ public class MainScene : BaseScene
 
 
     private bool playerInitOK;
+    private int oldCurrentScenarioDataNum;         //  DataNum 기억용
 
     enum MainSceneState         // MainScene 현재 상태
     {
@@ -375,7 +376,60 @@ public class MainScene : BaseScene
             }
 
             StoryBoxClick = false;
+
+            // CurrentScenarioDataNum 바뀔때만 1회 진입
+            if (oldCurrentScenarioDataNum != CurrentScenarioDataNum)
+            {
+                oldCurrentScenarioDataNum = CurrentScenarioDataNum;
+                StartCoroutine(AdditionalEvent());
+            }
         }
+
+    }
+    IEnumerator AdditionalEvent()   // 스토리 진행도에 따라 예외적으로 발생하는 1회성 이벤트
+    {
+        // 맨처음 주인공 백그라운드로 등장
+        if (StoryID[CurrentScenarioDataNum] == 101102)
+        {
+            GameObject backGroundIPlayerImagePanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundIPlayerImagePanel);
+            UnityEngine.UI.Image image = backGroundIPlayerImagePanel.GetComponent<UnityEngine.UI.Image>();
+            StartCoroutine(image.FadeOutImage(0.1f));
+            backGroundIPlayerImagePanel.SetActive(true);
+            StartCoroutine(image.FadeInImage(1f));
+        }
+
+        //저잣거리 나설때 backgroundplayerImage 종료
+        if (StoryID[CurrentScenarioDataNum] == 102101)
+        {
+            UI_MainScene.GetObject((int)UI_MainScene.GameObjects.BackGroundIPlayerImagePanel).SetActive(false);
+        }
+
+        // Portrati 처음 나올때 StoryPanel 위치 조절
+        if (StoryID[CurrentScenarioDataNum] == 102102)
+        {
+            GameObject storyPanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryPanel);
+            GameObject storyScrollViewPanel = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.StoryScrollViewPanel);
+
+            // Image 컴포넌트 가져오기
+            UnityEngine.UI.Image image = storyScrollViewPanel.GetComponent<UnityEngine.UI.Image>();
+            if (image == null)
+            {
+                Debug.LogWarning("StoryPanel에 Image 컴포넌트가 없습니다.");
+                yield break;
+            }
+
+            // Fade Out
+            StartCoroutine(image.FadeOutImage(0.5f));
+
+            // 위치 조정
+            StartCoroutine(storyPanel.MoveRect(0, 400, 1f));
+
+            yield return new WaitForSeconds(0.5f);
+
+            StartCoroutine(image.FadeInImage(0.5f));
+
+        }
+        yield break;
 
     }
     public void NextStoryMove() //다음 스토리 이동

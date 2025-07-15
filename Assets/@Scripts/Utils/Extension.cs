@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using static Define;
 
 public static class Extension
@@ -55,6 +56,37 @@ public static class Extension
             (list[k], list[n]) = (list[n], list[k]); //swap
         }
     }
+
+    public static IEnumerator FadeInImage(this Image image, float duration)
+    {
+        float time = 0f;
+        Color originalColor = image.color;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, time / duration);
+            image.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
+            yield return null;
+        }
+
+        image.color = new Color(originalColor.r, originalColor.g, originalColor.b, 1f);
+    }
+    public static IEnumerator FadeOutImage(this Image image, float duration)
+    {
+        float time = 0f;
+        Color originalColor = image.color;
+
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, time / duration);
+            image.color = new Color(originalColor.r, originalColor.g, originalColor.b, alpha);
+            yield return null;
+        }
+
+        image.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0f);
+    }
+
     public static IEnumerator FadeOut(this CanvasGroup canvasGroup, float duration)
     {
         float time = 0f;
@@ -67,6 +99,27 @@ public static class Extension
 
         canvasGroup.alpha = 0f;
         canvasGroup.gameObject.SetActive(false);
+    }
+
+    public static IEnumerator MoveRect(this GameObject panel, float movePosX, float movePosY, float moveDuration)
+    {
+        RectTransform rt = panel.GetComponent<RectTransform>();
+        if (rt != null)
+        {
+            Vector2 startPos = rt.anchoredPosition;
+            Vector2 targetPos = startPos + new Vector2(movePosX, movePosY); // 목표 위치
+            float elapsed = 0f;
+
+            while (elapsed < moveDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / moveDuration);
+                rt.anchoredPosition = Vector2.Lerp(startPos, targetPos, t);
+                yield return null;
+            }
+
+            rt.anchoredPosition = targetPos; // 정확하게 도달시킴
+        }
     }
 
     // Item 컴포넌트를 가져오는 확장 함수
