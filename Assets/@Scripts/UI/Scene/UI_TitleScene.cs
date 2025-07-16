@@ -134,7 +134,13 @@ public class UI_TitleScene : UI_Scene
             {
                 Managers.Data.Init();
                 Managers.Inventory.Init();
-
+                if (Player.PlayerObject == null)
+                {
+                    GameObject go = new GameObject("Player");
+                    Player.PlayerObject = go.AddComponent<Player>();
+                    DontDestroyOnLoad(go);
+                }
+                Player.PlayerObject.Init();
                 GetObject((int)GameObjects.StartImage).gameObject.SetActive(true);
                 GetTMP_Text((int)TMP_Texts.LoadingCompleteText).text = "Touch To Start";
                 tempLoadingText = "Load Complete";
@@ -147,7 +153,7 @@ public class UI_TitleScene : UI_Scene
     }
     public static void ApplyAllItemData()
     {
-        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs(); // 이 함수는 직접 구현 필요
+        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs(); 
 
         if (loadedPrefabs == null || loadedPrefabs.Count == 0)
         {

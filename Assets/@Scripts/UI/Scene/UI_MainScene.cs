@@ -24,6 +24,9 @@ public class UI_MainScene : UI_Scene
         MainNaviPanel,
         SmallStoryTitlePanel,
         BackGroundIPlayerImagePanel,
+        PortraitImagePanel,
+        PortraitImagePanelLeft,
+        PortraitImagePanelRight,
 
 
         //Popup

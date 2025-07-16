@@ -51,9 +51,7 @@ public class MainScene : BaseScene
     public RectTransform StoryTextBoxRect;                  // Text의 RectTransform
 
     //Player관련
-    Player player;                                          // 사용될 player 객채
-
-    private float CurrentPlayer_Level;
+    Player PlayerObject;                                    // 게임 내내 사용될 PlayerObject 단일 객채
 
     //Total은 최대 체력 개념
 
@@ -65,6 +63,9 @@ public class MainScene : BaseScene
     private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
     private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
     private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+    private float TotalPlayer_HitRate;                      //명중률
+    private float TotalPlayer_Speed;                        //속도
+    private float TotalPlayer_Strength;                     //힘
 
 
     //Current는 현재 체력 개념
@@ -77,12 +78,18 @@ public class MainScene : BaseScene
     private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수     
     private float CurrentPlayer_Critical;                   //치명타율
     private float CurrentPlayer_CriticalDamageRate;         //치명률
+    private float CurrentPlayer_HitRate;                    //명중률
+    private float CurrentPlayer_Speed;                      //속도
+    private float CurrentPlayer_Strength;                   //힘
+
 
 
 
 
     private bool playerInitOK;
     private int oldCurrentScenarioDataNum;         //  DataNum 기억용
+    private int oldPortraitIDLeft;                 //  DataNum 기억용
+    private int oldPortraitIDRight;                //  DataNum 기억용
 
     enum MainSceneState         // MainScene 현재 상태
     {
@@ -284,6 +291,7 @@ public class MainScene : BaseScene
                     //스토리 시작
                     StoryState = (int)MainSceneState.StoryRunning;
 
+                    StartCoroutine(StoryPortraitImageLoad());
                     StartCoroutine(ScenarioStart());
                     break;
                 case (int)MainSceneState.StoryRunning:
@@ -662,7 +670,7 @@ public class MainScene : BaseScene
         switch (tutorialNum)
         {
             case 1:
-                StartCoroutine(RunTutorial_2());
+                StartCoroutine(RunTutorial_1());
                 break;
             case 2:
                 StartCoroutine(RunTutorial_1());
@@ -671,10 +679,19 @@ public class MainScene : BaseScene
                 StartCoroutine(RunTutorial_2());
                 break;
             case 4:
+                StartCoroutine(RunTutorial_3());
                 break;
             case 5:
+                StartCoroutine(RunTutorial_4(5));
                 break;
             case 6:
+                StartCoroutine(RunTutorial_4(6));
+                break;
+            case 7:
+                StartCoroutine(RunTutorial_5());
+                break;
+            case 8:
+                StartCoroutine(RunTutorial_5());
                 break;
 
         }
@@ -1106,36 +1123,18 @@ public class MainScene : BaseScene
 
         for (int i = 0; i < infoTexts.Length; i++)
         {
+            if (i == 0) // 첫 번째
+            {
+                StartCoroutine(PopupClear());
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+            }
             if (i == 1) // 두 번째
             {
-                //수련 잠금오픈
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
-                StartCoroutine(InventoryUIUpdate());
 
-                highlight1.SetActive(true);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
-
-                CopyRectTransformAccurate(TrainingMainNaviRect, clickButtonRect);
-                CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
-
-                // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                highlightRect1.sizeDelta = new Vector2(200f, 200f);
             }
             else if (i == 2) // 세 번째
             {
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
             else
             {
@@ -1162,7 +1161,7 @@ public class MainScene : BaseScene
         isTutorialEnd = true;
         yield break;
     }
-    IEnumerator RunTutorial_4() //명성 듀토리얼
+    IEnumerator RunTutorial_4(int tutorialNum) //명성 듀토리얼
     {
         Text tutorialText = UI_MainScene.GetText((int)UI_MainScene.Texts.TutorialText);
 
@@ -1177,46 +1176,39 @@ public class MainScene : BaseScene
         RectTransform TrainingMainNaviRect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).GetComponent<RectTransform>();
         RectTransform InventorySlot1Rect = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.InventorySlot1).GetComponent<RectTransform>();
 
+        string alignment = "";
+
+        if (tutorialNum == 5)
+        {
+            alignment = "정파 성향";
+        }
+        else if (tutorialNum == 6)
+        {
+            alignment = "사파 성향";
+        }
+
         string[] infoTexts = new string[]
         {
         "[명성이 개방되었습니다.]",
-        "[정파 성향 명성이 올랐습니다.]",    // 1. 캐릭터 정보 아이콘 강조 및 활성, 2. 캐릭터 정보창 활성화, 3. 명성 스탯 강조
+        $"[{alignment} 명성이 올랐습니다.]",    // 1. 캐릭터 정보 아이콘 강조 및 활성, 2. 캐릭터 정보창 활성화, 3. 명성 스탯 강조
         "[캐릭터 정보를 클릭해보세요.]",
         "[명성은 앞으로의 갈림길에 중요한 영향을 끼칩니다.]",
         };
 
         for (int i = 0; i < infoTexts.Length; i++)
         {
+            if (i == 0) // 첫 번째
+            {
+                StartCoroutine(PopupClear());
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+            }
             if (i == 1) // 두 번째
             {
-                //수련 잠금오픈
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.MainNavi_PlayerTrainingButton).SetActive(false);
-                StartCoroutine(InventoryUIUpdate());
 
-                highlight1.SetActive(true);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
-
-                CopyRectTransformAccurate(TrainingMainNaviRect, clickButtonRect);
-                CopyRectTransformAccurate(TrainingMainNaviRect, highlightRect1);
-
-                // 크기 및 위치
-                clickButtonRect.sizeDelta = new Vector2(200f, 200f);
-                highlightRect1.sizeDelta = new Vector2(200f, 200f);
             }
             else if (i == 2) // 세 번째
             {
-                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                // 기본 사이즈 & 위치 초기화
-                highlight1.SetActive(false);
-                highlight2.SetActive(false);
-                clickButton.SetActive(true);
 
-                clickButtonRect.sizeDelta = new Vector2(1000f, 2000f);
-                clickButtonRect.anchoredPosition = Vector2.zero;
-                clickButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-                clickButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-                clickButtonRect.pivot = new Vector2(0.5f, 0.5f);
             }
             else
             {
@@ -1269,6 +1261,11 @@ public class MainScene : BaseScene
 
         for (int i = 0; i < infoTexts.Length; i++)
         {
+            if (i == 0) // 첫 번째
+            {
+                StartCoroutine(PopupClear());
+                UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
+            }
             if (i == 3) // 4 번째
             {
                 //전투 시작 -> 클릭하면 전투 씬 이동되게
@@ -1380,9 +1377,9 @@ public class MainScene : BaseScene
 
         isTutorialCanClick = false; // 클릭 금지   
         // 페이드 인
-        for (float t = 0; t < 1f; t += Time.deltaTime)
+        for (float t = 0; t < 0.3f; t += Time.deltaTime)
         {
-            color.a = Mathf.Lerp(0, 1, t / 0.3f);
+            color.a = Mathf.Lerp(0, 1, t / 0.2f);
             uiText.color = color;
             yield return null;
         }
@@ -1390,7 +1387,7 @@ public class MainScene : BaseScene
         uiText.color = color;
 
         //  유지 시간 동안은 클릭 불가
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.05f);
         isTutorialCanClick = true; // 클릭 허용 시작
     }
     IEnumerator ShowTextWithFadeOut(Text uiText, string content)
@@ -1399,9 +1396,9 @@ public class MainScene : BaseScene
         Color color = uiText.color;
 
         // 페이드 아웃
-        for (float t = 0; t < 1f; t += Time.deltaTime)
+        for (float t = 0; t < 0.3f; t += Time.deltaTime)
         {
-            color.a = Mathf.Lerp(1, 0, t / 0.2f);
+            color.a = Mathf.Lerp(1, 0, t / 0.1f);
             uiText.color = color;
             yield return null;
         }
@@ -1917,6 +1914,73 @@ public class MainScene : BaseScene
 
 
     }
+    IEnumerator StoryPortraitImageLoad()
+    {
+        // Image 컴포넌트의 sprite 설정
+        int portraitID = PortraitID[CurrentScenarioDataNum];
+        int speakerID = SpeackerID[CurrentScenarioDataNum];
+        GameObject portraitImagePanelLeft = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PortraitImagePanelLeft);
+        GameObject portraitImagePanelRight = UI_MainScene.GetObject((int)UI_MainScene.GameObjects.PortraitImagePanelRight);
+
+        if (portraitID == 0)
+        {
+            yield break;
+        }
+
+        GameObject portrait = Managers.Resource.Load<GameObject>($"CharacterImage_" + $"{portraitID.ToString()}");
+        int startNumPortrait = PortraitID[CurrentScenarioDataNum] / 100;
+
+        if (startNumPortrait == 1001)
+        {
+            // 주인공 시작 숫자 1001
+            portraitImagePanelLeft.GetComponent<Image>().sprite = portrait.GetComponent<Image>().sprite;
+        }
+        else
+        {
+            portraitImagePanelRight.GetComponent<Image>().sprite = portrait.GetComponent<Image>().sprite;
+        }
+
+        if (speakerID == startNumPortrait)
+        {
+            Image leftImage = portraitImagePanelLeft.GetComponent<Image>();
+            Image rightImage = portraitImagePanelRight.GetComponent<Image>();
+            Image sourceImageL = leftImage.GetComponent<Image>();
+            Image sourceImageR = rightImage.GetComponent<Image>();
+            leftImage.sprite = sourceImageL.sprite;
+            rightImage.sprite = sourceImageR.sprite;
+            Color colorL = leftImage.color;
+            Color colorR = rightImage.color;
+
+            if (startNumPortrait == 1001)
+            {
+                // 알파값 설정
+                colorL.a = 1f;
+                colorR.a = 0.5f;
+            }
+            else
+            {
+                // 알파값 설정
+                colorL.a = 0.5f;
+                colorR.a = 1f;
+            }
+            if (leftImage.sprite == null)
+            {
+                colorL.a = 0f;
+            }
+            if (rightImage.sprite == null)
+            {
+                colorR.a = 0f;
+            }
+
+            leftImage.color = colorL;
+            rightImage.color = colorR;
+        }
+
+        portraitImagePanelLeft.SetActive(true);
+        portraitImagePanelRight.SetActive(true);
+        yield break;
+    }
+
     IEnumerator UIImageLoad(GameObject UIPanel, Sprite changeImage)
     {
         //UIPanel.GetComponent<Image>().sprite = changeImage;
@@ -2657,17 +2721,17 @@ public class MainScene : BaseScene
 
         // 다음레벨 상승치
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText1).text = $"체력 [{TotalPlayer_Hp} + ("
-    + ColorDefine.Green + $"{(player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
+    + ColorDefine.Green + $"{(PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText2).text = $"공격력 [{TotalPlayer_AttackPower} + ("
-    + ColorDefine.Green + $"{player.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
+    + ColorDefine.Green + $"{PlayerObject.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNextRealmText3).text = "";
 
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText1).text = $"체력 [{TotalPlayer_Hp} + ("
-    + ColorDefine.Green + $"{(player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
+    + ColorDefine.Green + $"{(PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2)) - PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 1))).ToString("F1")}" + ColorDefine.Reset + ")]";
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText2).text = $"에너지 [{TotalPlayer_Stamina} + ("
-            + ColorDefine.Green + $"({player.Stamina_growthvalue}" + ColorDefine.Reset + ")]";
+            + ColorDefine.Green + $"({PlayerObject.Stamina_growthvalue}" + ColorDefine.Reset + ")]";
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingExternalPowerNextRealmText3).text = $"공격력 [{TotalPlayer_AttackPower} + ("
-    + ColorDefine.Green + $"({player.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
+    + ColorDefine.Green + $"({PlayerObject.AttackPower_growthvalue}" + ColorDefine.Reset + ")]";
 
         // 무난한 수련 도전적 수련
         UI_MainScene.GetText((int)UI_MainScene.Texts.PowerTrainingInnerPowerNormalTrainEXPIncreaseText).text = $"경험치 상승량 : ("
@@ -3085,15 +3149,16 @@ public class MainScene : BaseScene
     {
         try
         {
-            player = Managers.Object.CreateObject<Player>(new Vector3Int(0, 0, 0));
 
-            TotalPlayer_Hp = player.Hp * Mathf.Pow(player.Hp_growthvalue, (g.InnerPower_Level + g.ExternalPower_Level - 2));
-            TotalPlayer_Stamina = player.Stamina + player.Stamina_growthvalue * (g.ExternalPower_Level - 1);
-            TotalPlayer_AttackPower = player.AttackPower + player.AttackPower_growthvalue * (g.InnerPower_Level + g.ExternalPower_Level - 2);
-            TotalPlayer_DefensePower = player.DefensePower;
-            TotalPlayer_DefenseConstant = player.DefenseConstant;
-            TotalPlayer_Critical = player.CritRate;
-            TotalPlayer_CriticalDamageRate = player.CriticalDamageRate;
+            PlayerObject = Player.PlayerObject;
+
+            TotalPlayer_Hp = PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (PlayerObject.InnerPower_Level + PlayerObject.ExternalPower_Level - 2));
+            TotalPlayer_Stamina = PlayerObject.Stamina + PlayerObject.Stamina_growthvalue * (PlayerObject.ExternalPower_Level - 1);
+            TotalPlayer_AttackPower = PlayerObject.AttackPower + PlayerObject.AttackPower_growthvalue * (PlayerObject.InnerPower_Level + PlayerObject.ExternalPower_Level - 2);
+            TotalPlayer_DefensePower = PlayerObject.DefensePower;
+            TotalPlayer_DefenseConstant = PlayerObject.DefenseConstant;
+            TotalPlayer_Critical = PlayerObject.CritRate;
+            TotalPlayer_CriticalDamageRate = PlayerObject.CriticalDamageRate;
 
             // 나중에 save 된거 보고 수정 필요
             CurrentPlayer_Hp = TotalPlayer_Hp;

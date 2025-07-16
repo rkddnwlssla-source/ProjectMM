@@ -232,8 +232,8 @@ public static partial class g
             { RealmTypes.Third_rateExpert, "삼류" },
             { RealmTypes.Second_rateExpert, "이류" },
             { RealmTypes.First_rateExpert, "일류" },
-            { RealmTypes.PeakMaster, "절정" },
-            { RealmTypes.GrandMaster, "초절정" }
+            { RealmTypes.PeakEntrance, "절정초입" },
+            { RealmTypes.PeakMastery, "절정극의" }
         };
         g.TrainingDayLeft = 40;
         g.InnerPower_NormalTrain_GetEXP = new int[] { 5, 7 };

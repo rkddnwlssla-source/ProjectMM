@@ -182,28 +182,18 @@ public static class Define
         AttackConstant,          // 공격상수
         RequiredResourcesAmount, // 필요재화량, 종류는 따로설정필요
         AttackCount,             // 공격횟수
-
-
-        //CritRate,                // 치명타율 (CRIT_RATE)
-        //CritDamageRate,          // 치명피해율 (CRIT_DAMAGE_RATE)
-        //StaminaRecovery,         // 기력 회복량 (STAMINA_RECOVERY)
-        //EvasionRate,             // 회피율 (EVASION_RATE)
-        //AccuracyRate,            // 명중률 (ACCURACY_RATE)
-        //Speed,                   // 속도 (SPEED)
-        //InnateEnergy,            // 선천진기 (INNATE_ENERGY)
-        //HealthPerTick,           // HPT (HEALTH_PER_TICK)
-        //BarrierPerTick,          // BPT (BARRIER_PER_TICK)
-        //DamagePerTick,           // DPT (DAMAGE_PER_TICK)
-        //StandardHp,              // 표준 체력 (STANDARD_HP)
-        //CombatPower              // 전투력 (COMBAT_POWER)
     }
     public enum RealmTypes  // 경지 명칭
     {
-        Third_rateExpert = 0,       // 삼류
-        Second_rateExpert,          // 이류
-        First_rateExpert,           // 일류
-        PeakMaster,                 // 절정 
-        GrandMaster                 // 초절정
+        Third_rateExpert = 0,      // 삼류
+        Second_rateExpert,         // 이류
+        First_rateExpert,          // 일류
+        PeakEntrance,              // 절정 초입
+        PeakMastery,               // 절정 극의
+        GrandEntrance,             // 초절정 초입
+        GrandMastery,              // 초절정 극의
+        HwaEntrance,               // 화경 초입
+        HwaMastery                 // 화경 극의
     }
     public enum BattleTypes  // 전투 종류
     {

@@ -89,6 +89,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectName: "\uB0AD\uB9CC\uAC80\uAC1D"
+  externalPower_Level: 0
+  innerPower_Level: 0
+  totalPower_Level: 0
+  realm: 0
   hp: 50
   stamina: 170
   attackPower: 1.5
@@ -97,9 +101,15 @@ MonoBehaviour:
   staminaRecoveryCount: 3
   critical: 0.1
   criticalDamageRate: 1.5
+  hitRate: 0
+  speed: 0
+  strength: 0
   hp_growthvalue: 1.1
   stamina_growthvalue: 10
   attackPower_growthvalue: 0.5
   defensePower_growthvalue: 2
   critical_growthvalue: 0.05
   criticalDamageRate_growthvalue: 0.05
+  hitRate_growthvalue: 0
+  speed_growthvalue: 0
+  strength_growthvalue: 0
