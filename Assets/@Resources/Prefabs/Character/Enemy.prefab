@@ -51,20 +51,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectName: "\uBD88\uD0C0\uB294\uACF0"
+  externalPower_Level: 0
+  innerPower_Level: 0
+  totalPower_Level: 0
+  realm: 0
   hp: 50
   stamina: 170
   attackPower: 1.5
   defensePower: 10
-  defenseConstant: 100
-  staminaRecoveryCount: 3
   critical: 0.1
   criticalDamageRate: 1.5
+  hitRate: 0
+  speed: 0
+  strength: 0
+  staminaRecoveryCount: 3
+  skillRerollCount: 0
   hp_growthvalue: 1.1
   stamina_growthvalue: 10
   attackPower_growthvalue: 0.5
   defensePower_growthvalue: 2
   critical_growthvalue: 0.05
   criticalDamageRate_growthvalue: 0.05
+  hitRate_growthvalue: 0
+  speed_growthvalue: 0
+  strength_growthvalue: 0
+  staminaRecoveryCount_growthvalue: 0
+  skillRerollCount_growthvalue: 0
+  defenseConstant: 100
+  defenseRate: 0
+  hp_bonus_realm: 0
+  stamina_bonus_realm: 0
+  attackPower_bonus_realm: 0
+  defensePower_bonus_realm: 0
+  critical_bonus_realm: 0
+  criticalDamageRate_bonus_realm: 0
+  hitRate_bonus_realm: 0
+  speed_bonus_realm: 0
+  strength_bonus_realm: 0
+  staminaRecoveryCount_bonus_realm: 0
+  skillRerollCount_bonus_realm: 0
 --- !u!222 &7912939318983968227
 CanvasRenderer:
   m_ObjectHideFlags: 0

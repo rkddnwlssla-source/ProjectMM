@@ -185,15 +185,19 @@ public static class Define
     }
     public enum RealmTypes  // 경지 명칭
     {
-        Third_rateExpert = 0,      // 삼류
-        Second_rateExpert,         // 이류
-        First_rateExpert,          // 일류
-        PeakEntrance,              // 절정 초입
-        PeakMastery,               // 절정 극의
-        GrandEntrance,             // 초절정 초입
-        GrandMastery,              // 초절정 극의
-        HwaEntrance,               // 화경 초입
-        HwaMastery                 // 화경 극의
+        None = 0,               // 양민 (경지 없음)
+        Third_rateExpert,       // 삼류
+        Second_rateExpert,      // 이류
+        First_rateExpert,       // 일류
+        PeakEntrance,           // 절정 초입
+        PeakMastery,            // 절정 완숙
+        PeakExtreme,            // 절정 극의
+        GrandEntrance,          // 초절정 초입
+        GrandMastery,           // 초절정 완숙
+        GrandExtreme,           // 초절정 극의
+        HwaState,               // 화경
+        HyeonState,             // 현경
+        SaengSaState            // 생사경
     }
     public enum BattleTypes  // 전투 종류
     {

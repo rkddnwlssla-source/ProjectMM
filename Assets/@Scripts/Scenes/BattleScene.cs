@@ -26,7 +26,7 @@ public class BattleScene : BaseScene
 
 
     Player PlayerObject;                                     // 배틀중 사용될 player 객채
-    Enemy enemy;                                             // 배틀중 사욜될 enemy 객채
+    Enemy EnemyObject;                                       // 배틀중 사용될 Enemy 객채
     Skill ClickSkill;                                        // 현재 클릭한 스킬
     string ClickSkillName;                                   // 현재 클릭한 스킬번호(순서)
     GameObject ClickSkillObject;                             // 현재 클릭한 스킬번호(순서)
@@ -45,62 +45,66 @@ public class BattleScene : BaseScene
     //Battle 중 사용되는 값 및 파라미터
 
     //Total은 최대 체력 개념
-
     private float TotalPlayer_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
     private float TotalPlayer_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
     private float TotalPlayer_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
     private float TotalPlayer_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
-    private float TotalPlayer_DefenseConstant;              //방어상수    방어율 = 방어력/(방어력+방어상수) 
-    private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
+    private float TotalPlayer_DefenseConstant;              //방어상수 
     private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
     private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
     private float TotalPlayer_HitRate;                      //명중률
     private float TotalPlayer_Speed;                        //속도
     private float TotalPlayer_Strength;                     //힘
+    private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수
+    private float TotalPlayer_SkillRerollCount;             //스킬리롤횟수
+    private float TotalPlayer_DefenseRate;                  //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
 
 
     //Current는 현재 체력 개념
-
     private float CurrentPlayer_Hp;                         //체력
     private float CurrentPlayer_Stamina;                    //기력
     private float CurrentPlayer_AttackPower;                //공격력
     private float CurrentPlayer_DefensePower;               //방어력
     private float CurrentPlayer_DefenseConstant;            //방어상수
-    private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수     
     private float CurrentPlayer_Critical;                   //치명타율
     private float CurrentPlayer_CriticalDamageRate;         //치명률
     private float CurrentPlayer_HitRate;                    //명중률
     private float CurrentPlayer_Speed;                      //속도
     private float CurrentPlayer_Strength;                   //힘
+    private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수
+    private float CurrentPlayer_SkillRerollCount;           //스킬리롤횟수
+    private float CurrentPlayer_DefenseRate;                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
 
     //Total은 최대 체력 개념
-
     private float TotalEnemy_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
     private float TotalEnemy_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
     private float TotalEnemy_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
     private float TotalEnemy_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
-    private float TotalEnemy_DefenseConstant;              //방어상수    방어율 = 방어력/(방어력+방어상수) 
-    private float TotalEnemy_StaminaRecoveryCount;         //기력회복횟수     내공레벨에따라 기력회복횟수값 다르게 33 44 555 6 77
+    private float TotalEnemy_DefenseConstant;              //방어상수
     private float TotalEnemy_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
     private float TotalEnemy_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
     private float TotalEnemy_HitRate;                      //명중률
     private float TotalEnemy_Speed;                        //속도
     private float TotalEnemy_Strength;                     //힘
+    private float TotalEnemy_StaminaRecoveryCount;         //기력회복횟수
+    private float TotalEnemy_SkillRerollCount;             //스킬리롤횟수
+    private float TotalEnemy_DefenseRate;                  //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수)
 
 
     //Current는 현재 체력 개념
-
     private float CurrentEnemy_Hp;                         //체력
     private float CurrentEnemy_Stamina;                    //기력
     private float CurrentEnemy_AttackPower;                //공격력
     private float CurrentEnemy_DefensePower;               //방어력
     private float CurrentEnemy_DefenseConstant;            //방어상수
-    private float CurrentEnemy_StaminaRecoveryCount;       //기력회복횟수     
     private float CurrentEnemy_Critical;                   //치명타율
     private float CurrentEnemy_CriticalDamageRate;         //치명률
     private float CurrentEnemy_HitRate;                    //명중률
     private float CurrentEnemy_Speed;                      //속도
     private float CurrentEnemy_Strength;                   //힘
+    private float CurrentEnemy_StaminaRecoveryCount;       //기력회복횟수
+    private float CurrentEnemy_SkillRerollCount;           //스킬리롤횟수
+    private float CurrentEnemy_DefenseRate;                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수)
 
 
     // Skill 관련 Param
@@ -134,7 +138,7 @@ public class BattleScene : BaseScene
 
     enum BattleSceneState // BattleScene 현재 진행 상태
     {
-        Idle = 0, // 초기 상태
+        Idle = 0,            // 초기 상태
         BattleStart = 1,     // 초기화 다 되면 시작
         SelectTurn = 10,     // 턴 설정단계... 필드 효과? 이런거 설정할수도  BattleStart - Select - Player - Enemy - Select에서 상태보고 Player나 Enemy Turn 설정 반복
         PlayerTurn = 20,     // 플레이어턴
@@ -143,7 +147,7 @@ public class BattleScene : BaseScene
     }
     enum BattleTurnNum// Battle Turn 정하는 용도
     {
-        Idle = 0, // 초기 상태
+        Idle = 0,              // 초기 상태
         PlayerTurnNum = 1,     // 플레이어턴
         EnemyTurnNum = 2,      // 상대턴
         Select = 3,            // Select 단계, 플레이어 혹은 적의 선턴 고려
@@ -224,84 +228,104 @@ public class BattleScene : BaseScene
     }
     void PlayerInit()
     {
-        // 이미 만들어둔 단일 싱글톤 불러옴
-        PlayerObject = Player.PlayerObject;
+        // 이미 만들어둔 단일 싱글톤 불러옴 -> MainScene 에서는 싱글톤 자체에 값쓰는데... Battle 은 일회성으로 대리객체 만들어서 쓰는게 나을듯
+        Player origin = Player.PlayerObject;
+        GameObject clone = GameObject.Instantiate(origin.gameObject);
+        PlayerObject = clone.GetComponent<Player>();
+        clone.SetActive(false); // 씬에서 안 보이게
 
-        //시뮬레이션으로 시작했으면
+        // 시뮬레이션으로 시작했으면
         if (g.Simulation_Battle)
         {
-            g.ExternalPower_Level = g.Simulation_Player_Stamina_Level;
-            g.InnerPower_Level = g.Simulation_Player_InnerPower_Level;
-            g.AttackConstant_Level = g.Simulation_Player_AttackConstant_Level;
-            g.AttackMultiplier_Level = g.Simulation_Player_AttackMultiplier_Level;
+            PlayerObject.ExternalPower_Level = g.Simulation_Player_Stamina_Level;
+            PlayerObject.InnerPower_Level = g.Simulation_Player_InnerPower_Level;
         }
 
-        TotalPlayer_Hp = PlayerObject.Hp * Mathf.Pow(PlayerObject.Hp_growthvalue, (PlayerObject.InnerPower_Level + PlayerObject.ExternalPower_Level - 2));
-        TotalPlayer_Stamina = PlayerObject.Stamina + PlayerObject.Stamina_growthvalue * (PlayerObject.ExternalPower_Level - 1);
-        TotalPlayer_AttackPower = PlayerObject.AttackPower + PlayerObject.AttackPower_growthvalue * (PlayerObject.InnerPower_Level + PlayerObject.ExternalPower_Level - 2);
-        TotalPlayer_DefensePower = PlayerObject.DefensePower;
+        // ===== 총합 스탯 (Realm 보너스 포함된 계산 함수 사용) =====
+        PlayerObject.SetRealmBonus();   // 경지 보너스 값 Set
+        TotalPlayer_Hp = PlayerObject.GetTotalHp();
+        TotalPlayer_Stamina = PlayerObject.GetTotalStamina();
+        TotalPlayer_AttackPower = PlayerObject.GetTotalAttackPower();
+        TotalPlayer_DefensePower = PlayerObject.GetTotalDefensePower();
         TotalPlayer_DefenseConstant = PlayerObject.DefenseConstant;
-        TotalPlayer_Critical = PlayerObject.CritRate;
-        TotalPlayer_CriticalDamageRate = PlayerObject.CriticalDamageRate;
-        TotalPlayer_DefenseConstant = PlayerObject.DefenseConstant;
+        TotalPlayer_Critical = PlayerObject.GetTotalCriticalRate();
+        TotalPlayer_CriticalDamageRate = PlayerObject.GetTotalCriticalDamageRate();
+        TotalPlayer_HitRate = PlayerObject.GetTotalHitRate();
+        TotalPlayer_Speed = PlayerObject.GetTotalSpeed();
+        TotalPlayer_Strength = PlayerObject.GetTotalStrength();
+        TotalPlayer_StaminaRecoveryCount = PlayerObject.GetTotalStaminaRecoveryCount();
+        TotalPlayer_SkillRerollCount = PlayerObject.GetTotalSkillRerollCount();
+        TotalPlayer_DefenseRate = PlayerObject.GetDefenseRate(); // 실시간 계산값
 
-        // 나중에 save 된거 보고 수정 필요
+        // ===== Current 스탯 (초기값은 Total 기준으로 셋팅) =====
         CurrentPlayer_Hp = TotalPlayer_Hp;
         CurrentPlayer_Stamina = TotalPlayer_Stamina;
         CurrentPlayer_AttackPower = TotalPlayer_AttackPower;
-        CurrentPlayer_Critical = TotalPlayer_Critical;
-        CurrentPlayer_CriticalDamageRate = TotalPlayer_CriticalDamageRate;
         CurrentPlayer_DefensePower = TotalPlayer_DefensePower;
         CurrentPlayer_DefenseConstant = TotalPlayer_DefenseConstant;
-
-        //TotalPlayer_Hp = player.Hp;
-        //TotalPlayer_Stamina = player.Stamina;
-        //TotalPlayer_CritRate = player.CritRate;
-        //TotalPlayer_CritDamageRate = player.CritDamageRate;
-        //TotalPlayer_AttackPower = player.AttackPower;
-        //TotalPlayer_StaminaRecovery= player.StaminaRecovery;
-        //TotalPlayer_DefensePower= player.Defense;
-        //InitalPlayer_Damage = player.AttackPower;
+        CurrentPlayer_Critical = TotalPlayer_Critical;
+        CurrentPlayer_CriticalDamageRate = TotalPlayer_CriticalDamageRate;
+        CurrentPlayer_HitRate = TotalPlayer_HitRate;
+        CurrentPlayer_Speed = TotalPlayer_Speed;
+        CurrentPlayer_Strength = TotalPlayer_Strength;
+        CurrentPlayer_StaminaRecoveryCount = TotalPlayer_StaminaRecoveryCount;
+        CurrentPlayer_SkillRerollCount = TotalPlayer_SkillRerollCount;
+        CurrentPlayer_DefenseRate = TotalPlayer_DefenseRate;
 
         playerInitOK = true;
     }
     void EnemyInit()
     {
-        enemy = Managers.Object.CreateObject<Enemy>(new Vector3Int(0, 0, 0));
+        // 어떤값? 보고 Load 할 Enemy 찾는 과정 필요함
 
-        //enemy.Hp = 1000;
-        //enemy.Stamina = 170;
-        //enemy.InnerPower = 400;
-        //enemy.CritRate = 20;
-        //enemy.CritDamageRate = 1.20f;
+        //EnemyObject = Managers.Object.CreateObject<Enemy>(new Vector3Int(0, 0, 0));
+
+        // 이미 만들어둔 단일 싱글톤 불러옴 -> MainScene 에서는 싱글톤 자체에 값쓰는데... Battle 은 일회성으로 대리객체 만들어서 쓰는게 나을듯
+        Enemy origin = Managers.Object.CreateObject<Enemy>(new Vector3Int(0, 0, 0));
+        GameObject clone = GameObject.Instantiate(origin.gameObject);
+        EnemyObject = clone.GetComponent<Enemy>();
+        clone.SetActive(false); // 씬에서 안 보이게
 
 
+        // Simulation일땐 선택된 적 따라서... 변경필요, 임시로 10고정
+        if (g.Simulation_Battle)
+        {
+            EnemyObject.ExternalPower_Level = 10;
+            EnemyObject.InnerPower_Level = 10;
+        }
 
-        TotalEnemy_Hp = enemy.Hp;
-        TotalEnemy_Stamina = enemy.Stamina;
-        TotalEnemy_AttackPower = enemy.AttackPower;
-        TotalEnemy_DefensePower = enemy.DefensePower;
-        TotalEnemy_DefenseConstant = enemy.DefenseConstant;
-        TotalEnemy_Critical = enemy.CritRate;
-        TotalEnemy_CriticalDamageRate = enemy.CriticalDamageRate;
-        TotalEnemy_DefenseConstant = enemy.DefenseConstant;
+        // ===== 총합 스탯 (Realm 보너스 포함된 계산 함수 사용) =====
+        EnemyObject.SetRealmBonus();   // 경지 보너스 값 Set
+        TotalEnemy_Hp = EnemyObject.GetTotalHp();
+        TotalEnemy_Stamina = EnemyObject.GetTotalStamina();
+        TotalEnemy_AttackPower = EnemyObject.GetTotalAttackPower();
+        TotalEnemy_DefensePower = EnemyObject.GetTotalDefensePower();
+        TotalEnemy_DefenseConstant = EnemyObject.DefenseConstant;
+        TotalEnemy_Critical = EnemyObject.GetTotalCriticalRate();
+        TotalEnemy_CriticalDamageRate = EnemyObject.GetTotalCriticalDamageRate();
+        TotalEnemy_HitRate = EnemyObject.GetTotalHitRate();
+        TotalEnemy_Speed = EnemyObject.GetTotalSpeed();
+        TotalEnemy_Strength = EnemyObject.GetTotalStrength();
+        TotalEnemy_StaminaRecoveryCount = EnemyObject.GetTotalStaminaRecoveryCount();
+        TotalEnemy_SkillRerollCount = EnemyObject.GetTotalSkillRerollCount();
+        TotalEnemy_DefenseRate = EnemyObject.GetDefenseRate(); // 실시간 계산값
 
-        // 나중에 save 된거 보고 수정 필요
+
+        // ===== Current 스탯 (초기값은 Total 기준으로 셋팅) =====
         CurrentEnemy_Hp = TotalEnemy_Hp;
         CurrentEnemy_Stamina = TotalEnemy_Stamina;
         CurrentEnemy_AttackPower = TotalEnemy_AttackPower;
-        CurrentEnemy_Critical = TotalEnemy_Critical;
-        CurrentEnemy_CriticalDamageRate = TotalEnemy_CriticalDamageRate;
         CurrentEnemy_DefensePower = TotalEnemy_DefensePower;
         CurrentEnemy_DefenseConstant = TotalEnemy_DefenseConstant;
+        CurrentEnemy_Critical = TotalEnemy_Critical;
+        CurrentEnemy_CriticalDamageRate = TotalEnemy_CriticalDamageRate;
+        CurrentEnemy_HitRate = TotalEnemy_HitRate;
+        CurrentEnemy_Speed = TotalEnemy_Speed;
+        CurrentEnemy_Strength = TotalEnemy_Strength;
+        CurrentEnemy_StaminaRecoveryCount = TotalEnemy_StaminaRecoveryCount;
+        CurrentEnemy_SkillRerollCount = TotalEnemy_SkillRerollCount;
+        CurrentEnemy_DefenseRate = TotalEnemy_DefenseRate;
 
-        if (g.Simulation_Battle)
-        {
-            TotalEnemy_Hp = g.Simulation_Enemy_Hp;
-            TotalEnemy_AttackPower = g.Simulation_Enemy_AttackPower;
-            TotalEnemy_DefensePower = g.Simulation_Enemy_Defense;
-            TotalEnemy_DefenseConstant = g.Simulation_Enemy_Defense_Constant;
-        }
         enemyInitOK = true;
     }
 
@@ -729,7 +753,7 @@ public class BattleScene : BaseScene
         // Player, Enemy Image 호출
 
         UI_BattleScene.GetImage((int)UI_BattleScene.Images.PlayerImage).sprite = PlayerObject.GetComponent<Image>().sprite;
-        UI_BattleScene.GetImage((int)UI_BattleScene.Images.EnemyImage).sprite = enemy.GetComponent<Image>().sprite;
+        UI_BattleScene.GetImage((int)UI_BattleScene.Images.EnemyImage).sprite = EnemyObject.GetComponent<Image>().sprite;
 
         // 스킬 피격이펙트 꺼두기
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillHitPanel).SetActive(false);

@@ -151,7 +151,7 @@ public static class Extension
 
 }
 
-// Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯
+// Extension 용도의 g , 주로 게임내내 들고 있는 파라미터 저장 용도로 사용할듯 -> 세이브 용으로 쓸듯?
 public static partial class g
 {
     public static int Player_Level;                                     // 플레이어 레벨									
@@ -174,6 +174,8 @@ public static partial class g
     public static int[] NextRealmLevel_RequiredFragmentEnlightenment;   // 다음경지까지 필요한 깨달음의 단편
     public static int CurrnetFragmentEnlightenment;                     // 깨달음의 단편 보유량
 
+
+
     public static int TrainingDayLeft;                                  // 남은 수련기간
     public static int[] InnerPower_LevelEXP_Required;                   // 내공 경험치 레벨별 필요량
     public static int[] ExternalPower_LevelEXP_Required;                // 내공 경험치 레벨별 필요량
@@ -195,6 +197,167 @@ public static partial class g
 
 
 
+    // 경지 보너스 Dic
+    public static readonly Dictionary<int, float> HpRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 5f },
+        { 2, 10f },
+        { 3, 20f },
+        { 4, 30f },
+        { 5, 45f },
+        { 6, 60f },
+        { 7, 80f },
+        { 8, 100f }
+    };
+
+    public static readonly Dictionary<int, float> StaminaRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 3f },
+        { 2, 6f },
+        { 3, 10f },
+        { 4, 15f },
+        { 5, 20f },
+        { 6, 30f },
+        { 7, 45f },
+        { 8, 60f }
+    };
+
+    public static readonly Dictionary<int, float> AttackPowerRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 2f },
+        { 2, 5f },
+        { 3, 10f },
+        { 4, 15f },
+        { 5, 20f },
+        { 6, 30f },
+        { 7, 40f },
+        { 8, 55f }
+    };
+
+    public static readonly Dictionary<int, float> DefensePowerRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 2f },
+        { 2, 5f },
+        { 3, 10f },
+        { 4, 15f },
+        { 5, 20f },
+        { 6, 30f },
+        { 7, 40f },
+        { 8, 55f }
+    };
+
+    public static readonly Dictionary<int, float> CriticalRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 1f },
+        { 2, 2f },
+        { 3, 3f },
+        { 4, 4f },
+        { 5, 5f },
+        { 6, 6f },
+        { 7, 7f },
+        { 8, 8f }
+    };
+
+    public static readonly Dictionary<int, float> CriticalDamageRateRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 5f },
+        { 2, 10f },
+        { 3, 15f },
+        { 4, 20f },
+        { 5, 25f },
+        { 6, 30f },
+        { 7, 35f },
+        { 8, 40f }
+    };
+
+    public static readonly Dictionary<int, float> HitRateRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 2f },
+        { 2, 4f },
+        { 3, 6f },
+        { 4, 8f },
+        { 5, 10f },
+        { 6, 12f },
+        { 7, 14f },
+        { 8, 16f }
+    };
+
+    public static readonly Dictionary<int, float> SpeedRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 1f },
+        { 2, 2f },
+        { 3, 3f },
+        { 4, 4f },
+        { 5, 5f },
+        { 6, 6f },
+        { 7, 7f },
+        { 8, 8f }
+    };
+
+    public static readonly Dictionary<int, float> StrengthRealmBonusDic = new()
+    {
+        { 0, 0f },
+        { 1, 2f },
+        { 2, 4f },
+        { 3, 6f },
+        { 4, 8f },
+        { 5, 10f },
+        { 6, 12f },
+        { 7, 14f },
+        { 8, 16f }
+    };
+
+    public static readonly Dictionary<int, int> StaminaRecoveryCountRealmBonusDic = new()
+    {
+        { 0, 0 },
+        { 1, 0 },
+        { 2, 1 },
+        { 3, 1 },
+        { 4, 2 },
+        { 5, 2 },
+        { 6, 3 },
+        { 7, 3 },
+        { 8, 4 }
+    };
+
+    public static readonly Dictionary<int, int> SkillRerollCountRealmBonusDic = new()
+    {
+        { 0, 0 },
+        { 1, 0 },
+        { 2, 1 },
+        { 3, 1 },
+        { 4, 2 },
+        { 5, 2 },
+        { 6, 3 },
+        { 7, 3 },
+        { 8, 4 }
+    };
+
+    // 총 공력에 따른 경지 결정용 Dic
+    public static readonly Dictionary<int, RealmTypes> RealmByPowerDic = new()
+    {
+        { 0, RealmTypes.None },                 // 양민
+        { 2, RealmTypes.Third_rateExpert },     // 삼류
+        { 5, RealmTypes.Second_rateExpert },    // 이류
+        { 10, RealmTypes.First_rateExpert },    // 일류
+        { 15, RealmTypes.PeakEntrance },        // 절정 초입
+        { 20, RealmTypes.PeakMastery },         // 절정 완숙
+        { 25, RealmTypes.PeakExtreme },         // 절정 극의
+        { 30, RealmTypes.GrandEntrance },       // 초절정 초입
+        { 35, RealmTypes.GrandMastery },        // 초절정 완숙
+        { 40, RealmTypes.GrandExtreme },        // 초절정 극의
+        { 45, RealmTypes.HwaState },            // 화경
+        { 50, RealmTypes.HyeonState },          // 현경
+        { 55, RealmTypes.SaengSaState }         // 생사경
+    };
 
     // 초기 저장?
     public static void SaveInit()
@@ -217,7 +380,7 @@ public static partial class g
         //임시로 처리
         g.InnerPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
         g.ExternalPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
-        g.NextRealmLevel_RequiredPower = new int[] { 5, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+        g.NextRealmLevel_RequiredPower = new int[] { 2, 5, 10, 15, 20, 25, 30, 35, 40, 45 };
         g.NextRealmLevel_RequiredFragmentEnlightenment = new int[] { 15, 120, 500, 4000 };
         g.InnerPower_Level = 1;
         g.ExternalPower_Level = 1;
@@ -229,17 +392,25 @@ public static partial class g
         g.CurrnetFragmentEnlightenment = 3;
         g.RealmNameDict = new()
         {
+            { RealmTypes.None, "양민" },
             { RealmTypes.Third_rateExpert, "삼류" },
             { RealmTypes.Second_rateExpert, "이류" },
             { RealmTypes.First_rateExpert, "일류" },
-            { RealmTypes.PeakEntrance, "절정초입" },
-            { RealmTypes.PeakMastery, "절정극의" }
+            { RealmTypes.PeakEntrance, "절정 초입" },
+            { RealmTypes.PeakMastery, "절정 완숙" },
+            { RealmTypes.PeakExtreme, "절정 극의" },
+            { RealmTypes.GrandEntrance, "초절정 초입" },
+            { RealmTypes.GrandMastery, "초절정 완숙" },
+            { RealmTypes.GrandExtreme, "초절정 극의" },
+            { RealmTypes.HwaState, "화경" },
+            { RealmTypes.HyeonState, "현경" },
+            { RealmTypes.SaengSaState, "생사경" },
         };
-        g.TrainingDayLeft = 40;
-        g.InnerPower_NormalTrain_GetEXP = new int[] { 5, 7 };
-        g.InnerPower_RiskTrain_GetEXP = new int[] { 0, 10 };
-        g.ExternalPower_NormalTrain_GetEXP = new int[] { 5, 7 };
-        g.ExternalPower_RiskTrain_GetEXP = new int[] { 0, 10 };
+        g.TrainingDayLeft = 30;
+        g.InnerPower_NormalTrain_GetEXP = new int[] { 10, 10 };
+        g.InnerPower_RiskTrain_GetEXP = new int[] { 0, 20 };
+        g.ExternalPower_NormalTrain_GetEXP = new int[] { 10, 10 };
+        g.ExternalPower_RiskTrain_GetEXP = new int[] { 0, 20 };
 
         PlayerPrefs.Save();     // 윈도우나 기기에 직접저장
     }
