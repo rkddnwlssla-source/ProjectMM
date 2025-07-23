@@ -12,44 +12,45 @@ public class UI_BattleScene : UI_Scene
         EnemyPanel,                         //  Enemy 관련 전체 Panel
         PlayerInfoPanel,                    //  player 정보(레벨), 클릭시 상세정보 나오게              
         EnemyInfoPanel,                     //  적 정보(레벨), 클릭시 상세정보 나오게
-        //PlayerBuffPanel,                  //  player 버프및 디버프 확인 가능한, 클릭시 상세 정보 표기
-        //EnemyBuffPanel,                   //  적 버프및 디버프 확인 가능한, 클릭시 상세 정보 표기
         PlayerStatusPanel,                  //  player 체력 기력 내공 표시              
         EnemyStatusPanel,                   //  적 체력 표시, 추후 다른거 추가 가능하게...?
-        //PlayerDamagedImagePanel,          //  Player 피격시 발생되는 Image 표기용
-        //EnemyDamagedImagePanel,           //  적 피격시 발생되는 Image 표기용
+        PlayerSkillHitPanel,                //  player Skill 피격시
+        EnemySkillHitPanel,                 //  Enemy Skill 피격시
+        BattleTextScrollView,               //  TextBox ScrollRect
+
         PlayerSkillPanel1,                  //  player 스킬 (공격)
         PlayerSkillPanel2,                  //  player 스킬 (방어)
         PlayerSkillPanel3,                  //  player 스킬 
         PlayerSkillPanel4,                  //  player 스킬 
         PlayerSkillPanel5,                  //  player 스킬 
-        PlayerTurnEndPanel,                 //  player 턴종료 
-        PlayerTurnEndButtonPanel,           //  player 턴종료 버튼, 버튼 이벤트 바인드가 안되서 오브젝트로 일단해둠,,, 
-        PlayerSkillHitPanel,                //  player Skill 피격시
-        EnemySkillHitPanel ,                //  Enemy Skill 피격시
-        BattleTextScrollView                //  TextBox ScrollRect
+        PlayerSkillPanel6,                  //  player 스킬 
+        PlayerSkillPanel7,                  //  player 스킬 
+        //PlayerBuffPanel,                  //  player 버프및 디버프 확인 가능한, 클릭시 상세 정보 표기
+        //EnemyBuffPanel,                   //  적 버프및 디버프 확인 가능한, 클릭시 상세 정보 표기
+        //PlayerDamagedImagePanel,          //  Player 피격시 발생되는 Image 표기용
+        //EnemyDamagedImagePanel,           //  적 피격시 발생되는 Image 표기용
 
-    }                                       
-                                            
-    public enum Images                      
-    {                                       
-        PlayerImage,                        
-        EnemyImage,                         
+    }
+
+    public enum Images
+    {
+        PlayerImage,
+        EnemyImage,
         //PlayerDamagedImage,               //  플레이어 피격시 발생 이미지(애니메이션이라 panel로 처리해야될수도?)
         //EnemyDamagedImage,                  
-    }                                       
-                                            
-    public enum Texts                       
-    {                                       
+    }
+
+    public enum Texts
+    {
         BattleText,                         //  Battle 중 발생되는 정보 Text 
         PlayerInfoText,                     //  Player 이름, 레벨
         EnemyInfoText,                      //  적 이름, 레벨
+        PlayerHpText,                       //  플레이어 체력 숫자 표기
+        PlayerStaminaText,                   //  플레이어 기력 숫자 표기
+        EnemyHpText,                        //  적 체력 숫자 표기
+        EnemyStaminaText,                    //  적 기력 숫자 표기
         //PlayerDamagedText,                //  Damage 발생 Text , Player가 피격시 발생
         //EnemyDamagedText,                 //  Damage 발생 Text , enemy가 피격시 발생
-        PlayerHpText,                       //  플레이어 체력 숫자 표기
-        EnemyHpText,                        //  적 체력 숫자 표기
-        //PlayerInnerPowerText,               //  플레이어 내공 숫자 표기
-        PlayerStaminaText,                  //  플레이어 기력 숫자 표기
 
     }
 
@@ -61,7 +62,7 @@ public class UI_BattleScene : UI_Scene
         //PlayerInnerPowerSlider,
         //PlayerStaminaSlider,                     
     }
- 
+
     public enum Buttons
     {
         //PlayerSkillDefenseButton,           //  player 스킬 방어 

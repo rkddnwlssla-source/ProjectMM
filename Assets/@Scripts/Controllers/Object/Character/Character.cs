@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using static Define;
 
 
@@ -25,6 +26,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
 
 
     [SerializeField] private string objectName;              //게임내에서 표시될 이름
+    [SerializeField] private Sprite sprite;                  //캐릭터 초상화
 
 
     // === 무공 레벨 관련 ===
@@ -78,6 +80,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
 
 
     public string ObjectName { get => objectName; set => objectName = value; }
+    public Sprite Sprite { get => sprite; set => sprite = value; }
 
 
     // === 무공 레벨 관련 ===
@@ -94,11 +97,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
         set => innerPower_Level = (value < 0) ? 0 : value;
     }
 
-    public int TotalPower_Level   // 공력 (총합)
-    {
-        get => totalPower_Level;
-        set => totalPower_Level = (value < 0) ? 0 : value;
-    }
+    public int TotalPower_Level => GetTotalPower();
 
     public RealmTypes Realm   // 경지
     {
@@ -252,11 +251,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
         get => defenseConstant;
         set => defenseConstant = (value < 0) ? 0 : value;
     }
-    //public float DefenseRate   // 방어율
-    //{
-    //    get => defenseRate;
-    //    set => defenseRate = (value < 0) ? 0 : value;
-    //}
+
     public float DefenseRate => GetDefenseRate();   //계산값이라 프로퍼티 setter 안쓰는게 나을듯
 
     //경지 보너스
@@ -339,11 +334,11 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     public virtual void CloneFrom(Character source)
     {
         ObjectName = source.ObjectName;
+        Sprite = source.Sprite;
 
         //캐릭터 레벨
         ExternalPower_Level = source.ExternalPower_Level;
         InnerPower_Level = source.InnerPower_Level;
-        TotalPower_Level = source.TotalPower_Level;
         Realm = source.Realm;
 
         //성장 스텟
@@ -356,7 +351,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
         HitRate = source.HitRate;
         Speed = source.Speed;
         Strength = source.Strength;
-        StaminaRecoveryCount= source.StaminaRecoveryCount;
+        StaminaRecoveryCount = source.StaminaRecoveryCount;
         SkillRerollCount = source.SkillRerollCount;
 
         Hp_growthvalue = source.Hp_growthvalue;
@@ -444,6 +439,10 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     {
         return Mathf.RoundToInt(skillRerollCount) + skillRerollCount_bonus_realm;
     }
+    public int GetTotalPower()
+    {
+        return innerPower_Level + externalPower_Level;
+    }
 
     public float GetDefenseRate()
     {
@@ -471,7 +470,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     public void SetRealmByTotalPower()
     {
         int power = TotalPower_Level;
-        RealmTypes newRealm = RealmTypes.Third_rateExpert;
+        RealmTypes newRealm = RealmTypes.None;
 
         foreach (var kvp in g.RealmByPowerDic.OrderBy(k => k.Key))
         {

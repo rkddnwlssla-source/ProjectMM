@@ -363,7 +363,7 @@ public static partial class g
     public static void SaveInit()
     {
 
-        PlayerPrefs.SetInt("Save_Player_Level", 1);
+        PlayerPrefs.SetInt("Save_Player_Level", 0);
         PlayerPrefs.SetInt("Save_AbilityPoint_Total", 0);   // 초기 1렙 제외
         PlayerPrefs.SetInt("Save_AbilityPoint_Use", 0);
         PlayerPrefs.SetInt("Save_AbilityPoint_Remain", 0);
@@ -371,10 +371,10 @@ public static partial class g
         PlayerPrefs.SetInt("Save_AbilityPoint_AttackMultiplier_Level", 0);
         PlayerPrefs.SetInt("Save_AbilityPoint_ExternalPower_Level", 0);
         PlayerPrefs.SetInt("Save_AbilityPoint_InnerPower_Level", 0);
-        PlayerPrefs.SetInt("Save_AttackConstant_Level", 1);
-        PlayerPrefs.SetInt("Save_AttackMultiplier_Level", 1);
-        PlayerPrefs.SetInt("Save_ExternalPower_Level", 1);
-        PlayerPrefs.SetInt("Save_InnerPower_Level", 1);
+        PlayerPrefs.SetInt("Save_AttackConstant_Level", 0);
+        PlayerPrefs.SetInt("Save_AttackMultiplier_Level", 0);
+        PlayerPrefs.SetInt("Save_ExternalPower_Level", 0);
+        PlayerPrefs.SetInt("Save_InnerPower_Level", 0);
         //PlayerPrefs.SetInt("Save_ClearTutorial", Convert.ToInt32(0));
 
         //임시로 처리
@@ -382,12 +382,13 @@ public static partial class g
         g.ExternalPower_LevelEXP_Required = new int[] { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
         g.NextRealmLevel_RequiredPower = new int[] { 2, 5, 10, 15, 20, 25, 30, 35, 40, 45 };
         g.NextRealmLevel_RequiredFragmentEnlightenment = new int[] { 15, 120, 500, 4000 };
-        g.InnerPower_Level = 1;
-        g.ExternalPower_Level = 1;
-        g.AttackConstant_Level = 1;
-        g.AttackMultiplier_Level = 1;
-        g.CurrentInnerPower_LevelEXP = 5;
-        g.CurrentExternalPower_LevelEXP = 5;
+
+        g.InnerPower_Level = 0;
+        g.ExternalPower_Level = 0;
+        g.AttackConstant_Level = 0;
+        g.AttackMultiplier_Level = 0;
+        g.CurrentInnerPower_LevelEXP = 0;
+        g.CurrentExternalPower_LevelEXP = 0;
         g.PlayerRealm = RealmTypes.Third_rateExpert;
         g.CurrnetFragmentEnlightenment = 3;
         g.RealmNameDict = new()

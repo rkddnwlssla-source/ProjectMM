@@ -72,7 +72,6 @@ public class UI_TitleScene : UI_Scene
         EnemyLevelText2,
         EnemyLevelText3,
         EnemyLevelText4,
-        EnemyLevelText5,
     }
     enum InputFields
     {

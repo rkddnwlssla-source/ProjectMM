@@ -206,8 +206,9 @@ public class BattleScene : BaseScene
     void UIUpdate()
     {
         UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerHpText).text = TotalPlayer_Hp.ToString("F0");
-        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyHpText).text = TotalEnemy_Hp.ToString("F0");
         UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerStaminaText).text = TotalPlayer_Stamina.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyHpText).text = TotalEnemy_Hp.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyStaminaText).text = TotalEnemy_Stamina.ToString("F0");
     }
     void BattleStateInit()  //Battle 상태 초기 Init
     {
@@ -752,8 +753,8 @@ public class BattleScene : BaseScene
 
         // Player, Enemy Image 호출
 
-        UI_BattleScene.GetImage((int)UI_BattleScene.Images.PlayerImage).sprite = PlayerObject.GetComponent<Image>().sprite;
-        UI_BattleScene.GetImage((int)UI_BattleScene.Images.EnemyImage).sprite = EnemyObject.GetComponent<Image>().sprite;
+        UI_BattleScene.GetImage((int)UI_BattleScene.Images.PlayerImage).sprite = PlayerObject.Sprite;
+        UI_BattleScene.GetImage((int)UI_BattleScene.Images.EnemyImage).sprite = EnemyObject.Sprite;
 
         // 스킬 피격이펙트 꺼두기
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillHitPanel).SetActive(false);

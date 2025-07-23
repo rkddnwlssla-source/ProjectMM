@@ -425,15 +425,11 @@ public class MainScene : BaseScene
                 yield break;
             }
 
-            // Fade Out
-            StartCoroutine(image.FadeOutImage(0.5f));
-
             // 위치 조정
-            StartCoroutine(storyPanel.MoveRect(0, 400, 1f));
+            StartCoroutine(storyPanel.MoveRect(0, 300, 0.5f));
 
             yield return new WaitForSeconds(0.5f);
 
-            StartCoroutine(image.FadeInImage(0.5f));
 
         }
         yield break;
@@ -863,7 +859,7 @@ public class MainScene : BaseScene
             else if (i == 2) //
                              // 2, 내공 수련창 오픈
             {
-
+                StartCoroutine(AcitvePointUISet());
                 StartCoroutine(MainNaviClick(MainNaviPanelName.Training));
                 StartCoroutine(PopUp_Training_HeaderClick(PopUp_Training_HeaderPanelName.PlayerPowerTraining)); // 공력수련 오픈
                 StartCoroutine(PlayerPowerTrainingInnerPowerPanelSet());    // 내공수련창
@@ -944,8 +940,8 @@ public class MainScene : BaseScene
             else if (i == 5) // 5, 행동력 강조 
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
-                AcitvePointUISet();
                 g.CurrentActivePoint -= 1;     //행동력 1감소
+                StartCoroutine(AcitvePointUISet());
 
                 // 기본 사이즈 & 위치 초기화
                 highlight1.SetActive(false);
@@ -1003,8 +999,8 @@ public class MainScene : BaseScene
             {
                 UI_MainScene.GetObject((int)UI_MainScene.GameObjects.TutorialPanel).SetActive(true);
 
-                AcitvePointUISet();
                 g.CurrentActivePoint -= 1;     //행동력 1감소
+                StartCoroutine(AcitvePointUISet());
 
 
                 StartCoroutine(PlayerPowerTrainingExternalPowerNormalClick(10));   // 1레벨 업
@@ -2748,9 +2744,9 @@ public class MainScene : BaseScene
         }
         g.CurrentInnerPower_LevelEXP += randomExp;
         g.TotalInnerPower_LevelEXP += randomExp;
-        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level - 1])
+        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level])
         {
-            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level - 1];
+            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level];
             PlayerObject.InnerPower_Level++;
         }
         // 수련날짜 차감
@@ -2770,9 +2766,9 @@ public class MainScene : BaseScene
         int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
         g.CurrentInnerPower_LevelEXP += randomExp;
         g.TotalInnerPower_LevelEXP += randomExp;
-        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level - 1])
+        if (g.CurrentInnerPower_LevelEXP >= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level])
         {
-            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level - 1];
+            g.CurrentInnerPower_LevelEXP -= g.InnerPower_LevelEXP_Required[PlayerObject.InnerPower_Level];
             PlayerObject.InnerPower_Level++;
         }
         // 수련날짜 차감
@@ -2796,9 +2792,9 @@ public class MainScene : BaseScene
         }
         g.CurrentExternalPower_LevelEXP += randomExp;
         g.TotalExternalPower_LevelEXP += randomExp;
-        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level - 1])
+        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level])
         {
-            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level - 1];
+            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level];
             PlayerObject.ExternalPower_Level++;
         }
         // 수련날짜 차감
@@ -2818,9 +2814,9 @@ public class MainScene : BaseScene
         int randomExp = Random.Range(min, max + 1);// Random.Range 정수형은 max 미포함
         g.CurrentExternalPower_LevelEXP += randomExp;
         g.TotalExternalPower_LevelEXP += randomExp;
-        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level - 1])
+        if (g.CurrentExternalPower_LevelEXP >= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level])
         {
-            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level - 1];
+            g.CurrentExternalPower_LevelEXP -= g.ExternalPower_LevelEXP_Required[PlayerObject.ExternalPower_Level];
             PlayerObject.ExternalPower_Level++;
         }
         // 수련날짜 차감
@@ -3106,7 +3102,7 @@ public class MainScene : BaseScene
 
     void ParamSet()
     {
-        // 사용할 Parameter 값 저장
+        // 코드내부 사용할 Parameter 초기값 저장
         StoryDelayTime = 0.1f;
         isAlwaysClickOn = false;
         g.CurrentActivePoint = 4;

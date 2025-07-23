@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5ccb5ef8047ca2943a9f182c671ec81b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2a4e7cc2d0cecc94c8e7a81cffa6e4d4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -88,7 +88,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac2f8b7c795361243b7fea9757de262c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectName: "\uB0AD\uB9CC\uAC80\uAC1D"
+  objectName: "\uD654\uB9B0"
+  sprite: {fileID: 21300000, guid: 2a4e7cc2d0cecc94c8e7a81cffa6e4d4, type: 3}
   externalPower_Level: 0
   innerPower_Level: 0
   totalPower_Level: 0
