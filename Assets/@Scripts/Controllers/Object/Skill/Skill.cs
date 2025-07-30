@@ -6,42 +6,45 @@ using static Define;
 
 public class Skill : BaseObject
 {
-    //public float Speed { get; protected set; } = 1.0f;
+    public string SkillName;                         // 스킬명
+    public string Description;                       // 스킬설명
+    public EElement Element { get; set; } = EElement.None;                 // 스킬속성
+    public ELineage Lineage { get; set; } = ELineage.None;                // 스킬계열
+    public ECategory Category { get; set; } = ECategory.None;             // 무공분류
     public ESkillType SkillType { get; protected set; } = ESkillType.None;
 
-    //protected ECharacterState _characterState = ECharacterState.None;
+    public ESkillType ESkillType { get; set; } = ESkillType.None;           // 기술타입
+    public ETurnCostType TurnCostType { get; set; } = ETurnCostType.Turn; // 턴소모타입 (기본값 Turn)
+    public ESkillTarget SkillTarget { get; set; } = ESkillTarget.Self;    // 스킬 대상   (기본값 Self)
+    public ESkillGrade SkillGrade { get; set; } = ESkillGrade.Low;        // 등급       (기본값 Low)
+    public EDefenseIgnore IgnoreDefense { get; set; } = EDefenseIgnore.IgnoreNo; // 방어무시
+    public EClan Clan { get; set; } = EClan.None;                         // 문파
 
-    //public virtual ECharacterState CharacterState
-    //{
-    //    get { return _characterState; }
-    //    set
-    //    {
-    //        if (_characterState != value)
-    //        {
-    //            _characterState = value;
-    //        }
-    //    }
-    //}
+    public int EnergyCost { get; set; }
+    public int Level { get; set; }
+    public int HitCount { get; set; }
 
-    //스킬 사용시 필요 재화 Type 설정, 여러개 사용할수도 있게
-    public enum RequiredResources
-    {
-        None = 0,
-        Hp,
-        Stamina,
-        //InnerPower,   내공 안씀
-    }
-    public string Name;                                 // 스킬이름
-    public float Level;                                 // 스킬레벨
-    //public float AttackPower;                         // 공격력
-    public float PowerIncrease;                         // 공격력 증가량
-    public float AttackMultiplier;                      // 공격계수
-    public float AttackConstant;                        // 공격상수
-    public float[] RequiredResourcesAmount;             // 필요재화량, 종류는 따로설정필요
-    public RequiredResources[] RequiredParameter;       // 필요한 재화 파라미터 종류
-    public float AttackCount;                           // 스킬 공격 횟수
-    public int Skill_ID;                                // 스킬 ID, 분류용
-    public int SkillGrade;                              // 스킬 등급
+    public float ExternalPowerWeight { get; set; }
+    public float InternalPowerWeight { get; set; }
+    public float Speed { get; set; }
+    public float Range { get; set; }
+
+    public int DefenseValue { get; set; }
+
+    public string ManualName { get; set; }            // 무공서명
+    public string Script { get; set; }                // 스크립트
+
+    public float DamageMultiplier1 { get; set; }
+    public float DamageMultiplier2 { get; set; }
+    public float DamageMultiplier3 { get; set; }
+    public float DamageMultiplier4 { get; set; }
+    public float DamageMultiplier5 { get; set; }
+
+    public int AttackConstant1 { get; set; }
+    public int AttackConstant2 { get; set; }
+    public int AttackConstant3 { get; set; }
+    public int AttackConstant4 { get; set; }
+    public int AttackConstant5 { get; set; }
 
 
 
@@ -52,7 +55,6 @@ public class Skill : BaseObject
             return false;
 
         ObjectType = EObjectType.Skill;
-        //CreatureState = ECreatureState.Idle;
         return true;
     }
 

@@ -15,8 +15,8 @@ public class BattleScene : BaseScene
     private bool enemyInitOK;                                // enemy 로드 완료
     private bool AllInitOK;                                  // 전체 Init 완료
     private bool isBattleCoroutineRunning;                   // 루틴돌고있는지, 반복실행방지
-    private bool isEnemyTurnRunning;                         // 적행동중, 반복실행방지용
-    private int BattleStateMainNum;                          // Battle 상태 MainNum -> BattleSceneState 대응
+    private bool isEnemyTurnStateRunning;                         // 적행동중, 반복실행방지용
+    private int BattleStateMainNum;                          // Battle 상태 MainNum -> BattleState 대응
     private int BattleSelectNum;                             // Battle TurnNum : Player =1 , Enemy =2 
     private int PlayerAttackTimes;                           // 턴마다 플레이어가 공격가능한 횟수
     private int EnemyAttackTimes;                            // 턴마다 적이 공격가능한 횟수
@@ -30,14 +30,14 @@ public class BattleScene : BaseScene
     Skill ClickSkill;                                        // 현재 클릭한 스킬
     string ClickSkillName;                                   // 현재 클릭한 스킬번호(순서)
     GameObject ClickSkillObject;                             // 현재 클릭한 스킬번호(순서)
-    Skill SkillAttack;                                       // Skill Attack
-    Skill SkillDefense;                                      // Skill 
-    Skill Skill_A;                                           // Skill 
-    Skill Skill_B;                                           // Skill 
-    Skill Skill_C;                                           // Skill 
-    Skill Skill_D;                                           // Skill 
-    Skill Skill_E;                                           // Skill 
-    Skill Skill_Combo;                                       // Skill 
+
+    Skill Skill_1;                                           // Skill 스킬 1~7 1:공격 2:방어 3~7 덱에서 가져옴
+    Skill Skill_2;                                           // Skill 
+    Skill Skill_3;                                           // Skill 
+    Skill Skill_4;                                           // Skill 
+    Skill Skill_5;                                           // Skill 
+    Skill Skill_6;                                           // Skill 
+    Skill Skill_7;                                           // Skill 
 
     //Audio 차후 SoundManager로 사용
 
@@ -136,22 +136,17 @@ public class BattleScene : BaseScene
     List<Skill> EnemySkillList = new List<Skill>();
     List<GameObject> EnemySkillObjectList = new List<GameObject>();
 
-    enum BattleSceneState // BattleScene 현재 진행 상태
+    enum BattleState // BattleScene 현재 진행 상태
     {
-        Idle = 0,            // 초기 상태
-        BattleStart = 1,     // 초기화 다 되면 시작
-        SelectTurn = 10,     // 턴 설정단계... 필드 효과? 이런거 설정할수도  BattleStart - Select - Player - Enemy - Select에서 상태보고 Player나 Enemy Turn 설정 반복
-        PlayerTurn = 20,     // 플레이어턴
-        EnemyTurn = 40,      // 상대턴
-        BattleEnd = 100,     // 종료 이후 스토리씬 돌아가게
+        Idle = 0,                 // 초기 상태
+        BattleStartState = 1,     // 초기화 다 되면 시작
+        SelectState = 10,         // 턴 초기화 단계
+        SkillSelectState = 20,    // 스킬 시용단계
+        PlayerTurnState = 30,     // 플레이어 행동단계
+        EnemyTurnState = 40,      // 적 행동 단계
+        BattleEndState = 100,     // 종료 이후 스토리씬 돌아가게
     }
-    enum BattleTurnNum// Battle Turn 정하는 용도
-    {
-        Idle = 0,              // 초기 상태
-        PlayerTurnNum = 1,     // 플레이어턴
-        EnemyTurnNum = 2,      // 상대턴
-        Select = 3,            // Select 단계, 플레이어 혹은 적의 선턴 고려
-    }
+
     public override bool Init()
     {
         if (base.Init() == false)
@@ -185,7 +180,7 @@ public class BattleScene : BaseScene
             if (!isBattleCoroutineRunning)
             {
                 isBattleCoroutineRunning = true;
-                StartCoroutine(BattleStart());
+                StartCoroutine(BattleStartState());
             }
             UIUpdate();
         }
@@ -216,8 +211,7 @@ public class BattleScene : BaseScene
         {
             UI_BattleScene = GameObject.Find("@UI_BattleScene").GetComponent<UI_BattleScene>();
         }
-        BattleStateMainNum = (int)BattleSceneState.BattleStart;
-        BattleSelectNum = (int)BattleTurnNum.Idle;
+        BattleStateMainNum = (int)BattleState.BattleStartState;
         BattleText = "";
 
     }
@@ -331,127 +325,100 @@ public class BattleScene : BaseScene
     }
 
     // turn 계속 반복
-    IEnumerator BattleStart()
+    IEnumerator BattleStartState()
     {
         switch (BattleStateMainNum)
         {
-            case (int)BattleSceneState.BattleStart:
+            case (int)BattleState.BattleStartState:
                 {
-                    BattleStateMainNum = (int)BattleSceneState.SelectTurn;
+                    BattleStateMainNum = (int)BattleState.SelectState;
                 }
                 break;
-            case (int)BattleSceneState.SelectTurn:
+            case (int)BattleState.SelectState:
                 {
-                    yield return new WaitForSeconds(0.3f);
-
+                    //초기화 단계
                     if (TotalPlayer_Hp <= 0)
                     {
+                        BattleStateMainNum = (int)BattleState.BattleEndState;
                         break;
                     }
                     if (TotalEnemy_Hp <= 0)
                     {
+                        BattleStateMainNum = (int)BattleState.BattleEndState;
                         break;
                     }
 
-                    // 전투시작시 처음만 진입
-                    if (BattleSelectNum == (int)BattleTurnNum.Idle)
-                    {
-                        //전투 시작시 Player 선턴, player나 enemy가 반드시 선턴잡는 그런거? 생각?
-                        BattleSelectNum = (int)BattleTurnNum.PlayerTurnNum;
-                        PlayerAttackTimes = 1;
-                        EnemyAttackTimes = 1;
-                    }
 
-                    //누구 턴이던 끝나고 Select 진입
-                    if (BattleSelectNum == (int)BattleTurnNum.Select)
-                    {
-                        if (PlayerAttackTimes >= 1)
-                        {
-                            BattleSelectNum = (int)BattleTurnNum.PlayerTurnNum;
-                        }
-                        else if (EnemyAttackTimes >= 1)
-                        {
-                            BattleSelectNum = (int)BattleTurnNum.EnemyTurnNum;
-                        }
-                        else
-                        {
-                            //양쪽 모두 공격 횟수 없으면, 공격횟수 초기화
-                            BattleSelectNum = (int)BattleTurnNum.Select;
-                            PlayerAttackTimes = 1;
-                            EnemyAttackTimes = 1;
-                        }
-                    }
-
-                    if (BattleSelectNum == (int)BattleTurnNum.PlayerTurnNum)
-                    {
-                        BattleStateMainNum = (int)BattleSceneState.PlayerTurn;
-
-                        // 플레이어 기력 회복
-                        TotalPlayer_Stamina += 0;
-                        if (TotalPlayer_Stamina > PlayerObject.Stamina)
-                        {
-                            TotalPlayer_Stamina = PlayerObject.Stamina;
-                        }
-                        string tempString = "[플레이어 턴]";
-                        BattleText = $"\r\n<color=pink>{tempString}</color>\r\n";
-                        StartCoroutine(BattleTextUpdate());
-                    }
-
-                    if (BattleSelectNum == (int)BattleTurnNum.EnemyTurnNum)
-                    {
-                        BattleStateMainNum = (int)BattleSceneState.EnemyTurn;
-                        string tempString = "[적 턴]";
-                        BattleText = $"\r\n<color=magenta>{tempString}</color>\r\n";
-                        StartCoroutine(BattleTextUpdate());
-                    }
-                    yield return new WaitForSeconds(0.3f);
-
+                    PlayerAttackTimes = 1;
+                    EnemyAttackTimes = 1;
+                    BattleStateMainNum = (int)BattleState.SkillSelectState;
                 }
                 break;
-            case (int)BattleSceneState.PlayerTurn:
+            case (int)BattleState.SkillSelectState:
                 {
-                    //Player Turn Text 생성
+                    // 스킬 사용 단계
+
+                    // 턴소모 스킬 입력 대기
 
 
-                    // 상태이상? 확인
+                    //if (BattleSelectNum == (int)BattleTurnNum.PlayerTurnStateNum)
+                    //{
+                    //    BattleStateMainNum = (int)BattleState.PlayerTurnState;
 
+                    //    // 플레이어 기력 회복
+                    //    TotalPlayer_Stamina += 0;
+                    //    if (TotalPlayer_Stamina > PlayerObject.Stamina)
+                    //    {
+                    //        TotalPlayer_Stamina = PlayerObject.Stamina;
+                    //    }
+                    //    string tempString = "[플레이어 턴]";
+                    //    BattleText = $"\r\n<color=pink>{tempString}</color>\r\n";
+                    //    StartCoroutine(BattleTextUpdate());
+                    //}
 
-
-                    // Player 행동은 수동으로... Skill 클릭대기?
+                    //if (BattleSelectNum == (int)BattleTurnNum.EnemyTurnStateNum)
+                    //{
+                    //    BattleStateMainNum = (int)BattleState.EnemyTurnState;
+                    //    string tempString = "[적 턴]";
+                    //    BattleText = $"\r\n<color=magenta>{tempString}</color>\r\n";
+                    //    StartCoroutine(BattleTextUpdate());
+                    //}
+                }
+                break;
+            case (int)BattleState.PlayerTurnState:
+                {
+                    //Player 공격 단계
 
 
 
                     // Player 턴 종료 
                     if (PlayerAttackTimes == 0)
                     {
-                        BattleStateMainNum = (int)BattleSceneState.SelectTurn;
+                        BattleStateMainNum = (int)BattleState.SelectState;
                     }
                 }
                 break;
-            case (int)BattleSceneState.EnemyTurn:
+            case (int)BattleState.EnemyTurnState:
                 {
-                    //Enemy Turn Text 생성
-
-
-                    // 상태이상? 확인
+                    //Enemy 공격 단계
 
 
 
                     // Enemy 행동
-                    if (!isEnemyTurnRunning)
+                    if (!isEnemyTurnStateRunning)
                     {
-                        isEnemyTurnRunning = true;
+                        isEnemyTurnStateRunning = true;
                         StartCoroutine(EnemySkillClick());
                     }
 
                     // Enemy 턴 종료 
                     if (EnemyAttackTimes == 0)
                     {
-                        BattleStateMainNum = (int)BattleSceneState.SelectTurn;
+                        BattleStateMainNum = (int)BattleState.SelectState;
                     }
                 }
                 break;
-            case (int)BattleSceneState.BattleEnd:
+            case (int)BattleState.BattleEndState:
                 break;
 
             default:
@@ -462,7 +429,7 @@ public class BattleScene : BaseScene
         yield return null;
     }
     // 턴종료 클릭시
-    IEnumerator PlayerTurnEndClick()
+    IEnumerator PlayerTurnStateEndClick()
     {
         // PlayerSkillRunning이 true면 계속 대기
         while (PlayerSkillRunning)
@@ -471,18 +438,17 @@ public class BattleScene : BaseScene
         }
 
         // PlayerSkillRunning이 false가 되면 실행
-        PlayerTurnEnd();
+        PlayerTurnStateEnd();
     }
-    void PlayerTurnEnd()
+    void PlayerTurnStateEnd()
     {
         if (PlayerAttackTimes >= 1)
         {
             PlayerAttackTimes = 0;
         }
-        BattleSelectNum = (int)BattleTurnNum.Select;
-        BattleStateMainNum = (int)BattleSceneState.SelectTurn;
+        BattleStateMainNum = (int)BattleState.SelectState;
     }
-    IEnumerator EnemyTurnEnd()
+    IEnumerator EnemyTurnStateEnd()
     {
         while (EnemySkillRunning)
         {
@@ -492,9 +458,8 @@ public class BattleScene : BaseScene
         {
             EnemyAttackTimes = 0;
         }
-        isEnemyTurnRunning = false;
-        BattleSelectNum = (int)BattleTurnNum.Select;
-        BattleStateMainNum = (int)BattleSceneState.SelectTurn;
+        isEnemyTurnStateRunning = false;
+        BattleStateMainNum = (int)BattleState.SelectState;
         yield break;
     }
 
@@ -502,7 +467,7 @@ public class BattleScene : BaseScene
     IEnumerator PlayerSkillClick()
     {
         // 턴아니면 종료
-        if (BattleStateMainNum != (int)BattleSceneState.PlayerTurn)
+        if (BattleStateMainNum != (int)BattleState.PlayerTurnState)
         {
             yield break;
         }
@@ -557,7 +522,7 @@ public class BattleScene : BaseScene
 
 
         // 턴 감소, 턴있을때만 스킬 사용됨 -> 턴관련 턴 눌러서 진행
-        if (BattleStateMainNum == (int)BattleSceneState.PlayerTurn)
+        if (BattleStateMainNum == (int)BattleState.PlayerTurnState)
         {
             if (PlayerAttackTimes >= 1)
             {
@@ -590,7 +555,7 @@ public class BattleScene : BaseScene
         // 스킬 횟수 보고 연속 사용 
         StartCoroutine(PlayerSkillRun((int)PlayerSkill_AttackCount));
 
-        StartCoroutine(PlayerTurnEndClick());
+        StartCoroutine(PlayerTurnStateEndClick());
 
         yield break;
 
@@ -621,7 +586,7 @@ public class BattleScene : BaseScene
 
                     // Damage 텍스트 PoP
                     BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 ((BattleStateMainNum == (int)BattleSceneState.PlayerTurn) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                 ((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
                  $" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
                     StartCoroutine(BattleTextUpdate());
                 }
@@ -658,7 +623,7 @@ public class BattleScene : BaseScene
 
                     // Damage 텍스트 PoP
                     BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 ((BattleStateMainNum == (int)BattleSceneState.PlayerTurn) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                 ((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
                  $" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
                     StartCoroutine(BattleTextUpdate());
 
@@ -677,7 +642,7 @@ public class BattleScene : BaseScene
             yield break;
         }
         // 적 턴일 경우 스킬
-        if (BattleStateMainNum == (int)BattleSceneState.EnemyTurn)
+        if (BattleStateMainNum == (int)BattleState.EnemyTurnState)
         {
             EnemySkillRunning = true;
             //랜덤 스킬
@@ -708,7 +673,7 @@ public class BattleScene : BaseScene
 
         StartCoroutine(EnemySkillRun((int)EnemySkill_AttackCount));
 
-        StartCoroutine(EnemyTurnEnd());
+        StartCoroutine(EnemyTurnStateEnd());
 
         yield break;
 
@@ -889,25 +854,25 @@ public class BattleScene : BaseScene
         EnemySkillList = enemySkillList;
         EnemySkillObjectList = enemySkillObjectList;
 
-        Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
-        Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-        Skill_A.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_A.Name;
+        Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
+        Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+        Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
 
-        Skill_B = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
-        Skill_B.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-        Skill_B.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_B.Name;
+        Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
+        Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+        Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
 
-        Skill_C = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
-        Skill_C.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-        Skill_C.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_C.Name;
+        Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
+        Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+        Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
 
-        Skill_D = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
-        Skill_D.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-        Skill_D.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_D.Name;
+        Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
+        Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+        Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
 
-        Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
-        Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-        Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
+        Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
+        Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+        Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
         yield break;
     }
 
@@ -975,29 +940,29 @@ public class BattleScene : BaseScene
         switch (clickSkillPanelName)
         {
             case "PlayerSkillPanel1":
-                Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].Skill_ID);
-                Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-                Skill_A.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_A.Name;
+                Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].Skill_ID);
+                Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+                Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
                 break;
             case "PlayerSkillPanel2":
-                Skill_B = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
-                Skill_B.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-                Skill_B.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_B.Name;
+                Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
+                Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+                Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
                 break;
             case "PlayerSkillPanel3":
-                Skill_C = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
-                Skill_C.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-                Skill_C.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_C.Name;
+                Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
+                Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+                Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
                 break;
             case "PlayerSkillPanel4":
-                Skill_D = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
-                Skill_D.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-                Skill_D.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_D.Name;
+                Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
+                Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+                Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
                 break;
             case "PlayerSkillPanel5":
-                Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
-                Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-                Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
+                Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
+                Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+                Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
                 break;
         }
 
@@ -1041,12 +1006,12 @@ public class BattleScene : BaseScene
 
         GameObject hitUI;
 
-        if (BattleStateMainNum == (int)BattleSceneState.PlayerTurn)
+        if (BattleStateMainNum == (int)BattleState.PlayerTurnState)
         {
             hitUI = UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.EnemySkillHitPanel);
 
         }
-        else // EnemyTurn
+        else // EnemyTurnState
         {
             hitUI = UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillHitPanel);
         }

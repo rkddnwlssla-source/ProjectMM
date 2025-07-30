@@ -65,13 +65,6 @@ public static class Define
         Skill,
         Dead
     }
-    public enum ESkillType  // 스킬타입을 뭐로 정할까...
-    {
-        None,
-        Attack,     // 단순 공격
-        Defense,    // 방어
-        Special,    // 특별한 사이클?
-    }
     public enum PlayerStatLevelType
     {
         None,
@@ -79,6 +72,110 @@ public static class Define
         InnerPower_Level,
         AttackConstant_Level,
         AttackMultiplier_Level
+    }
+
+
+    // SKill 관련
+    public enum EElement
+    {
+        None,
+        Normal,     // 일반
+        Wind,       // 풍
+        Fire,       // 화
+        Water,      // 수
+        Wood,       // 목
+        Metal,      // 금
+        Earth,      // 토
+        Ice,        // 빙
+        Dark,       // 마
+        Neutral     // 독
+    }
+    public enum ELineage
+    {
+        None,
+        Justice,    // 정파류
+        Evil,       // 사파류
+        Demonic     // 마교류
+    }
+    public enum ECategory
+    {
+        None,
+        Sword,       // 검법
+        Fist,        // 권법
+        Saber,       // 도법
+        Qinggong,    // 경공
+        Hidden,      // 암기
+        Spear,       // 창법
+        Palm,        // 장법
+        Divine,      // 신법
+        Dark,        // 음공
+        Body,        // 체법
+        Formation,   // 진법
+        Poison,      // 독공
+        Sage         // 선법
+    }
+    public enum ESkillType
+    {
+        None,
+        Attack,     // 공격
+        Defense,    // 방어
+        Buff,       // 강화
+        Debuff,     // 약화
+        Heal,       // 회복
+        Cleanse     // 해제
+    }
+    public enum ETurnCostType
+    {
+        NoTurn,     // 비턴소모
+        Turn        // 턴소모
+    }
+    public enum ESkillTarget
+    {
+        Self,    // 자신
+        Enemy,   // 적
+        Both     // 모두
+    }
+    public enum ESkillGrade
+    {
+        Low,      // 하급
+        Mid,      // 중급
+        High,     // 상급
+        Top,      // 최상급
+        Ascend    // 상승
+    }
+    public enum EDefenseIgnore
+    {
+        IgnoreNo,         // 방어비무시
+        IgnoreYes         // 방어무시
+    }
+    public enum EClan
+    {
+        None,
+        Namgoong,      // 남궁세가
+        Hwasan,        // 화산파
+        Myoyong,       // 묘용세가
+        Jegal,         // 제갈세가
+        HabukPang,     // 하북팽가
+        SacheonDang,   // 사천당가
+        Gaebang,       // 개방
+        Sorim,         // 소림
+        Jongnam,       // 종남파
+        Gonyun,        // 곤륜파
+        Gongdong,      // 공동파
+        Moodang,       // 무당파
+        Cheongseong,   // 청성파
+        Jomchang,      // 점창파
+        Hainam,        // 해남파
+        Hyuldomun,     // 혈도문
+        Baekgolae,     // 백골애
+        Baekryeon,     // 백련교
+        Heuksa,        // 흑사문
+        Eumgi,         // 음기문
+        Paewang,       // 패왕문
+        Noklim,        // 녹림도
+        Janggang,      // 장강수로채
+        Hao,           // 하오문
+        Salmoon        // 살문
     }
 
     public enum BattleLevel  // Battle에 사용될 파라미터값들  
