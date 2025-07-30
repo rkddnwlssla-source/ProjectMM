@@ -2317,7 +2317,7 @@ public class MainScene : BaseScene
         rect.pivot = new Vector2(0.5f, 0.5f);
 
         // Text 표기
-        uiSkillSlotText.text = skill.Name;
+        uiSkillSlotText.text = skill.SkillName;
 
         // 배경용 GameObject 생성
         GameObject background = new GameObject("SkillBackground");

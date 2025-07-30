@@ -114,7 +114,6 @@ public class BattleScene : BaseScene
     private float PlayerSkill_AttackConstant;                 // 공격상수
     private float PlayerSkill_Grade;                          // 공격상수
     private float[] PlayerSkill_RequiredResourcesAmount;      // 필요재화량
-    private Skill.RequiredResources[] PlayerSkillRequiredParameter;     // 필요재화 종류
     private float PlayerSkill_AttackCount;                    // 스킬 공격 횟수
     private float PlayerSkill_Damage;                         // 스킬 최종 데미지
 
@@ -485,39 +484,39 @@ public class BattleScene : BaseScene
         ClickSkillObject = go.transform.GetChild(go.transform.childCount - 1).gameObject;
         //ClickSkill = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.GetComponent<Skill>();
         PlayerSkill_Level = ClickSkill.Level;
-        PlayerSkill_PowerIncrease = ClickSkill.PowerIncrease;
-        PlayerSkill_AttackMultiplier = ClickSkill.AttackMultiplier;
-        PlayerSkill_AttackConstant = ClickSkill.AttackConstant;
-        PlayerSkill_AttackCount = ClickSkill.AttackCount;
+        //PlayerSkill_PowerIncrease = ClickSkill.PowerIncrease;
+        //PlayerSkill_AttackMultiplier = ClickSkill.AttackMultiplier;
+        //PlayerSkill_AttackConstant = ClickSkill.AttackConstant;
+        //PlayerSkill_AttackCount = ClickSkill.AttackCount;
 
-        PlayerSkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
-        PlayerSkillRequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
+        //PlayerSkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
+        //PlayerSkillRequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
 
 
-        for (int i = 0; i < ClickSkill.RequiredResourcesAmount.Length; i++)
-        {
-            PlayerSkill_RequiredResourcesAmount[i] = ClickSkill.RequiredResourcesAmount[i];
-            PlayerSkillRequiredParameter[i] = ClickSkill.RequiredParameter[i];
+        //for (int i = 0; i < ClickSkill.RequiredResourcesAmount.Length; i++)
+        //{
+        //    PlayerSkill_RequiredResourcesAmount[i] = ClickSkill.RequiredResourcesAmount[i];
+        //    PlayerSkillRequiredParameter[i] = ClickSkill.RequiredParameter[i];
 
-            // 재화 사용 비교해서 스킬 사용 가능한지 Check
-            if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
-            {
-                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
-                {
-                    if (TotalPlayer_Hp < PlayerSkill_RequiredResourcesAmount[i])
-                    {
-                        yield break;
-                    }
-                }
-                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
-                {
-                    if (TotalPlayer_Stamina < PlayerSkill_RequiredResourcesAmount[i])
-                    {
-                        yield break;
-                    }
-                }
-            }
-        }
+        //    // 재화 사용 비교해서 스킬 사용 가능한지 Check
+        //    if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
+        //    {
+        //        if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
+        //        {
+        //            if (TotalPlayer_Hp < PlayerSkill_RequiredResourcesAmount[i])
+        //            {
+        //                yield break;
+        //            }
+        //        }
+        //        if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
+        //        {
+        //            if (TotalPlayer_Stamina < PlayerSkill_RequiredResourcesAmount[i])
+        //            {
+        //                yield break;
+        //            }
+        //        }
+        //    }
+        //}
 
 
 
@@ -537,20 +536,20 @@ public class BattleScene : BaseScene
 
         // 필요 재화량 감소,, 플레이어턴에만,, 적 재화 감소는 차후에
 
-        for (int i = 0; i < PlayerSkill_RequiredResourcesAmount.Length; i++)
-        {
-            if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
-            {
-                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
-                {
-                    TotalPlayer_Hp -= PlayerSkill_RequiredResourcesAmount[i];
-                }
-                if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
-                {
-                    TotalPlayer_Stamina -= PlayerSkill_RequiredResourcesAmount[i];
-                }
-            }
-        }
+        //for (int i = 0; i < PlayerSkill_RequiredResourcesAmount.Length; i++)
+        //{
+        //    if (PlayerSkillRequiredParameter[i] != Skill.RequiredResources.None)
+        //    {
+        //        if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Hp)
+        //        {
+        //            TotalPlayer_Hp -= PlayerSkill_RequiredResourcesAmount[i];
+        //        }
+        //        if (PlayerSkillRequiredParameter[i] == Skill.RequiredResources.Stamina)
+        //        {
+        //            TotalPlayer_Stamina -= PlayerSkill_RequiredResourcesAmount[i];
+        //        }
+        //    }
+        //}
 
         // 스킬 횟수 보고 연속 사용 
         StartCoroutine(PlayerSkillRun((int)PlayerSkill_AttackCount));
@@ -581,14 +580,14 @@ public class BattleScene : BaseScene
                     // Damage 적용
                     TotalEnemy_Hp = TotalEnemy_Hp - PlayerSkill_Damage;
 
-                    // 스킬 네임별로 애니메이션?
-                    StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
+                    //// 스킬 네임별로 애니메이션?
+                    //StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
 
-                    // Damage 텍스트 PoP
-                    BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 ((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 $" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
-                    StartCoroutine(BattleTextUpdate());
+                    //// Damage 텍스트 PoP
+                    //BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
+                 //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                 //$" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
+                 //   StartCoroutine(BattleTextUpdate());
                 }
             }
             yield return new WaitForSeconds(0.8f);      // 0.5초까지 스킬 프레임
@@ -618,14 +617,14 @@ public class BattleScene : BaseScene
                     // Damage 적용
                     TotalPlayer_Hp = TotalPlayer_Hp - EnemySkill_Damage;
 
-                    // 스킬 네임별로 애니메이션?
-                    StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
+                    //// 스킬 네임별로 애니메이션?
+                    //StartCoroutine(SKillAnimation(ClickSkill.Skill_ID, BattleStateMainNum));
 
-                    // Damage 텍스트 PoP
-                    BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 ((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 $" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
-                    StartCoroutine(BattleTextUpdate());
+                    //// Damage 텍스트 PoP
+                    //BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
+                 //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                 //$" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
+                 //   StartCoroutine(BattleTextUpdate());
 
                 }
             }
@@ -662,11 +661,14 @@ public class BattleScene : BaseScene
             //ClickSkill = go.transform.GetChild(go.transform.childCount - 1).GetComponent<Skill>();
         }
         //ClickSkill = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.GetComponent<Skill>();
-        EnemySkill_Level = ClickSkill.Level;
-        EnemySkill_PowerIncrease = ClickSkill.PowerIncrease;
-        EnemySkill_AttackMultiplier = ClickSkill.AttackMultiplier;
-        EnemySkill_AttackConstant = ClickSkill.AttackConstant;
-        EnemySkill_AttackCount = ClickSkill.AttackCount;
+
+
+
+        //EnemySkill_Level = ClickSkill.Level;
+        //EnemySkill_PowerIncrease = ClickSkill.PowerIncrease;
+        //EnemySkill_AttackMultiplier = ClickSkill.AttackMultiplier;
+        //EnemySkill_AttackConstant = ClickSkill.AttackConstant;
+        //EnemySkill_AttackCount = ClickSkill.AttackCount;
 
         //EnemySkill_RequiredResourcesAmount = new float[ClickSkill.RequiredResourcesAmount.Length];
         //EnemySkillRequiredParameter = new Skill.RequiredResources[ClickSkill.RequiredResourcesAmount.Length];
@@ -854,25 +856,25 @@ public class BattleScene : BaseScene
         EnemySkillList = enemySkillList;
         EnemySkillObjectList = enemySkillObjectList;
 
-        Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
-        Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-        Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
+        //Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
+        //Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+        //Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
 
-        Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
-        Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-        Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
+        //Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
+        //Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+        //Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
 
-        Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
-        Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-        Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
+        //Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
+        //Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+        //Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
 
-        Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
-        Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-        Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
+        //Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
+        //Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+        //Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
 
-        Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
-        Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-        Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
+        //Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
+        //Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+        //Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
         yield break;
     }
 
@@ -939,31 +941,31 @@ public class BattleScene : BaseScene
 
         switch (clickSkillPanelName)
         {
-            case "PlayerSkillPanel1":
-                Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].Skill_ID);
-                Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-                Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
-                break;
-            case "PlayerSkillPanel2":
-                Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
-                Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-                Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
-                break;
-            case "PlayerSkillPanel3":
-                Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
-                Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-                Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
-                break;
-            case "PlayerSkillPanel4":
-                Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
-                Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-                Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
-                break;
-            case "PlayerSkillPanel5":
-                Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
-                Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-                Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
-                break;
+            //case "PlayerSkillPanel1":
+            //    Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].);
+            //    Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+            //    Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.SkillName;
+            //    break;
+            //case "PlayerSkillPanel2":
+            //    Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
+            //    Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+            //    Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.SkillName;
+            //    break;
+            //case "PlayerSkillPanel3":
+            //    Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
+            //    Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+            //    Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.SkillName;
+            //    break;
+            //case "PlayerSkillPanel4":
+            //    Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
+            //    Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+            //    Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.SkillName;
+            //    break;
+            //case "PlayerSkillPanel5":
+            //    Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
+            //    Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+            //    Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.SkillName;
+            //    break;
         }
 
         //Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].Skill_ID);

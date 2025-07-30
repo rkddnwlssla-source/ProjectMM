@@ -101,7 +101,7 @@ public class ObjectManager
         {
             Skill skill = go.GetComponent<Skill>();
 
-            go.name = skill.Name;
+            go.name = skill.SkillName;
 
             switch (skill.SkillType)
             {
@@ -139,7 +139,7 @@ public class ObjectManager
         {
             Skill skill = go.GetComponent<Skill>();
 
-            go.name = skill.Name;
+            go.name = skill.SkillName;
 
             switch (skill.SkillType)
             {
@@ -176,7 +176,7 @@ public class ObjectManager
         {
             Skill skill = go.GetComponent<Skill>();
 
-            go.name = skill.Name;
+            go.name = skill.SkillName;
 
             switch (skill.SkillType)
             {
