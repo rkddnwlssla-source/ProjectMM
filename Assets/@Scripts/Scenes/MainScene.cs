@@ -13,12 +13,12 @@ public class MainScene : BaseScene
     UI_MainScene UI_MainScene;
     public static int MainStoryNum;                         // 게임실행중 갖고있을 MainStoryNum (0번부터 순차적으로 시작 )  0,1,2,3,4,5~
 
-    public Data.ScenarioData ScenarioData;                  //Data 참조용
-    public Data.StoryEffectData StoryEffectData;            //Data 참조용
-
-    private int StoryMainNum;                               //현재 진행할 메인 StoryNum  = StoryID
-    private int StoryState;                                 //현재 스토리 진행 상태
-    private int StorySelectNum;                             //플레이어가 select 한 번호
+    public Data.ScenarioData ScenarioData;                  // Data 참조용
+    public Data.StoryEffectData StoryEffectData;            // Data 참조용
+                                                               
+    private int StoryMainNum;                               // 현재 진행할 메인 StoryNum  = StoryID
+    private int StoryState;                                 // 현재 스토리 진행 상태
+    private int StorySelectNum;                             // 플레이어가 select 한 번호
     private int MainUIImageState;
     private bool isStoryTyping;                             // 현재 스토리 타이핑되고있는지
     private float StoryDelayTime;                           // 스토리 나오고 다음 클릭 가능 까지 Delay , 약 1sec 예상
@@ -54,41 +54,41 @@ public class MainScene : BaseScene
     Player PlayerObject;                                    // 게임 내내 사용될 PlayerObject 단일 객채
 
     //Total은 최대 체력 개념
-    private float TotalPlayer_Hp;                           //체력=체력기본값*(체력성장값)^(공력-2)
-    private float TotalPlayer_Stamina;                      //기력=에너지기본값+에너지성장값*(외공레벨-1)
-    private float TotalPlayer_AttackPower;                  //공격력=공격력기본값+공격력성장값*(공력-2)
-    private float TotalPlayer_DefensePower;                 //방어력=방어력기본값+방어력성장값*(내공레벨-1)
-    private float TotalPlayer_DefenseConstant;              //방어상수 
-    private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
-    private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
-    private float TotalPlayer_HitRate;                      //명중률
-    private float TotalPlayer_Speed;                        //속도
-    private float TotalPlayer_Strength;                     //힘
-    private float TotalPlayer_StaminaRecoveryCount;         //기력회복횟수
-    private float TotalPlayer_SkillRerollCount;             //스킬리롤횟수
-    private float TotalPlayer_DefenseRate;                  //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+    private float TotalPlayer_Hp;                           // 체력=체력기본값*(체력성장값)^(공력-2)
+    private float TotalPlayer_Stamina;                      // 기력=에너지기본값+에너지성장값*(외공레벨-1)
+    private float TotalPlayer_AttackPower;                  // 공격력=공격력기본값+공격력성장값*(공력-2)
+    private float TotalPlayer_DefensePower;                 // 방어력=방어력기본값+방어력성장값*(내공레벨-1)
+    private float TotalPlayer_DefenseConstant;              // 방어상수 
+    private float TotalPlayer_Critical;                     // 치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
+    private float TotalPlayer_CriticalDamageRate;           // 치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+    private float TotalPlayer_HitRate;                      // 명중률
+    private float TotalPlayer_Speed;                        // 속도
+    private float TotalPlayer_Strength;                     // 힘
+    private float TotalPlayer_StaminaRecoveryCount;         // 기력회복횟수
+    private float TotalPlayer_SkillRerollCount;             // 스킬리롤횟수
+    private float TotalPlayer_DefenseRate;                  // 방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
 
 
     //Current는 현재 체력 개념
-    private float CurrentPlayer_Hp;                         //체력
-    private float CurrentPlayer_Stamina;                    //기력
-    private float CurrentPlayer_AttackPower;                //공격력
-    private float CurrentPlayer_DefensePower;               //방어력
-    private float CurrentPlayer_DefenseConstant;            //방어상수
-    private float CurrentPlayer_Critical;                   //치명타율
-    private float CurrentPlayer_CriticalDamageRate;         //치명률
-    private float CurrentPlayer_HitRate;                    //명중률
-    private float CurrentPlayer_Speed;                      //속도
-    private float CurrentPlayer_Strength;                   //힘
-    private float CurrentPlayer_StaminaRecoveryCount;       //기력회복횟수
-    private float CurrentPlayer_SkillRerollCount;           //스킬리롤횟수
-    private float CurrentPlayer_DefenseRate;                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+    private float CurrentPlayer_Hp;                         // 체력
+    private float CurrentPlayer_Stamina;                    // 기력
+    private float CurrentPlayer_AttackPower;                // 공격력
+    private float CurrentPlayer_DefensePower;               // 방어력
+    private float CurrentPlayer_DefenseConstant;            // 방어상수
+    private float CurrentPlayer_Critical;                   // 치명타율
+    private float CurrentPlayer_CriticalDamageRate;         // 치명률
+    private float CurrentPlayer_HitRate;                    // 명중률
+    private float CurrentPlayer_Speed;                      // 속도
+    private float CurrentPlayer_Strength;                   // 힘
+    private float CurrentPlayer_StaminaRecoveryCount;       // 기력회복횟수
+    private float CurrentPlayer_SkillRerollCount;           // 스킬리롤횟수
+    private float CurrentPlayer_DefenseRate;                // 방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
 
 
     private bool playerInitOK;
-    private int oldCurrentScenarioDataNum;         //  DataNum 기억용
-    private int oldPortraitIDLeft;                 //  DataNum 기억용
-    private int oldPortraitIDRight;                //  DataNum 기억용
+    private int oldCurrentScenarioDataNum;                  //  DataNum 기억용
+    private int oldPortraitIDLeft;                          //  DataNum 기억용
+    private int oldPortraitIDRight;                         //  DataNum 기억용
 
     enum MainSceneState         // MainScene 현재 상태
     {
@@ -123,9 +123,9 @@ public class MainScene : BaseScene
     }
     enum PopUp_Training_HeaderPanelName  // Story흐름에 따라 Image 변경, UI 변경 목적으로 설정 
     {
-        PlayerRealmTraining = 0,    // 경지 수련
-        PlayerPowerTraining,        // 공력 수련
-        PlayerSkillTraining,        // 스킬 수련
+        PlayerRealmTraining = 0,         // 경지 수련
+        PlayerPowerTraining,             // 공력 수련
+        PlayerSkillTraining,             // 스킬 수련
     }
 
     enum ClickEffectNum     // 대화창 클릭시 발생효과
