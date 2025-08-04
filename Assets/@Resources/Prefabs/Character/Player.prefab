@@ -96,24 +96,24 @@ MonoBehaviour:
   realm: 0
   hp: 50
   stamina: 170
-  attackPower: 1.5
-  defensePower: 10
-  critical: 0.1
-  criticalDamageRate: 1.5
-  hitRate: 10
+  attackPower: 3
+  defensePower: 3
+  critical: 30
+  criticalDamageRate: 120
+  hitRate: 50
   speed: 10
   strength: 10
   staminaRecoveryCount: 3
   skillRerollCount: 1
   hp_growthvalue: 1.1
   stamina_growthvalue: 10
-  attackPower_growthvalue: 0.5
+  attackPower_growthvalue: 1
   defensePower_growthvalue: 2
-  critical_growthvalue: 0.05
-  criticalDamageRate_growthvalue: 0.05
-  hitRate_growthvalue: 1
-  speed_growthvalue: 1
-  strength_growthvalue: 1
+  critical_growthvalue: 5
+  criticalDamageRate_growthvalue: 5
+  hitRate_growthvalue: 2
+  speed_growthvalue: 2
+  strength_growthvalue: 2
   staminaRecoveryCount_growthvalue: 1
   skillRerollCount_growthvalue: 1
   defenseConstant: 100

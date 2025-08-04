@@ -6,35 +6,37 @@ using static Define;
 
 public class Skill : BaseObject
 {
-    public int Skill_ID;                                                            // 삭제예정
+    public EClan Clan { get; set; } = EClan.None;                                                   // 문파
+    public ESkillGrade SkillGrade { get; set; } = ESkillGrade.Low;                                  // 등급       (기본값 Low)
+    public string ManualName { get; set; }                                                          // 무공서명
+    public string SkillName;                                                                        // 스킬명
+    public ESkillPowerType PowerType { get; set; } = ESkillPowerType.InnerPower;                    // 스킬속성
+    public ESkillAttackDefense AttackDefense { get; protected set; } = ESkillAttackDefense.None;    // 공격,방어, 체력
+    public ESkillSpeedRange SpeedRange { get; protected set; } = ESkillSpeedRange.None;             // 속도, 사거리
+    public ESkillRangeType RangeType { get; set; } = ESkillRangeType.Single;                        // 단일/다중 대상
 
-    public string SkillName;                                                        // 스킬명
-    public string Description;                                                      // 스킬설명
-    public EElement Element { get; set; } = EElement.None;                          // 스킬속성
-    public ELineage Lineage { get; set; } = ELineage.None;                          // 스킬계열
-    public ECategory Category { get; set; } = ECategory.None;                       // 무공분류
-    public ESkillType SkillType { get; protected set; } = ESkillType.None;
+    public string Description;                                                                      // 스킬설명
+    public string Script { get; set; }                                                              // 스크립트
+    public EElement Element { get; set; } = EElement.None;                                          // 스킬속성
+    public ELineage Lineage { get; set; } = ELineage.None;                                          // 스킬계열
+    public ESkillCategory Category { get; set; } = ESkillCategory.None;                             // 무공분류
 
-    public ESkillType ESkillType { get; set; } = ESkillType.None;                   // 기술타입
-    public ETurnCostType TurnCostType { get; set; } = ETurnCostType.Turn;           // 턴소모타입 (기본값 Turn)
-    public ESkillTarget SkillTarget { get; set; } = ESkillTarget.Self;              // 스킬 대상   (기본값 Self)
-    public ESkillGrade SkillGrade { get; set; } = ESkillGrade.Low;                  // 등급       (기본값 Low)
-    public EDefenseIgnore IgnoreDefense { get; set; } = EDefenseIgnore.IgnoreNo;    // 방어무시
-    public EClan Clan { get; set; } = EClan.None;                                   // 문파
+    public ESkillType ESkillType { get; set; } = ESkillType.None;                                   // 기술타입
+    public ETurnCostType TurnCostType { get; set; } = ETurnCostType.Turn;                           // 턴소모타입 (기본값 Turn)
+    public ESkillTarget SkillTarget { get; set; } = ESkillTarget.Self;                              // 스킬 대상   (기본값 Self)
+    public int EnergyCost { get; set; }                                                             // 기력소모
 
-    public int EnergyCost { get; set; }
-    public int Level { get; set; }
-    public int HitCount { get; set; }
+    public int Level { get; set; }                                                                  // 레벨
+    public int HitCount { get; set; }                                                               // 타격횟수
 
-    public float ExternalPowerWeight { get; set; }
-    public float InternalPowerWeight { get; set; }
-    public float Speed { get; set; }
-    public float Range { get; set; }
+    public float ExternalPowerWeight { get; set; }                                                  // 외공가중치
+    public float InternalPowerWeight { get; set; }                                                  // 내공가중치
 
-    public int DefenseValue { get; set; }
+    public int Speed { get; set; }                                                                  // 속도
+    public int Range { get; set; }                                                                  // 사거리
+    public EDefenseIgnore IgnoreDefense { get; set; } = EDefenseIgnore.IgnoreNo;                    // 방어무시
+    public int DefenseValue { get; set; }                                                           // 방어값
 
-    public string ManualName { get; set; }                                          // 무공서명
-    public string Script { get; set; }                                              // 스크립트
 
     public float DamageMultiplier1 { get; set; }
     public float DamageMultiplier2 { get; set; }
@@ -48,6 +50,7 @@ public class Skill : BaseObject
     public int AttackConstant4 { get; set; }
     public int AttackConstant5 { get; set; }
 
+    public int Skill_ID;                                                            // 삭제예정
 
 
 

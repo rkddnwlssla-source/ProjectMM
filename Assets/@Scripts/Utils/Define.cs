@@ -97,7 +97,7 @@ public static class Define
         Evil,       // 사파류
         Demonic     // 마교류
     }
-    public enum ECategory
+    public enum ESkillCategory
     {
         None,
         Sword,       // 검법
@@ -123,6 +123,29 @@ public static class Define
         Debuff,     // 약화
         Heal,       // 회복
         Cleanse     // 해제
+    }
+    public enum ESkillRangeType
+    {
+        Single, // 단일 대상
+        Multi   // 다중 대상
+    }
+    public enum ESkillAttackDefense    // 뭔지모름...
+    {
+        None,
+        Attack,
+        Defense,
+        Health
+    }
+    public enum ESkillSpeedRange    // 뭔지모름...
+    {
+        None,
+        Speed,
+        Range
+    }
+    public enum ESkillPowerType
+    {
+        InnerPower,      // 내공
+        ExternalPower    // 외공
     }
     public enum ETurnCostType
     {
