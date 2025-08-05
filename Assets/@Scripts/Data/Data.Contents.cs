@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static Define;
 using static Item;
 
 namespace Data
@@ -199,5 +200,68 @@ namespace Data
             return dict;
         }
     }
+
+    [Serializable]
+    public class SkillData
+    {
+        public int DataTemplateID;                   // 소스내부 전역구분 Skill Data -> 임시로 50001 번부터 시작
+        public EClan Clan;                           // 문파
+        public ESkillGrade SkillGrade;               // 등급       (기본값 Low)
+        public string ManualName;                    // 무공서명
+        public string SkillName;                     // 스킬명
+        public ESkillPowerType PowerType;            // 스킬속성
+        public ESkillAttackDefense AttackDefense;    // 공격,방어, 체력
+        public ESkillSpeedRange SpeedRange;          // 속도, 사거리
+        public ESkillRangeType RangeType;            // 단일/다중 대상
+
+        public string Description;                   // 스킬설명
+        public string Script;                        // 스크립트
+        public EElement Element;                     // 스킬속성
+        public ELineage Lineage;                     // 스킬계열
+        public ESkillCategory Category;              // 무공분류
+
+        public ESkillType ESkillType;                // 기술타입
+        public ETurnCostType TurnCostType;           // 턴소모타입 (기본값 Turn)
+        public ESkillTarget SkillTarget;             // 스킬 대상   (기본값 Self)
+        public int EnergyCost;                       // 기력소모
+
+        public int Level;                            // 레벨
+        public int HitCount;                         // 타격횟수
+
+        public float ExternalPowerWeight;            // 외공가중치
+        public float InternalPowerWeight;            // 내공가중치
+
+        public int Speed;                            // 속도
+        public int Range;                            // 사거리
+        public EDefenseIgnore IgnoreDefense;         // 방어무시
+        public int DefenseValue;
+
+
+        public float DamageMultiplier1;
+        public int AttackConstant1;
+        public float DamageMultiplier2;
+        public int AttackConstant2;
+        public float DamageMultiplier3;
+        public int AttackConstant3;
+        public float DamageMultiplier4;
+        public int AttackConstant4;
+        public float DamageMultiplier5;
+        public int AttackConstant5;
+    }
+    [Serializable]
+    public class SkillDataLoader : ILoader<int, SkillData>
+    {
+        public List<SkillData> SkillData = new List<SkillData>();
+
+        public Dictionary<int, SkillData> MakeDict()
+        {
+            Dictionary<int, SkillData> dict = new Dictionary<int, SkillData>();
+            foreach (SkillData skillData in SkillData)
+                dict.Add(skillData.DataTemplateID, skillData);
+
+            return dict;
+        }
+    }
+
 
 }

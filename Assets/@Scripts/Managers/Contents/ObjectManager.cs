@@ -61,7 +61,7 @@ public class ObjectManager
         else if (obj.ObjectType == EObjectType.Skill)
         {
             Skill skill = go.GetComponent<Skill>();
-            switch (skill.SkillType)
+            switch (skill.ESkillType)
             {
                 case ESkillType.Attack:
                     obj.transform.parent = SkillRoot;
@@ -103,7 +103,7 @@ public class ObjectManager
 
             go.name = skill.SkillName;
 
-            switch (skill.SkillType)
+            switch (skill.ESkillType)
             {
                 case ESkillType.Attack:
                     obj.transform.parent = SkillRoot;
@@ -141,7 +141,7 @@ public class ObjectManager
 
             go.name = skill.SkillName;
 
-            switch (skill.SkillType)
+            switch (skill.ESkillType)
             {
                 case ESkillType.Attack:
                     obj.transform.parent = SkillRoot;
@@ -178,7 +178,7 @@ public class ObjectManager
 
             go.name = skill.SkillName;
 
-            switch (skill.SkillType)
+            switch (skill.ESkillType)
             {
                 case ESkillType.Attack:
                     obj.transform.parent = SkillRoot;

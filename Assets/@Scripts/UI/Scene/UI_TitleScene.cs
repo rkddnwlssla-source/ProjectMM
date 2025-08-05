@@ -1,3 +1,4 @@
+using Data;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -86,7 +87,7 @@ public class UI_TitleScene : UI_Scene
     {
         if (base.Init() == false)
             return false;
-        
+
         Application.targetFrameRate = 60; // 프레임 고정
 
         BindObject();
@@ -131,8 +132,10 @@ public class UI_TitleScene : UI_Scene
             tempLoadingText = $"Loading {key}...";
             if (count == totalCount)
             {
+                // 전역으로 쓸 싱글톤객채들 초기화
                 Managers.Data.Init();
                 Managers.Inventory.Init();
+                Managers.SkillDeck.Init();
                 if (Player.PlayerObject == null)
                 {
                     GameObject go = new GameObject("Player");
@@ -140,23 +143,31 @@ public class UI_TitleScene : UI_Scene
                     DontDestroyOnLoad(go);
                 }
                 Player.PlayerObject.Init();
+
                 GetObject((int)GameObjects.StartImage).gameObject.SetActive(true);
                 GetTMP_Text((int)TMP_Texts.LoadingCompleteText).text = "Touch To Start";
                 tempLoadingText = "Load Complete";
                 StartCoroutine(RotateTextY(GetTMP_Text((int)TMP_Texts.LoadingCompleteText)));
-                
-                //Item Prefab 1차 Load 된거 쓰고, Dic 에 있는거 덮어 씌우는 용도
+
+                // Data Prefab에 집어넣기
                 ApplyAllItemData();
+                ApplyAllSkillDataToPrefab();
+
+                // 전체 Skill 덱에 Skill Prefab 넣기
+                AddAllSkill();
+
             }
         });
     }
+
+    //Item Prefab 1차 Load 된거 쓰고, Dic 에 있는거 덮어 씌우는 용도
     public static void ApplyAllItemData()
     {
-        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs(); 
+        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs();
 
         if (loadedPrefabs == null || loadedPrefabs.Count == 0)
         {
-            Debug.LogWarning("[ItemInitializer] 로딩된 프리팹이 없습니다.");
+            Debug.LogWarning("[ApplyAllItemData] 로딩된 프리팹이 없습니다.");
             return;
         }
 
@@ -169,12 +180,71 @@ public class UI_TitleScene : UI_Scene
             if (Managers.Data.ItemDic.TryGetValue(item.id, out var data))
             {
                 item.ApplyData(data); //  ItemData 존재하면 덮어쓰기
-                Debug.Log($"[ItemInitializer] ItemData 적용 완료: ID {item.id}, 프리팹: {prefab.name}");
+                Debug.Log($"[ApplyAllItemData] ItemData 적용 완료: ID {item.id}, 프리팹: {prefab.name}");
             }
             else
             {
-                Debug.Log($"[ItemInitializer] ItemData 없음: ID {item.id}, 프리팹 그대로 사용: {prefab.name}");
+                Debug.Log($"[ApplyAllItemData] ItemData 없음: ID {item.id}, 프리팹 그대로 사용: {prefab.name}");
             }
+        }
+    }
+
+    // SkillData.Json -> Prefab에 저장
+    public static void ApplyAllSkillDataToPrefab()
+    {
+        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs();
+        var skillDataList = Managers.Data.SkillDic.Values.ToList();
+
+        if (loadedPrefabs == null || loadedPrefabs.Count == 0)
+        {
+            Debug.LogWarning("[ApplyAllSkillDataToPrefab] 로딩된 프리팹이 없습니다.");
+            return;
+        }
+
+        int count = 0;
+        foreach (var prefab in loadedPrefabs)
+        {
+            var skill = prefab.GetComponent<Skill>();
+            if (skill == null)
+                continue;
+
+            if (count >= skillDataList.Count)
+            {
+                Debug.LogWarning($"[ApplyAllSkillDataToPrefab] SkillData가 부족합니다. (전체, 스킬포함)프리팹 개수: {loadedPrefabs.Count}, SkillData 개수: {skillDataList.Count}");
+                break;
+            }
+
+            skill.ApplyData(skillDataList[count]);
+            Debug.Log($"[ApplyAllSkillDataToPrefab] SkillData 적용 완료: ID {skill.Skill_ID}, 프리팹: {prefab.name}");
+            count++;
+        }
+    }
+
+    public void AddAllSkill()   // Skill Data & Prefab 로드하면 미리만든 덱에 Skill 넣어줌
+    {
+        List<GameObject> loadedPrefabs = Managers.Resource.GetLoadedPrefabs();
+
+        if (loadedPrefabs == null || loadedPrefabs.Count == 0)
+        {
+            Debug.LogWarning("[AddAllSkillTest] 로딩된 프리팹이 없습니다.");
+            return;
+        }
+
+        foreach (var prefab in loadedPrefabs)
+        {
+            var skill = prefab.GetComponent<Skill>();
+            if (skill == null)
+            {
+                continue;
+            }
+            if (skill.Skill_ID == 0)
+            {
+                //ID = 0 이면 빈깡통 Prefab (예비용)
+                continue;
+            }
+            Managers.SkillDeck.AddSkillObject(Managers.SkillDeck.AllSkillDeck, prefab);
+
+            Debug.Log($"[AddAllSkillTest] SkillData 적용 완료,  AllSkillDeck 스킬 갯수 : {Managers.SkillDeck.GetUsedSkillSlotNum(Managers.SkillDeck.AllSkillDeck)}");
         }
     }
 

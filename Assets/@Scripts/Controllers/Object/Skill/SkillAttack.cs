@@ -10,7 +10,7 @@ public class SkillAttack : Skill
         if (base.Init() == false)
             return false;
 
-        SkillType = ESkillType.Attack;
+        ESkillType = ESkillType.Attack;
 
 
         return true;

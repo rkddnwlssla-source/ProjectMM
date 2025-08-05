@@ -14,6 +14,7 @@ public class DataManager
     public Dictionary<int, Data.ScenarioData> ScenarioDic { get; set; } = new Dictionary<int, Data.ScenarioData>();
     public Dictionary<int, Data.StoryEffectData> StoryEffectDic { get; set; } = new Dictionary<int, Data.StoryEffectData>();
     public Dictionary<int, Data.ItemData> ItemDic { get; private set; } = new();
+    public Dictionary<int, Data.SkillData> SkillDic { get; private set; } = new();
 
     private string inventorySavePath => Path.Combine(Application.persistentDataPath, "inventory.json");
 
@@ -21,6 +22,7 @@ public class DataManager
     {
         ScenarioDic = LoadJson<Data.ScenarioDataLoader, int, Data.ScenarioData>("ScenarioData").MakeDict();
         StoryEffectDic = LoadJson<Data.StoryEffectDataLoader, int, Data.StoryEffectData>("StoryEffectData").MakeDict();
+        SkillDic = LoadJson<Data.SkillDataLoader, int, Data.SkillData>("SkillData").MakeDict();
         //ItemDic = LoadJson<Data.ItemDataLoader, int, Data.ItemData>("ItemData").MakeDict();
 
     }

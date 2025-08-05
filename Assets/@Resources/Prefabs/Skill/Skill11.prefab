@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7742815971874296081}
-  - component: {fileID: 4050454713418565044}
   - component: {fileID: 8130593307434318261}
   - component: {fileID: 4641907250872265861}
+  - component: {fileID: 5550315067139353179}
   m_Layer: 0
   m_Name: Skill11
   m_TagString: Untagged
@@ -38,29 +38,6 @@ RectTransform:
   m_AnchoredPosition: {x: 478.04645, y: -89.46637}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &4050454713418565044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3480329230061921637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eab5b7cfcfc68214c95d2c9efe5b0fbf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Name: "\uC2A4\uD0AC11"
-  Level: 1
-  PowerIncrease: 5
-  AttackMultiplier: 1.22
-  AttackConstant: 100
-  RequiredResourcesAmount:
-  - 11
-  RequiredParameter: 02000000
-  AttackCount: 1
-  Skill_ID: 11
-  SkillGrade: 1
 --- !u!222 &8130593307434318261
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -89,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bfdcf61c32cd2fe4497706b7bae5979a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c2330f69938084346be284aacd9dbc5d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -99,3 +76,51 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5550315067139353179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3480329230061921637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 1
+  skillGrade: 0
+  manualName: "\uAE30\uBCF8"
+  SkillName: "\uCC0C\uB974\uAE30"
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: "\uAC80 \uB05D\uC73C\uB85C \uAC15\uD558\uAC8C \uCC0C\uB974\uB294 \uAE30\uC220"
+  script: "\uB9E4\uC12D\uAC8C \uB178\uB824\uBCF4\uACE0 \uC788\uB2E4."
+  element: 1
+  lineage: 1
+  category: 3
+  eSkillType: 1
+  turnCostType: 1
+  skillTarget: 1
+  energyCost: 60
+  level: 1
+  hitCount: 1
+  externalPowerWeight: 0.5
+  internalPowerWeight: 0.5
+  speed: 10
+  range: 10
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 1.1
+  attackConstant1: 5
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 50004

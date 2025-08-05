@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 public static class Define
@@ -76,129 +77,289 @@ public static class Define
 
 
     // SKill 관련
+
     public enum EElement
     {
+        [Description("없음")]
         None,
-        Normal,     // 일반
-        Wind,       // 풍
-        Fire,       // 화
-        Water,      // 수
-        Wood,       // 목
-        Metal,      // 금
-        Earth,      // 토
-        Ice,        // 빙
-        Dark,       // 마
-        Neutral     // 독
+
+        [Description("일반")]
+        Normal,
+
+        [Description("풍")]
+        Wind,
+
+        [Description("화")]
+        Fire,
+
+        [Description("수")]
+        Water,
+
+        [Description("목")]
+        Wood,
+
+        [Description("금")]
+        Metal,
+
+        [Description("토")]
+        Earth,
+
+        [Description("빙")]
+        Ice,
+
+        [Description("마")]
+        Dark,
+
+        [Description("독")]
+        Neutral
     }
     public enum ELineage
     {
+        [Description("없음")]
         None,
-        Justice,    // 정파류
-        Evil,       // 사파류
-        Demonic     // 마교류
+
+        [Description("정파류")]
+        Justice,
+
+        [Description("사파류")]
+        Evil,
+
+        [Description("마교류")]
+        Demonic
     }
+
     public enum ESkillCategory
     {
+        [Description("없음")]
         None,
-        Sword,       // 검법
-        Fist,        // 권법
-        Saber,       // 도법
-        Qinggong,    // 경공
-        Hidden,      // 암기
-        Spear,       // 창법
-        Palm,        // 장법
-        Divine,      // 신법
-        Dark,        // 음공
-        Body,        // 체법
-        Formation,   // 진법
-        Poison,      // 독공
-        Sage         // 선법
+
+        [Description("검법")]
+        Sword,
+
+        [Description("권법")]
+        Fist,
+
+        [Description("도법")]
+        Saber,
+
+        [Description("경공")]
+        Qinggong,
+
+        [Description("암기")]
+        Hidden,
+
+        [Description("창법")]
+        Spear,
+
+        [Description("장법")]
+        Palm,
+
+        [Description("신법")]
+        Divine,
+
+        [Description("음공")]
+        Dark,
+
+        [Description("체법")]
+        Body,
+
+        [Description("진법")]
+        Formation,
+
+        [Description("독공")]
+        Poison,
+
+        [Description("선법")]
+        Sage
     }
     public enum ESkillType
     {
+        [Description("없음")]
         None,
-        Attack,     // 공격
-        Defense,    // 방어
-        Buff,       // 강화
-        Debuff,     // 약화
-        Heal,       // 회복
-        Cleanse     // 해제
+
+        [Description("공격")]
+        Attack,
+
+        [Description("방어")]
+        Defense,
+
+        [Description("강화")]
+        Buff,
+
+        [Description("약화")]
+        Debuff,
+
+        [Description("회복")]
+        Heal,
+
+        [Description("해제")]
+        Cleanse
     }
     public enum ESkillRangeType
     {
-        Single, // 단일 대상
-        Multi   // 다중 대상
+        [Description("단일")]
+        Single,
+
+        [Description("다중")]
+        Multi
     }
-    public enum ESkillAttackDefense    // 뭔지모름...
+    public enum ESkillAttackDefense
     {
+        [Description("없음")]
         None,
+
+        [Description("공격")]
         Attack,
+
+        [Description("방어")]
         Defense,
+
+        [Description("체력")]
         Health
     }
-    public enum ESkillSpeedRange    // 뭔지모름...
+    public enum ESkillSpeedRange
     {
+        [Description("없음")]
         None,
+
+        [Description("속도")]
         Speed,
+
+        [Description("사거리")]
         Range
     }
     public enum ESkillPowerType
     {
-        InnerPower,      // 내공
-        ExternalPower    // 외공
+        [Description("내공")]
+        InnerPower,
+
+        [Description("외공")]
+        ExternalPower
     }
     public enum ETurnCostType
     {
-        NoTurn,     // 비턴소모
-        Turn        // 턴소모
+        [Description("비턴소모")]
+        NoTurn,
+
+        [Description("턴소모")]
+        Turn
     }
+
     public enum ESkillTarget
     {
-        Self,    // 자신
-        Enemy,   // 적
-        Both     // 모두
+        [Description("자신")]
+        Self,
+
+        [Description("적")]
+        Enemy,
+
+        [Description("모두")]
+        Both
     }
     public enum ESkillGrade
     {
-        Low,      // 하급
-        Mid,      // 중급
-        High,     // 상급
-        Top,      // 최상급
-        Ascend    // 상승
+        [Description("하급")]
+        Low,
+
+        [Description("중급")]
+        Mid,
+
+        [Description("상급")]
+        High,
+
+        [Description("최상급")]
+        Top,
+
+        [Description("상승")]
+        Ascend
     }
     public enum EDefenseIgnore
     {
-        IgnoreNo,         // 방어비무시
-        IgnoreYes         // 방어무시
+        [Description("방어비무시")]
+        IgnoreNo,
+
+        [Description("방어무시")]
+        IgnoreYes
     }
     public enum EClan
     {
+        [Description("없음")]
         None,
-        Namgoong,      // 남궁세가
-        Hwasan,        // 화산파
-        Myoyong,       // 묘용세가
-        Jegal,         // 제갈세가
-        HabukPang,     // 하북팽가
-        SacheonDang,   // 사천당가
-        Gaebang,       // 개방
-        Sorim,         // 소림
-        Jongnam,       // 종남파
-        Gonyun,        // 곤륜파
-        Gongdong,      // 공동파
-        Moodang,       // 무당파
-        Cheongseong,   // 청성파
-        Jomchang,      // 점창파
-        Hainam,        // 해남파
-        Hyuldomun,     // 혈도문
-        Baekgolae,     // 백골애
-        Baekryeon,     // 백련교
-        Heuksa,        // 흑사문
-        Eumgi,         // 음기문
-        Paewang,       // 패왕문
-        Noklim,        // 녹림도
-        Janggang,      // 장강수로채
-        Hao,           // 하오문
-        Salmoon        // 살문
+
+        [Description("남궁세가")]
+        Namgoong,
+
+        [Description("화산파")]
+        Hwasan,
+
+        [Description("묘용세가")]
+        Myoyong,
+
+        [Description("제갈세가")]
+        Jegal,
+
+        [Description("하북팽가")]
+        HabukPang,
+
+        [Description("사천당가")]
+        SacheonDang,
+
+        [Description("개방")]
+        Gaebang,
+
+        [Description("소림")]
+        Sorim,
+
+        [Description("종남파")]
+        Jongnam,
+
+        [Description("곤륜파")]
+        Gonyun,
+
+        [Description("공동파")]
+        Gongdong,
+
+        [Description("무당파")]
+        Moodang,
+
+        [Description("청성파")]
+        Cheongseong,
+
+        [Description("점창파")]
+        Jomchang,
+
+        [Description("해남파")]
+        Hainam,
+
+        [Description("혈도문")]
+        Hyuldomun,
+
+        [Description("백골애")]
+        Baekgolae,
+
+        [Description("백련교")]
+        Baekryeon,
+
+        [Description("흑사문")]
+        Heuksa,
+
+        [Description("음기문")]
+        Eumgi,
+
+        [Description("패왕문")]
+        Paewang,
+
+        [Description("녹림도")]
+        Noklim,
+
+        [Description("장강수로채")]
+        Janggang,
+
+        [Description("하오문")]
+        Hao,
+
+        [Description("살문")]
+        Salmoon
     }
 
     public enum BattleLevel  // Battle에 사용될 파라미터값들  

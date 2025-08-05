@@ -31,7 +31,16 @@ public class BattleScene : BaseScene
     string ClickSkillName;                                   // 현재 클릭한 스킬번호(순서)
     GameObject ClickSkillObject;                             // 현재 클릭한 스킬번호(순서)
 
-    Skill Skill_1;                                           // Skill 스킬 1~7 1:공격 2:방어 3~7 덱에서 가져옴
+
+    GameObject Skill_GameObject1;                            // Skill 실제 클릭할 UI 스킬 1~7 1:공격 2:방어 3~7 덱에서 가져옴
+    GameObject Skill_GameObject2;                            // Skill 
+    GameObject Skill_GameObject3;                            // Skill 
+    GameObject Skill_GameObject4;                            // Skill 
+    GameObject Skill_GameObject5;                            // Skill 
+    GameObject Skill_GameObject6;                            // Skill 
+    GameObject Skill_GameObject7;                            // Skill 
+
+    Skill Skill_1;                                           // Skill 실제 클릭할 UI 스킬 1~7 1:공격 2:방어 3~7 덱에서 가져옴
     Skill Skill_2;                                           // Skill 
     Skill Skill_3;                                           // Skill 
     Skill Skill_4;                                           // Skill 
@@ -131,9 +140,10 @@ public class BattleScene : BaseScene
     ScrollRect TextScrollRect;                               // TextBox ScrollRect
     public RectTransform TextBoxRect;
 
+    List<GameObject> PlayerSkillObjectList = new List<GameObject>();
+    List<GameObject> EnemySkillObjectList = new List<GameObject>();
     List<Skill> PlayerSkillList = new List<Skill>();
     List<Skill> EnemySkillList = new List<Skill>();
-    List<GameObject> EnemySkillObjectList = new List<GameObject>();
 
     enum BattleState // BattleScene 현재 진행 상태
     {
@@ -567,7 +577,7 @@ public class BattleScene : BaseScene
         {
             replayNum--;
             // 공격 스킬인경우
-            if (ClickSkill.SkillType == ESkillType.Attack)
+            if (ClickSkill.ESkillType == ESkillType.Attack)
             {
                 if (PlayerSkill_AttackCount >= 1)
                 {
@@ -585,14 +595,14 @@ public class BattleScene : BaseScene
 
                     //// Damage 텍스트 PoP
                     //BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 //$" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
-                 //   StartCoroutine(BattleTextUpdate());
+                    //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                    //$" <color=red>{PlayerSkill_Damage}</color> 만큼의 피해를 입혔습니다.";
+                    //   StartCoroutine(BattleTextUpdate());
                 }
             }
             yield return new WaitForSeconds(0.8f);      // 0.5초까지 스킬 프레임
         }
-        StartCoroutine(SkillUseMix(ClickSkillName, ClickSkillObject));
+        StartCoroutine(PlayerSkillUseMix());
         PlayerSkillRunning = false;
         yield break;
     }
@@ -603,7 +613,7 @@ public class BattleScene : BaseScene
         {
             replayNum--;
             // 공격 스킬인경우
-            if (ClickSkill.SkillType == ESkillType.Attack)
+            if (ClickSkill.ESkillType == ESkillType.Attack)
             {
                 if (EnemySkill_AttackCount >= 1)
                 {
@@ -622,9 +632,9 @@ public class BattleScene : BaseScene
 
                     //// Damage 텍스트 PoP
                     //BattleText = $"<color=purple>{ClickSkill.Name}</color> 사용 \r\n" +
-                 //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
-                 //$" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
-                 //   StartCoroutine(BattleTextUpdate());
+                    //((BattleStateMainNum == (int)BattleState.PlayerTurnState) ? "플레이어가 적에게" : "적이 플레이어에게").ToString() +
+                    //$" <color=red>{EnemySkill_Damage.ToString()}</color> 만큼의 피해를 입혔습니다.";
+                    //   StartCoroutine(BattleTextUpdate());
 
                 }
             }
@@ -734,30 +744,31 @@ public class BattleScene : BaseScene
     //시작시 UI에 클릭이벤트 바인드
     void UIEventBind()
     {
-        //UI_BattleScene.GetObject((int)UI_BattleScene.Buttons.PlayerSkillButton1).BindEvent((evt) =>
-        //{
-        //    StartCoroutine(SkillClick());
-        //});
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).BindEvent((evt) =>
         {
             StartCoroutine(PlayerSkillClick());
-            //UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).GetComponent<Button>().onClick.AddListener();
         });
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).BindEvent((evt) =>
         {
             StartCoroutine(PlayerSkillClick());
         });
-
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).BindEvent((evt) =>
         {
             StartCoroutine(PlayerSkillClick());
         });
-
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).BindEvent((evt) =>
         {
             StartCoroutine(PlayerSkillClick());
         });
         UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerSkillClick());
+        });
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel6).BindEvent((evt) =>
+        {
+            StartCoroutine(PlayerSkillClick());
+        });
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel7).BindEvent((evt) =>
         {
             StartCoroutine(PlayerSkillClick());
         });
@@ -767,114 +778,40 @@ public class BattleScene : BaseScene
     void UIPrefabLoad()
     {
         StartCoroutine(SkillLoad());
-        //// Skill 프리팹들 모두 불러오기
-        ////GameObject[] loadedSkills = Resources.LoadAll<GameObject>("Prefabs/Skill"); // 폴더 경로에 맞게 수정
-        ////GameObject[] EnemyLoadedSkills = Resources.LoadAll<GameObject>("Prefabs/EnemySkill"); // 폴더 경로에 맞게 수정
-        //List<Skill> skillList = new List<Skill>();
-        //List<Skill> enemySkillList = new List<Skill>();
-        //int skillCount = 0;
-        //int enemySkillCount = 0;
-
-        //Managers.Resource.GetAssetCountByLabel("Skill", (count) =>
-        //{
-        //    skillCount = count;
-        //});
-        //Managers.Resource.GetAssetCountByLabel("EnemySkill", (count) =>
-        //{
-        //    enemySkillCount = count;
-        //});
-
-        //for (int i = 0; i < skillCount; i++)
-        //{
-        //    skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
-        //}
-        //for (int i = 0; i < enemySkillCount; i++)
-        //{
-        //    enemySkillList.Add(Managers.Object.SpawnEnemySkill<Skill>(new Vector3Int(0, 0, 0), i));
-        //}
-
-        ////for (int i = 0; i < loadedSkills.Length; i++)
-        ////{
-        ////    skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
-        ////}
-
-        ////for (int i = 0; i < EnemyLoadedSkills.Length; i++)
-        ////{
-        ////    enemySkillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
-        ////}
-
-        //SkillMix(skillList);
-        //PlayerSkillList = skillList;
-        //EnemySkillList = enemySkillList;
-
-        //Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
-        //Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-        //Skill_A.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_A.Name;
-
-        //Skill_B = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
-        //Skill_B.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-        //Skill_B.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_B.Name;
-
-        //Skill_C = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
-        //Skill_C.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-        //Skill_C.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_C.Name;
-
-        //Skill_D = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
-        //Skill_D.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-        //Skill_D.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_D.Name;
-
-        //Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
-        //Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-        //Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
-
     }
     IEnumerator SkillLoad()
     {
-        // 스킬 갯수 로드시 비동기로 로드해야되서...
-        List<Skill> skillList = new List<Skill>();
-        List<Skill> enemySkillList = new List<Skill>();
-        List<GameObject> enemySkillObjectList = new List<GameObject>();
-        int skillCount = 14;
-        int enemySkillCount = 3;
+        // 스킬 리스트로 바꿔서 BattleScene 에서 쓰기 쉽게... 안해도 되긴할텐데
+        Managers.SkillDeck.PlayerSkillDeck.SetIMaxSlotNum(15);
+        Managers.SkillDeck.EnemySkillDeck.SetIMaxSlotNum(15);
 
-        //skillCount =  Managers.Resource.AssetCountByKey.TryGetValue("Skill", out var count) ? count : 0;
-        //enemySkillCount =  Managers.Resource.AssetCountByKey.TryGetValue("EnemySkill", out var enemyCount) ? enemyCount : 0;
+        int maxPlayerDeckCount = Managers.SkillDeck.PlayerSkillDeck.GetIMaxSlotNum();
+        int maxEnemyDeckCount = Managers.SkillDeck.EnemySkillDeck.GetIMaxSlotNum();
 
-        for (int i = 0; i < skillCount; i++)
+        // 전체 스킬 덱에서 무작위 셔플
+        List<GameObject> allSkillList = Managers.SkillDeck.AllSkillDeck.skillObjectList;
+        List<GameObject> shuffledAllSkillList = ShuffleSkillList(allSkillList);
+
+        for (int i = 0; i < maxPlayerDeckCount; i++)
         {
-            skillList.Add(Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), i));
-        }
-        for (int i = 0; i < enemySkillCount; i++)
-        {
-            enemySkillList.Add(Managers.Object.SpawnEnemySkill<Skill>(new Vector3Int(0, 0, 0), i));
-            enemySkillObjectList.Add(Managers.Object.SpawnEnemySkillObject(new Vector3Int(0, 0, 0), i));
+            Managers.SkillDeck.PlayerSkillDeck.AddSkillObject(shuffledAllSkillList[i]); // AddSkill은 예시
         }
 
+        shuffledAllSkillList = ShuffleSkillList(allSkillList);
 
-        SkillMix(skillList);
-        PlayerSkillList = skillList;
-        EnemySkillList = enemySkillList;
-        EnemySkillObjectList = enemySkillObjectList;
+        // 적 덱 채우기
+        for (int i = 0; i < maxEnemyDeckCount; i++)
+        {
+            Managers.SkillDeck.EnemySkillDeck.AddSkillObject(shuffledAllSkillList[i]); // 다음 파트
+        }
 
-        //Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[0].Skill_ID);
-        //Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-        //Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.Name;
+        PlayerSkillObjectList = Managers.SkillDeck.PlayerSkillDeck.skillObjectList;
+        EnemySkillObjectList = Managers.SkillDeck.EnemySkillDeck.skillObjectList;
 
-        //Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[1].Skill_ID);
-        //Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-        //Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.Name;
 
-        //Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[2].Skill_ID);
-        //Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-        //Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.Name;
+        // UI 에 Skill Bind 
+        SkillUIBind();
 
-        //Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[3].Skill_ID);
-        //Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-        //Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.Name;
-
-        //Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), skillList[4].Skill_ID);
-        //Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-        //Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.Name;
         yield break;
     }
 
@@ -890,111 +827,48 @@ public class BattleScene : BaseScene
             (list[i], list[j]) = (list[j], list[i]); // Swap
         }
     }
+    public List<GameObject> ShuffleSkillList(List<GameObject> originalList)
+    {
+        return originalList.OrderBy(_ => Random.value).ToList();
+    }
+    void SkillUIBind()
+    {
+        // UI 에 Skill Bind 
+        Skill_GameObject1 = PlayerSkillObjectList[0];
+        Skill_GameObject1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
+        Skill_GameObject1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.SkillName;
+
+        Skill_GameObject2 = PlayerSkillObjectList[1];
+        Skill_GameObject2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
+        Skill_GameObject2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.SkillName;
+
+        Skill_GameObject3 = PlayerSkillObjectList[2];
+        Skill_GameObject3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
+        Skill_GameObject3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.SkillName;
+
+        Skill_GameObject4 = PlayerSkillObjectList[3];
+        Skill_GameObject4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
+        Skill_GameObject4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.SkillName;
+
+        Skill_GameObject5 = PlayerSkillObjectList[4];
+        Skill_GameObject5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
+        Skill_GameObject5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.SkillName;
+
+        Skill_GameObject6 = PlayerSkillObjectList[5];
+        Skill_GameObject6.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel6).transform, false);
+        Skill_GameObject6.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_6.SkillName;
+
+        Skill_GameObject7 = PlayerSkillObjectList[6];
+        Skill_GameObject7.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel7).transform, false);
+        Skill_GameObject7.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_7.SkillName;
+
+    }
 
     //스킬 사용후 해당 스킬 제외하고 믹스
-    IEnumerator SkillUseMix(string clickSkillPanelName, GameObject ClickSkillObject)
+    IEnumerator PlayerSkillUseMix()
     {
-        //int removedIndex = PlayerSkillList.IndexOf(useSkill);
-        int removedIndex = 0;
-        // useSkill이 PlayerSkillList에 있는지 확인 후 제거
-        List<Skill> tempSkillList = new List<Skill>(PlayerSkillList);
-
-        switch (clickSkillPanelName)
-        {
-            case "PlayerSkillPanel1":
-                removedIndex = 0;
-                break;
-            case "PlayerSkillPanel2":
-                removedIndex = 1;
-                break;
-            case "PlayerSkillPanel3":
-                removedIndex = 2;
-                break;
-            case "PlayerSkillPanel4":
-                removedIndex = 3;
-                break;
-            case "PlayerSkillPanel5":
-                removedIndex = 4;
-                break;
-        }
-        tempSkillList.RemoveAt(0);
-        tempSkillList.RemoveAt(0);
-        tempSkillList.RemoveAt(0);
-        tempSkillList.RemoveAt(0);
-        tempSkillList.RemoveAt(0);
-
-        Shuffle(tempSkillList);
-
-        // PlayerSkillList에서 해당 스킬 제거
-        PlayerSkillList.RemoveAt(removedIndex);
-        // 새로운 스킬을 PlayerSkillList의 제거된 위치에 추가
-        if (tempSkillList.Count > 0)
-        {
-            PlayerSkillList.Insert(removedIndex, tempSkillList[0]);
-        }
-        else
-        {
-            Debug.Log("SkillUseMix : tempSkillList에 교체할 스킬이 없음");
-        }
-
-        Destroy(ClickSkillObject);
-
-        switch (clickSkillPanelName)
-        {
-            //case "PlayerSkillPanel1":
-            //    Skill_1 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].);
-            //    Skill_1.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-            //    Skill_1.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_1.SkillName;
-            //    break;
-            //case "PlayerSkillPanel2":
-            //    Skill_2 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
-            //    Skill_2.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-            //    Skill_2.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_2.SkillName;
-            //    break;
-            //case "PlayerSkillPanel3":
-            //    Skill_3 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
-            //    Skill_3.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-            //    Skill_3.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_3.SkillName;
-            //    break;
-            //case "PlayerSkillPanel4":
-            //    Skill_4 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
-            //    Skill_4.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-            //    Skill_4.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_4.SkillName;
-            //    break;
-            //case "PlayerSkillPanel5":
-            //    Skill_5 = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
-            //    Skill_5.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-            //    Skill_5.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_5.SkillName;
-            //    break;
-        }
-
-        //Skill_A = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[0].Skill_ID);
-        //Skill_A.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel1).transform, false);
-        //Skill_A.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_A.Name;
-        //yield return new WaitForSeconds(0.1f);
-
-        //Destroy(Skill_B.gameObject);
-        //Skill_B = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[1].Skill_ID);
-        //Skill_B.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel2).transform, false);
-        //Skill_B.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_B.Name;
-        //yield return new WaitForSeconds(0.1f);
-
-        //Destroy(Skill_C.gameObject);
-        //Skill_C = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[2].Skill_ID);
-        //Skill_C.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel3).transform, false);
-        //Skill_C.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_C.Name;
-        //yield return new WaitForSeconds(0.1f);
-
-        //Destroy(Skill_D.gameObject);
-        //Skill_D = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[3].Skill_ID);
-        //Skill_D.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel4).transform, false);
-        //Skill_D.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_D.Name;
-        //yield return new WaitForSeconds(0.1f);
-
-        //Destroy(Skill_E.gameObject);
-        //Skill_E = Managers.Object.SpawnSkill<Skill>(new Vector3Int(0, 0, 0), PlayerSkillList[4].Skill_ID);
-        //Skill_E.transform.SetParent(UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerSkillPanel5).transform, false);
-        //Skill_E.transform.parent.GetChild(0).GetComponent<Text>().text = Skill_E.Name;
+        ShuffleSkillList(PlayerSkillObjectList);
+        SkillUIBind();
 
         yield break;
     }
