@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 9385842}
   - component: {fileID: 9385841}
   - component: {fileID: 9385840}
+  - component: {fileID: 9385843}
   m_Layer: 5
   m_Name: PlayerSkillPanel5
   m_TagString: Untagged
@@ -244,6 +245,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9385838}
   m_CullTransparentMesh: 1
+--- !u!114 &9385843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9385838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &56157105
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +776,7 @@ GameObject:
   - component: {fileID: 110460136}
   - component: {fileID: 110460135}
   - component: {fileID: 110460134}
+  - component: {fileID: 110460137}
   m_Layer: 5
   m_Name: PlayerSkillPanel4
   m_TagString: Untagged
@@ -836,6 +886,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 110460132}
   m_CullTransparentMesh: 1
+--- !u!114 &110460137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110460132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &129491524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2430,6 +2528,7 @@ GameObject:
   - component: {fileID: 542500752}
   - component: {fileID: 542500751}
   - component: {fileID: 542500750}
+  - component: {fileID: 542500753}
   m_Layer: 5
   m_Name: PlayerSkillPanel3
   m_TagString: Untagged
@@ -2539,6 +2638,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542500748}
   m_CullTransparentMesh: 1
+--- !u!114 &542500753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542500748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &590465949
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,6 +3872,7 @@ GameObject:
   - component: {fileID: 1008007829}
   - component: {fileID: 1008007828}
   - component: {fileID: 1008007827}
+  - component: {fileID: 1008007830}
   m_Layer: 5
   m_Name: PlayerSkillPanel1
   m_TagString: Untagged
@@ -3834,6 +3982,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008007825}
   m_CullTransparentMesh: 1
+--- !u!114 &1008007830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008007825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &1009661281
 GameObject:
   m_ObjectHideFlags: 0
@@ -4406,6 +4602,7 @@ GameObject:
   - component: {fileID: 1243287180}
   - component: {fileID: 1243287179}
   - component: {fileID: 1243287178}
+  - component: {fileID: 1243287181}
   m_Layer: 5
   m_Name: PlayerSkillPanel6
   m_TagString: Untagged
@@ -4515,6 +4712,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243287176}
   m_CullTransparentMesh: 1
+--- !u!114 &1243287181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243287176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &1258071568
 GameObject:
   m_ObjectHideFlags: 0
@@ -5631,6 +5876,7 @@ GameObject:
   - component: {fileID: 1531572600}
   - component: {fileID: 1531572599}
   - component: {fileID: 1531572598}
+  - component: {fileID: 1531572601}
   m_Layer: 5
   m_Name: PlayerSkillPanel2
   m_TagString: Untagged
@@ -5741,6 +5987,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531572596}
   m_CullTransparentMesh: 1
+--- !u!114 &1531572601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531572596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &1545531308
 GameObject:
   m_ObjectHideFlags: 0
@@ -5828,6 +6122,7 @@ GameObject:
   - component: {fileID: 1555711036}
   - component: {fileID: 1555711035}
   - component: {fileID: 1555711034}
+  - component: {fileID: 1555711037}
   m_Layer: 5
   m_Name: PlayerSkillPanel7
   m_TagString: Untagged
@@ -5937,6 +6232,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1555711032}
   m_CullTransparentMesh: 1
+--- !u!114 &1555711037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1555711032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ec4b0d79a60b943968057da40dca59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clan: 0
+  skillGrade: 0
+  manualName: 
+  SkillName: 
+  powerType: 0
+  attackDefense: 0
+  speedRange: 0
+  rangeType: 0
+  Description: 
+  script: 
+  element: 0
+  lineage: 0
+  category: 0
+  eSkillType: 0
+  turnCostType: 1
+  skillTarget: 0
+  energyCost: 0
+  level: 0
+  hitCount: 0
+  externalPowerWeight: 0
+  internalPowerWeight: 0
+  speed: 0
+  range: 0
+  ignoreDefense: 0
+  defenseValue: 0
+  damageMultiplier1: 0
+  attackConstant1: 0
+  damageMultiplier2: 0
+  attackConstant2: 0
+  damageMultiplier3: 0
+  attackConstant3: 0
+  damageMultiplier4: 0
+  attackConstant4: 0
+  damageMultiplier5: 0
+  attackConstant5: 0
+  Skill_ID: 0
 --- !u!1 &1598245648
 GameObject:
   m_ObjectHideFlags: 0

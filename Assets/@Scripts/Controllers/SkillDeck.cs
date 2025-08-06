@@ -25,7 +25,7 @@ public class SkillDeck : MonoBehaviour
 
         if (skillObjectList.Count >= maxSlotCount)
         {
-            Debug.LogError("[SkillDeck] Add 실패: maxSlotCount 초과");
+            Debug.Log("[SkillDeck] Add 실패: maxSlotCount 초과");
             return false;
         }
         Debug.Log($"[SkillDeck] Add 성공: Skill ID :{skill.Skill_ID}");

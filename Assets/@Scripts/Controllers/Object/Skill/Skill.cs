@@ -137,11 +137,11 @@ public class Skill : BaseObject
         set => externalPowerWeight = value;
     }
 
-    [SerializeField] private float internalPowerWeight;                                                 // 내공가중치
-    public float InternalPowerWeight
+    [SerializeField] private float innerPowerWeight;                                                 // 내공가중치
+    public float InnerPowerWeight
     {
-        get => internalPowerWeight;
-        set => internalPowerWeight = value;
+        get => innerPowerWeight;
+        set => innerPowerWeight = value;
     }
 
     [SerializeField] private int speed;                                                                 // 속도
@@ -265,7 +265,7 @@ public class Skill : BaseObject
     //[SerializeField]public int Level { get; set; }                                                                  // 레벨
     //[SerializeField]public int HitCount { get; set; }                                                               // 타격횟수
     //[SerializeField]public float ExternalPowerWeight { get; set; }                                                  // 외공가중치
-    //[SerializeField]public float InternalPowerWeight { get; set; }                                                  // 내공가중치
+    //[SerializeField]public float InnerPowerWeight { get; set; }                                                  // 내공가중치
     //[SerializeField]public int Speed { get; set; }                                                                  // 속도
     //[SerializeField]public int Range { get; set; }                                                                  // 사거리
     //[SerializeField]public EDefenseIgnore IgnoreDefense { get; set; } = EDefenseIgnore.IgnoreNo;                    // 방어무시
@@ -323,7 +323,7 @@ public class Skill : BaseObject
         Range = data.Range;
         DefenseValue = data.DefenseValue;
         ExternalPowerWeight = data.ExternalPowerWeight;
-        InternalPowerWeight = data.InternalPowerWeight;
+        InnerPowerWeight = data.InnerPowerWeight;
 
         DamageMultiplier1 = data.DamageMultiplier1;
         DamageMultiplier2 = data.DamageMultiplier2;
@@ -336,6 +336,52 @@ public class Skill : BaseObject
         AttackConstant3 = data.AttackConstant3;
         AttackConstant4 = data.AttackConstant4;
         AttackConstant5 = data.AttackConstant5;
+    }
+
+    public void CloneSkill(Skill skill)
+    {
+        Skill_ID = skill.Skill_ID;
+        SkillName = skill.SkillName;
+        ManualName = skill.ManualName;
+        Description = skill.Description;
+        Script = skill.Script;
+
+        // 정수 → Enum 변환
+        Clan = (EClan)skill.Clan;
+        SkillGrade = (ESkillGrade)skill.SkillGrade;
+        PowerType = (ESkillPowerType)skill.PowerType;
+        AttackDefense = (ESkillAttackDefense)skill.AttackDefense;
+        SpeedRange = (ESkillSpeedRange)skill.SpeedRange;
+        RangeType = (ESkillRangeType)skill.RangeType;
+        Element = (EElement)skill.Element;
+        Lineage = (ELineage)skill.Lineage;
+        Category = (ESkillCategory)skill.Category;
+        ESkillType = (ESkillType)skill.ESkillType;
+        TurnCostType = (ETurnCostType)skill.TurnCostType;
+        SkillTarget = (ESkillTarget)skill.SkillTarget;
+        IgnoreDefense = (EDefenseIgnore)skill.IgnoreDefense;
+
+        // 숫자/실수 타입
+        EnergyCost = skill.EnergyCost;
+        Level = skill.Level;
+        HitCount = skill.HitCount;
+        Speed = skill.Speed;
+        Range = skill.Range;
+        DefenseValue = skill.DefenseValue;
+        ExternalPowerWeight = skill.ExternalPowerWeight;
+        InnerPowerWeight = skill.InnerPowerWeight;
+
+        DamageMultiplier1 = skill.DamageMultiplier1;
+        DamageMultiplier2 = skill.DamageMultiplier2;
+        DamageMultiplier3 = skill.DamageMultiplier3;
+        DamageMultiplier4 = skill.DamageMultiplier4;
+        DamageMultiplier5 = skill.DamageMultiplier5;
+
+        AttackConstant1 = skill.AttackConstant1;
+        AttackConstant2 = skill.AttackConstant2;
+        AttackConstant3 = skill.AttackConstant3;
+        AttackConstant4 = skill.AttackConstant4;
+        AttackConstant5 = skill.AttackConstant5;
     }
     protected override void UpdateAnimation()
     {

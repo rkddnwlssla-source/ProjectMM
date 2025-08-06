@@ -51,7 +51,14 @@ public class UI_BattleScene : UI_Scene
         EnemyStaminaText,                    //  적 기력 숫자 표기
         //PlayerDamagedText,                //  Damage 발생 Text , Player가 피격시 발생
         //EnemyDamagedText,                 //  Damage 발생 Text , enemy가 피격시 발생
-
+        
+        PlayerSkillText1,                  //  player 스킬 이름표기(공격)
+        PlayerSkillText2,                  //  player 스킬 이름표기(방어)
+        PlayerSkillText3,                  //  player 스킬 이름표기
+        PlayerSkillText4,                  //  player 스킬 이름표기
+        PlayerSkillText5,                  //  player 스킬 이름표기
+        PlayerSkillText6,                  //  player 스킬 이름표기
+        PlayerSkillText7,                  //  player 스킬 이름표기
     }
 
     public enum Sliders
