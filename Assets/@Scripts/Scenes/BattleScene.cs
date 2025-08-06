@@ -23,8 +23,10 @@ public class BattleScene : BaseScene
     private string BattleText;                               // Battle 중 표시되는 text 내용
     private bool PlayerSkillRunning;                         // 플레이어 스킬 시전중
     private bool EnemySkillRunning;                          // 적 스킬 시전중
-    private bool PlayerTurnEnd;                              // 플레이어 턴소모 스킬 사용
-    private bool EnemyTurnEnd;                               // 적 턴소모 스킬 사용
+    private bool PlayerTurnSkillUse;                         // 플레이어 턴소모 스킬 사용
+    private bool EnemyTurnSkillUse;                          // 적 턴소모 스킬 사용
+    private bool PlayerTurnEnd;                              // 플레이어 턴종료
+    private bool EnemyTurnEnd;                              // 적 턴종료
 
 
 
@@ -226,10 +228,14 @@ public class BattleScene : BaseScene
 
     void UIUpdate()
     {
-        UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerHpText).text = TotalPlayer_Hp.ToString("F0");
-        UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerStaminaText).text = TotalPlayer_Stamina.ToString("F0");
-        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyHpText).text = TotalEnemy_Hp.ToString("F0");
-        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyStaminaText).text = TotalEnemy_Stamina.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerHpText).text = CurrentPlayer_Hp.ToString("F0") + " / " + TotalPlayer_Hp.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.PlayerStaminaText).text = CurrentPlayer_Stamina.ToString("F0") + " / " + TotalPlayer_Stamina.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyHpText).text = CurrentEnemy_Hp.ToString("F0") + " / " + TotalEnemy_Hp.ToString("F0");
+        UI_BattleScene.GetText((int)UI_BattleScene.Texts.EnemyStaminaText).text = CurrentEnemy_Stamina.ToString("F0") + " / " + TotalEnemy_Stamina.ToString("F0");
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerHpSlider).GetComponent<Slider>().value = CurrentPlayer_Hp / TotalPlayer_Hp;
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.PlayerStaminaSlider).GetComponent<Slider>().value = CurrentPlayer_Stamina / TotalPlayer_Stamina;
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.EnemyHpSlider).GetComponent<Slider>().value = CurrentEnemy_Hp / TotalEnemy_Hp;
+        UI_BattleScene.GetObject((int)UI_BattleScene.GameObjects.EnemyStaminaSlider).GetComponent<Slider>().value = CurrentEnemy_Stamina / TotalEnemy_Stamina;
     }
     void BattleStateInit()  //Battle 상태 초기 Init
     {
@@ -260,6 +266,7 @@ public class BattleScene : BaseScene
         {
             PlayerObject.ExternalPower_Level = g.Simulation_Player_Stamina_Level;
             PlayerObject.InnerPower_Level = g.Simulation_Player_InnerPower_Level;
+            PlayerObject.SetTotalPower();
         }
 
         // ===== 총합 스탯 (Realm 보너스 포함된 계산 함수 사용) =====
@@ -292,6 +299,7 @@ public class BattleScene : BaseScene
         CurrentPlayer_StaminaRecoveryCount = TotalPlayer_StaminaRecoveryCount;
         CurrentPlayer_SkillRerollCount = TotalPlayer_SkillRerollCount;
         CurrentPlayer_DefenseRate = TotalPlayer_DefenseRate;
+        CurrentPlayer_SkillDefenseMultiplier = 0;
 
         playerInitOK = true;
     }
@@ -308,11 +316,12 @@ public class BattleScene : BaseScene
         clone.SetActive(false); // 씬에서 안 보이게
 
 
-        // Simulation일땐 선택된 적 따라서... 변경필요, 임시로 10고정
+        // Simulation일땐 선택된 적 따라서... 변경필요, 임시로 5고정
         if (g.Simulation_Battle)
         {
-            EnemyObject.ExternalPower_Level = 10;
-            EnemyObject.InnerPower_Level = 10;
+            EnemyObject.ExternalPower_Level = 5;
+            EnemyObject.InnerPower_Level = 5;
+            EnemyObject.GetTotalPower();
         }
 
         // ===== 총합 스탯 (Realm 보너스 포함된 계산 함수 사용) =====
@@ -346,7 +355,7 @@ public class BattleScene : BaseScene
         CurrentEnemy_StaminaRecoveryCount = TotalEnemy_StaminaRecoveryCount;
         CurrentEnemy_SkillRerollCount = TotalEnemy_SkillRerollCount;
         CurrentEnemy_DefenseRate = TotalEnemy_DefenseRate;
-
+        CurrentEnemy_SkillDefenseMultiplier = 0;
         enemyInitOK = true;
     }
 
@@ -362,11 +371,16 @@ public class BattleScene : BaseScene
                 break;
             case (int)BattleState.SelectState:
                 {
+                    StartCoroutine(PlayerSkillUseMix());
                     //초기화 단계
+                    PlayerTurnSkillUse = false;
+                    EnemyTurnSkillUse = false;
                     PlayerTurnEnd = false;
                     EnemyTurnEnd = false;
                     PlayerAttackTimes = 1;
                     EnemyAttackTimes = 1;
+                    CurrentPlayer_SkillDefenseMultiplier = 0;
+                    CurrentEnemy_SkillDefenseMultiplier = 0;
                     BattleStateMainNum = (int)BattleState.SkillSelectState;
                 }
                 break;
@@ -375,21 +389,21 @@ public class BattleScene : BaseScene
                     // 스킬 사용 단계
 
                     //플레이어 턴소모 스킬 입력시 적 스킬 입력 자동 진행
-                    if (PlayerTurnEnd)
+                    if (PlayerTurnSkillUse)
                     {
                         if (!EnemySkillRunning)
                         {
-                            StartCoroutine(EnemySkillClick());
+                            StartCoroutine(EnemySkillClick());  // -> 플레이어 스킬쓰기전에 이미 적행동 입력되어지게끔
                         }
                     }
                     // 턴소모 스킬 입력 대기
-                    if (PlayerTurnEnd && EnemyTurnEnd)
+                    if (PlayerTurnSkillUse && EnemyTurnSkillUse)
                     {
                         BattleStateMainNum = (int)BattleState.AttackSpeedCompareTurnState;
                     }
                 }
                 break;
-            case (int)BattleState.AttackSpeedCompareTurnState:
+            case (int)BattleState.AttackSpeedCompareTurnState:  //경합단계
                 {
                     // 속도 or 상태 비교후 Player Turn or EnemyTurn
                     if (PlayerClickSkill_Temp.Speed >= EnemyClickSkill_Temp.Speed)
@@ -408,18 +422,27 @@ public class BattleScene : BaseScene
                     //Player 공격 단계
 
                     // Player 행동
-                    if (!PlayerSkillRunning)
+                    if (PlayerAttackTimes >= 1)
                     {
-                        StartCoroutine(PlayerSkillRun());
-                        PlayerAttackTimes--;
-                    }
-                    if (EnemyAttackTimes >= 1)
-                    {
-                        BattleStateMainNum = (int)BattleState.EnemyAttackTurnState;
+                        if (!PlayerSkillRunning)
+                        {
+                            StartCoroutine(PlayerSkillRun());
+                            PlayerAttackTimes--;
+                        }
                     }
                     else
                     {
-                        BattleStateMainNum = (int)BattleState.SelectState;
+                        if (PlayerTurnEnd)
+                        {
+                            if (EnemyAttackTimes >= 1)
+                            {
+                                BattleStateMainNum = (int)BattleState.EnemyAttackTurnState;
+                            }
+                            else
+                            {
+                                BattleStateMainNum = (int)BattleState.SelectState;
+                            }
+                        }
                     }
                 }
                 break;
@@ -428,18 +451,27 @@ public class BattleScene : BaseScene
                     //Enemy 공격 단계
 
                     // Enemy 행동
-                    if (!EnemySkillRunning)
+                    if (EnemyAttackTimes >= 1)
                     {
-                        StartCoroutine(EnemySkillRun());
-                        EnemyAttackTimes--;
-                    }
-                    if (PlayerAttackTimes >= 1)
-                    {
-                        BattleStateMainNum = (int)BattleState.PlayerAttackTurnState;
+                        if (!EnemySkillRunning)
+                        {
+                            StartCoroutine(EnemySkillRun());
+                            EnemyAttackTimes--;
+                        }
                     }
                     else
                     {
-                        BattleStateMainNum = (int)BattleState.SelectState;
+                        if (EnemyTurnEnd)
+                        {
+                            if (PlayerAttackTimes >= 1)
+                            {
+                                BattleStateMainNum = (int)BattleState.PlayerAttackTurnState;
+                            }
+                            else
+                            {
+                                BattleStateMainNum = (int)BattleState.SelectState;
+                            }
+                        }
                     }
                 }
                 break;
@@ -483,9 +515,13 @@ public class BattleScene : BaseScene
         // 턴 소모 스킬일경우, 경합단계에서 사용 위해 임시저장, 별도 메소드 태울듯
         if (PlayerClickSkill.TurnCostType == ETurnCostType.Turn)
         {
-            PlayerTurnEnd = true;
+            PlayerTurnSkillUse = true;
             PlayerClickSkill_Temp = PlayerClickSkill;
             PlayerClickSkillObject_Temp = PlayerClickSkillObject;
+            PlayerSkillRunning = false;
+            // 에너지 소모
+            CurrentPlayer_Stamina -= clickSkillRequiredStamina;
+            yield return new WaitForSeconds(0.5f);
             yield break;
         }
 
@@ -495,8 +531,8 @@ public class BattleScene : BaseScene
         // 스킬 횟수 보고 연속 사용 
         StartCoroutine(PlayerSkillRun());
 
-        // 스킬 사용후 덱 Mix
-        StartCoroutine(PlayerSkillUseMix());
+        //// 스킬 사용후 덱 Mix
+        //StartCoroutine(PlayerSkillUseMix());
 
         yield break;
 
@@ -530,9 +566,13 @@ public class BattleScene : BaseScene
         // 턴 소모 스킬일경우, 경합단계에서 사용 위해 임시저장, 별도 메소드 태울듯
         if (EnemyClickSkill.TurnCostType == ETurnCostType.Turn)
         {
-            EnemyTurnEnd = true;
+            EnemyTurnSkillUse = true;
             EnemyClickSkill_Temp = EnemyClickSkill;
             EnemyClickSkillObject_Temp = EnemyClickSkillObject;
+            EnemySkillRunning = false;
+            // 에너지 소모
+            CurrentEnemy_Stamina -= clickSkillRequiredStamina;
+            yield return new WaitForSeconds(0.5f);
             yield break;
         }
 
@@ -559,14 +599,28 @@ public class BattleScene : BaseScene
 
                 List<float> attackConstants = new List<float>();
                 List<float> damageMultipliers = new List<float>();
-                for (int i = 1; i <= 5; i++)
-                {
-                    var atkField = PlayerClickSkill.GetType().GetField($"AttackConstant{i}");
-                    var dmgField = PlayerClickSkill.GetType().GetField($"DamageMultiplier{i}");
 
-                    attackConstants.Add(atkField != null ? (float)atkField.GetValue(PlayerClickSkill) : 0f);
-                    damageMultipliers.Add(dmgField != null ? (float)dmgField.GetValue(PlayerClickSkill) : 0f);
-                }
+                // 왜안되냐
+                //for (int i = 1; i <= 5; i++)
+                //{
+                //    var atkField = PlayerClickSkill.GetType().GetField($"AttackConstant{i}");
+                //    var dmgField = PlayerClickSkill.GetType().GetField($"DamageMultiplier{i}");
+
+                //    attackConstants.Add(atkField != null ? (float)atkField.GetValue(PlayerClickSkill) : 0f);
+                //    damageMultipliers.Add(dmgField != null ? (float)dmgField.GetValue(PlayerClickSkill) : 0f);
+                //}
+
+                //일단수동으로
+                attackConstants.Add(PlayerClickSkill.AttackConstant1);
+                attackConstants.Add(PlayerClickSkill.AttackConstant2);
+                attackConstants.Add(PlayerClickSkill.AttackConstant3);
+                attackConstants.Add(PlayerClickSkill.AttackConstant4);
+                attackConstants.Add(PlayerClickSkill.AttackConstant5);
+                damageMultipliers.Add(PlayerClickSkill.DamageMultiplier1);
+                damageMultipliers.Add(PlayerClickSkill.DamageMultiplier2);
+                damageMultipliers.Add(PlayerClickSkill.DamageMultiplier3);
+                damageMultipliers.Add(PlayerClickSkill.DamageMultiplier4);
+                damageMultipliers.Add(PlayerClickSkill.DamageMultiplier5);
 
                 while (hitCount < PlayerClickSkill.HitCount)  //공격 횟수
                 {
@@ -574,12 +628,12 @@ public class BattleScene : BaseScene
 
                     // 상대 방어율 = 타격 대상 방어력 / (타격 대상 방어력 + 방어상수)
                     float defRate = CalculateDefenseRate(CurrentEnemy_DefensePower, CurrentEnemy_DefenseConstant);
-                    // 상대 방어량 = 상대 방어 스킬 사용시 방어 스킬 방어력 배율 *캐릭터 방어력
+                    // 상대 방어량 = 상대 방어 스킬 사용시 방어 스킬 방어력 배율(방어스킬 안쓰면 0) *캐릭터 방어력 
                     float defValue = CurrentEnemy_SkillDefenseMultiplier * CurrentEnemy_DefensePower;
                     // 스킬공격상수
-                    float attackConstant = attackConstants[hitCount];
+                    float attackConstant = attackConstants[hitCount - 1];
                     // 스킬공격배율
-                    float damageMultiplier = damageMultipliers[hitCount];
+                    float damageMultiplier = damageMultipliers[hitCount - 1];
                     // 이번공격 크리티컬인지
                     bool isCritical = Random.value < (CurrentPlayer_Critical / 100);
 
@@ -592,7 +646,7 @@ public class BattleScene : BaseScene
 
                     // 3. 최종 피해 (타격 당 최종 피해량)
                     float finalDamage = CalculateFinalDamage(effectiveDamage, defRate);
-
+                    finalDamage = Mathf.FloorToInt(finalDamage);
 
                     // Damage 적용
                     CurrentEnemy_Hp = CurrentEnemy_Hp - finalDamage;
@@ -622,7 +676,10 @@ public class BattleScene : BaseScene
                 break;
 
         }
-
+        if (PlayerTurnSkillUse)
+        {
+            PlayerTurnEnd = true;
+        }
         PlayerSkillRunning = false;
         yield break;
     }
@@ -640,14 +697,26 @@ public class BattleScene : BaseScene
 
                 List<float> attackConstants = new List<float>();
                 List<float> damageMultipliers = new List<float>();
-                for (int i = 1; i <= 5; i++)
-                {
-                    var atkField = EnemyClickSkill.GetType().GetField($"AttackConstant{i}");
-                    var dmgField = EnemyClickSkill.GetType().GetField($"DamageMultiplier{i}");
+                //for (int i = 1; i <= 5; i++)
+                //{
+                //    var atkField = EnemyClickSkill.GetType().GetField($"AttackConstant{i}");
+                //    var dmgField = EnemyClickSkill.GetType().GetField($"DamageMultiplier{i}");
 
-                    attackConstants.Add(atkField != null ? (float)atkField.GetValue(PlayerClickSkill) : 0f);
-                    damageMultipliers.Add(dmgField != null ? (float)dmgField.GetValue(PlayerClickSkill) : 0f);
-                }
+                //    attackConstants.Add(atkField != null ? (float)atkField.GetValue(PlayerClickSkill) : 0f);
+                //    damageMultipliers.Add(dmgField != null ? (float)dmgField.GetValue(PlayerClickSkill) : 0f);
+                //}
+
+                //일단수동으로
+                attackConstants.Add(EnemyClickSkill.AttackConstant1);
+                attackConstants.Add(EnemyClickSkill.AttackConstant2);
+                attackConstants.Add(EnemyClickSkill.AttackConstant3);
+                attackConstants.Add(EnemyClickSkill.AttackConstant4);
+                attackConstants.Add(EnemyClickSkill.AttackConstant5);
+                damageMultipliers.Add(EnemyClickSkill.DamageMultiplier1);
+                damageMultipliers.Add(EnemyClickSkill.DamageMultiplier2);
+                damageMultipliers.Add(EnemyClickSkill.DamageMultiplier3);
+                damageMultipliers.Add(EnemyClickSkill.DamageMultiplier4);
+                damageMultipliers.Add(EnemyClickSkill.DamageMultiplier5);
 
                 while (hitCount < EnemyClickSkill.HitCount)  //공격 횟수
                 {
@@ -655,12 +724,12 @@ public class BattleScene : BaseScene
 
                     // 상대 방어율 = 타격 대상 방어력 / (타격 대상 방어력 + 방어상수)
                     float defRate = CalculateDefenseRate(CurrentPlayer_DefensePower, CurrentPlayer_DefenseConstant);
-                    // 상대 방어량 = 상대 방어 스킬 사용시 방어 스킬 방어력 배율 *캐릭터 방어력
+                    // 상대 방어량 = 상대 방어 스킬 사용시 방어 스킬 방어력 배율(방어스킬 안쓰면 0) *캐릭터 방어력
                     float defValue = CurrentPlayer_SkillDefenseMultiplier * CurrentPlayer_DefensePower;
                     // 스킬공격상수
-                    float attackConstant = attackConstants[hitCount];
+                    float attackConstant = attackConstants[hitCount - 1];
                     // 스킬공격배율
-                    float damageMultiplier = damageMultipliers[hitCount];
+                    float damageMultiplier = damageMultipliers[hitCount - 1];
                     // 이번공격 크리티컬인지
                     bool isCritical = Random.value < (CurrentEnemy_Critical / 100);
 
@@ -673,7 +742,7 @@ public class BattleScene : BaseScene
 
                     // 3. 최종 피해 (타격 당 최종 피해량)
                     float finalDamage = CalculateFinalDamage(effectiveDamage, defRate);
-
+                    finalDamage = Mathf.FloorToInt(finalDamage);
 
                     // Damage 적용
                     CurrentPlayer_Hp = CurrentPlayer_Hp - finalDamage;
@@ -703,7 +772,10 @@ public class BattleScene : BaseScene
                 break;
 
         }
-
+        if (EnemyTurnSkillUse)
+        {
+            EnemyTurnEnd = true;
+        }
         EnemySkillRunning = false;
         yield break;
     }
@@ -965,7 +1037,8 @@ public class BattleScene : BaseScene
     //스킬 사용후 해당 스킬 제외하고 믹스
     IEnumerator PlayerSkillUseMix()
     {
-        ShuffleSkillList(PlayerSkillObjectList);
+        PlayerSkillObjectList = ShuffleSkillList(PlayerSkillObjectList);
+        EnemySkillObjectList = ShuffleSkillList(EnemySkillObjectList);
         PlayerSkillList = SkillObjectToList(PlayerSkillObjectList);
         EnemySkillList = SkillObjectToList(EnemySkillObjectList);
         SkillUIBind();

@@ -229,7 +229,7 @@ namespace Data
         public int HitCount;                         // 타격횟수
 
         public float ExternalPowerWeight;            // 외공가중치
-        public float InternalPowerWeight;            // 내공가중치
+        public float InnerPowerWeight;               // 내공가중치
 
         public int Speed;                            // 속도
         public int Range;                            // 사거리

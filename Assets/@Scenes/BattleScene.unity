@@ -277,7 +277,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -918,7 +918,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -2090,7 +2090,7 @@ GameObject:
   - component: {fileID: 404592160}
   - component: {fileID: 404592161}
   m_Layer: 5
-  m_Name: HpSlider
+  m_Name: PlayerHpSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2670,7 +2670,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -4014,7 +4014,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -4744,7 +4744,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -4771,7 +4771,7 @@ GameObject:
   - component: {fileID: 1258071569}
   - component: {fileID: 1258071570}
   m_Layer: 5
-  m_Name: HpSlider
+  m_Name: EnemyHpSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5339,7 +5339,7 @@ GameObject:
   - component: {fileID: 1428946705}
   - component: {fileID: 1428946706}
   m_Layer: 5
-  m_Name: StaminaSlider
+  m_Name: PlayerStaminaSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5524,7 +5524,7 @@ GameObject:
   - component: {fileID: 1441519370}
   - component: {fileID: 1441519371}
   m_Layer: 5
-  m_Name: StaminaSlider
+  m_Name: EnemyStaminaSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6019,7 +6019,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0
@@ -6264,7 +6264,7 @@ MonoBehaviour:
   level: 0
   hitCount: 0
   externalPowerWeight: 0
-  internalPowerWeight: 0
+  innerPowerWeight: 0
   speed: 0
   range: 0
   ignoreDefense: 0

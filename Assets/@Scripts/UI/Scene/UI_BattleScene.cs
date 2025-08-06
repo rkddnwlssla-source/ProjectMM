@@ -29,6 +29,10 @@ public class UI_BattleScene : UI_Scene
         //EnemyBuffPanel,                   //  적 버프및 디버프 확인 가능한, 클릭시 상세 정보 표기
         //PlayerDamagedImagePanel,          //  Player 피격시 발생되는 Image 표기용
         //EnemyDamagedImagePanel,           //  적 피격시 발생되는 Image 표기용
+        PlayerHpSlider,
+        PlayerStaminaSlider,
+        EnemyHpSlider,
+        EnemyStaminaSlider,
 
     }
 
@@ -63,6 +67,10 @@ public class UI_BattleScene : UI_Scene
 
     public enum Sliders
     {
+        //PlayerHpSlider,
+        //PlayerStaminaSlider,
+        //EnemyHpSlider,
+        //EnemyStaminaSlider,
         //슬라이더 안씀
         //PlayerHpSlider,                     //  플레이어 체력 게이지 UI
         //EnemyHpSlider,                     

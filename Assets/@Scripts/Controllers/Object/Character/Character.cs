@@ -439,6 +439,10 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     {
         return Mathf.RoundToInt(skillRerollCount) + skillRerollCount_bonus_realm;
     }
+    public void SetTotalPower()
+    {
+        totalPower_Level = innerPower_Level + externalPower_Level;
+    }
     public int GetTotalPower()
     {
         return innerPower_Level + externalPower_Level;
