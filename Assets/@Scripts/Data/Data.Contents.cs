@@ -237,8 +237,8 @@ namespace Data
         public int DefenseValue;
 
 
-        public float DamageMultiplier1;
-        public int AttackConstant1;
+        public float DamageMultiplier1;              // 공격계수
+        public int AttackConstant1;                  // 공격상수
         public float DamageMultiplier2;
         public int AttackConstant2;
         public float DamageMultiplier3;
@@ -263,5 +263,96 @@ namespace Data
         }
     }
 
+    [Serializable]
+    public class SkillHitEffectLinkData                         // 실제 효과가 아닌, 스킬이랑 효과 연결
+    {
+        public int DataTemplateID;                              // 소스내부 전역구분 SkillHitEffectLinkData -> 임시로 60001 번부터 시작
+        public string SkillName;                                // 연결된 스킬 ID
 
+        public int HitOrder;                                    // 타격 순서 (1타, 2타 등)
+        public int EffectOrder;                                 // 효과 순서 (여러 효과 순차 적용)
+
+        public string EffectName;                               // 효과 이름
+        public int Duration;                                    // 지속 시간 (턴 단위)
+        public int MaxStack;                                    // 최대 중첩 수
+
+        public EEffectTriggerCondition TriggerCondition;        // 트리거 조건 (예: 적 체력 50% 이하 등)
+        public EEffectTriggerTiming TriggerTiming;              // 트리거 타이밍 (예: 타격 직후, 상태 이상 후 등)
+
+        public float Probability;                               // 발동 확률 % 기준
+        public EEffectTarget TargetType;                        // 발동 대상 
+    }
+    [Serializable]
+    public class SkillHitEffectDataLoader : ILoader<int, SkillHitEffectLinkData>
+    {
+        public List<SkillHitEffectLinkData> SkillHitEffectList = new List<SkillHitEffectLinkData>();
+
+        public Dictionary<int, SkillHitEffectLinkData> MakeDict()
+        {
+            Dictionary<int, SkillHitEffectLinkData> dict = new Dictionary<int, SkillHitEffectLinkData>();
+            foreach (SkillHitEffectLinkData data in SkillHitEffectList)
+                dict.Add(data.DataTemplateID, data);
+            return dict;
+        }
+    }
+    [Serializable]
+    public class SkillNormalEffectLinkData                      // 실제 효과가 아닌, 스킬이랑 효과 연결
+    {
+        public int DataTemplateID;                              // 소스내부 전역구분 SkillNormalEffectLinkData -> 임시로 70001 번부터 시작
+        public string SkillName;                                // 연결된 스킬 ID
+
+        public int EffectOrder;                                 // 효과 순서 (1, 2, 3... 순차 적용)
+
+        public string EffectName;                               // 효과 이름
+        public int Duration;                                    // 지속 시간 (턴 단위)
+        public int MaxStack;                                    // 최대 중첩 수
+
+        public EEffectTriggerCondition TriggerCondition;        // 트리거 조건
+        public EEffectTriggerTiming TriggerTiming;              // 트리거 타이밍
+
+        public float Probability;                               // 발동 확률 % 기준
+        public EEffectTarget TargetType;                        // 발동 대상 
+    }
+    [Serializable]
+    public class SkillNormalEffectDataLoader : ILoader<int, SkillNormalEffectLinkData>
+    {
+        public List<SkillNormalEffectLinkData> SkillNormalEffectList = new List<SkillNormalEffectLinkData>();
+
+        public Dictionary<int, SkillNormalEffectLinkData> MakeDict()
+        {
+            Dictionary<int, SkillNormalEffectLinkData> dict = new Dictionary<int, SkillNormalEffectLinkData>();
+            foreach (SkillNormalEffectLinkData data in SkillNormalEffectList)
+                dict.Add(data.DataTemplateID, data);
+            return dict;
+        }
+    }
+
+    [Serializable]
+    public class SkillEffectData
+    {
+        public int DataTemplateID;                              // 소스내부 전역구분 SkillEffectData -> 임시로 80001 번부터 시작
+        public string EffectName;                               // 효과명
+        public EEffectType EffectType;                          // 타입 stat/damage/heal
+        public EEffectTarget TargetType;                        // 대상 (자신,상대)
+        public EEffectStat StatType;                            // 능력치 공격력,방어력,hp etc
+        public EEffectBaseStat BaseStatType;                    // 기본능력치 효과 기준되는 능력치
+        public float BaseRatio;                                 // 기본 계수
+        public EEffectValueType ValueType;                      // 값타입 고정값, 퍼센트값
+        public float Value;                                     // 값
+        public string SKillEffectName;                          // 상태명 적용되는 상태 이름
+        public string Description;                              // 설명
+    }
+    [Serializable]
+    public class SkillEffectDataLoader : ILoader<int, SkillEffectData>
+    {
+        public List<SkillEffectData> EffectList = new List<SkillEffectData>();
+
+        public Dictionary<int, SkillEffectData> MakeDict()
+        {
+            Dictionary<int, SkillEffectData> dict = new Dictionary<int, SkillEffectData>();
+            foreach (SkillEffectData data in EffectList)
+                dict.Add(data.DataTemplateID, data);
+            return dict;
+        }
+    }
 }

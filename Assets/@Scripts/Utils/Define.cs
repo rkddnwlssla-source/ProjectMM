@@ -76,6 +76,7 @@ public static class Define
     }
 
 
+    #region Skill 관련
     // SKill 관련
 
     public enum EElement
@@ -361,6 +362,66 @@ public static class Define
         [Description("살문")]
         Salmoon
     }
+    #endregion
+    #region SkillEffect
+    public enum EEffectTriggerCondition         //트리거조건
+    {
+        on_hit,
+        on_critical,
+    }
+
+    public enum EEffectTriggerTiming            //트리거타이밍
+    {
+        after,
+        before,
+    }
+
+    public enum EEffectTarget                   //대상
+    {
+        Self,
+        Enemy,
+    }
+    public enum EEffectType
+    {
+        None = 0,
+        Stat = 1,             
+        Damage = 2,           
+        Heal = 3,  
+    }
+    public enum EEffectStat
+    {
+        None = 0,
+        HP = 1,                          // 체력
+        Stamina = 2,                     // 기력 (에너지)
+        AttackPower = 3,                 // 공격력
+        DefensePower = 4,                // 방어력
+        CriticalRate = 5,                // 치명타율
+        CriticalDamage = 6,              // 치명피해율
+        HitRate = 7,                     // 정확도 (명중률)
+        Speed = 8,                       // 속도
+        ExternalPowerLevel = 9,          // 외공레벨
+        InnerPowerLevel = 10,            // 내공레벨
+        SkillRerollCount = 11,           // 스킬 리롤 기회
+        StaminaRecoveryCount = 12,       // 기력 회복 횟수
+    }
+    public enum EEffectBaseStat
+    {
+        None = 0,
+        AttackPower = 1,                 // 공격력
+        Speed = 2,                       // 속도
+        Strength = 3,                    // 힘
+        InnerPowerLevel = 4,             // 내공레벨
+        ExternalPowerLevel = 5,          // 외공레벨
+
+    }
+    public enum EEffectValueType
+    {
+        Fixed = 0,                      // 고정 수치
+        Percent = 1,                    // 비율 적용 (ex: MaxHP * 0.1)
+    } 
+    #endregion
+
+
 
     public enum BattleLevel  // Battle에 사용될 파라미터값들  
     {

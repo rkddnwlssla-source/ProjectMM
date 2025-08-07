@@ -100,6 +100,26 @@ public static class Extension
         canvasGroup.alpha = 0f;
         canvasGroup.gameObject.SetActive(false);
     }
+    public static void SetImageAlpha(this Image image, float alpha)
+    {
+        if (image == null) return;
+
+        Color color = image.color;
+        color.a = Mathf.Clamp01(alpha); // 0 ~ 1 사이로 안전하게 제한
+        image.color = color;
+    }
+
+    public static void SetInteractable(this GameObject go, bool isInteractable)
+    {
+        if (go == null) return;
+
+        CanvasGroup group = go.GetComponent<CanvasGroup>();
+        if (group == null)
+            group = go.AddComponent<CanvasGroup>();
+
+        group.interactable = isInteractable;
+        group.blocksRaycasts = isInteractable;
+    }
 
     public static IEnumerator MoveRect(this GameObject panel, float movePosX, float movePosY, float moveDuration)
     {

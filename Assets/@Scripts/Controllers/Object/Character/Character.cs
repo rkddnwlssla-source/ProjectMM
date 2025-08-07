@@ -88,13 +88,21 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     public int ExternalPower_Level   // 외공 레벨
     {
         get => externalPower_Level;
-        set => externalPower_Level = (value < 0) ? 0 : value;
+        set
+        {
+            externalPower_Level = Mathf.Max(0, value);
+            UpdateTotalPower();  // 자동 갱신
+        }
     }
 
     public int InnerPower_Level   // 내공 레벨
     {
         get => innerPower_Level;
-        set => innerPower_Level = (value < 0) ? 0 : value;
+        set
+        {
+            innerPower_Level = Mathf.Max(0, value);
+            UpdateTotalPower();  // 자동 갱신
+        }
     }
 
     public int TotalPower_Level => GetTotalPower();
@@ -385,7 +393,7 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
 
     public float GetTotalHp()
     {
-        return hp + Mathf.Pow(hp_growthvalue, totalPower_Level - 2) + hp_bonus_realm;
+        return hp * Mathf.Pow(hp_growthvalue, totalPower_Level - 2) + hp_bonus_realm;
     }
 
     public float GetTotalStamina()
@@ -439,15 +447,14 @@ public class Character : BaseObject		// 적 플레이어 NPC 과 같은 오브�
     {
         return Mathf.RoundToInt(skillRerollCount) + skillRerollCount_bonus_realm;
     }
-    public void SetTotalPower()
-    {
-        totalPower_Level = innerPower_Level + externalPower_Level;
-    }
     public int GetTotalPower()
     {
         return innerPower_Level + externalPower_Level;
     }
-
+    private void UpdateTotalPower()
+    {
+        totalPower_Level = externalPower_Level + innerPower_Level;
+    }
     public float GetDefenseRate()
     {
         return defensePower / (defensePower + defenseConstant + 0.0001f); // 0 나눗셈 방지
