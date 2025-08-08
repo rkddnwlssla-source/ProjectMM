@@ -1,3 +1,4 @@
+using Data;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,18 +34,23 @@ public class BattleScene : BaseScene
 
 
 
-    Player PlayerObject;                                     // 배틀중 사용될 player 객채
-    Enemy EnemyObject;                                       // 배틀중 사용될 Enemy 객채
-    Skill PlayerClickSkill;                                  // 현재 클릭한 스킬
-    Skill EnemyClickSkill;                                   // 현재 클릭한 스킬
-    Skill PlayerClickSkill_Temp;                             // 현재 클릭한 스킬저장용
-    Skill EnemyClickSkill_Temp;                              // 현재 클릭한 스킬저장용
-    string PlayerClickSkillName;                             // 현재 클릭한 스킬번호(순서)
-    string EnemyClickSkillName;                              // 현재 클릭한 스킬번호(순서)
-    GameObject PlayerClickSkillObject;                       // 현재 클릭한 스킬번호(순서)
-    GameObject EnemyClickSkillObject;                        // 현재 클릭한 스킬번호(순서)
-    GameObject PlayerClickSkillObject_Temp;                  // 현재 클릭한 스킬번호(순서)
-    GameObject EnemyClickSkillObject_Temp;                   // 현재 클릭한 스킬번호(순서)
+    Player PlayerObject;                                            // 배틀중 사용될 player 객채
+    Enemy EnemyObject;                                              // 배틀중 사용될 Enemy 객채
+    Skill PlayerClickSkill;                                         // 현재 클릭한 스킬
+    Skill EnemyClickSkill;                                          // 현재 클릭한 스킬
+    Skill PlayerClickSkill_Temp;                                    // 현재 클릭한 스킬저장용
+    Skill EnemyClickSkill_Temp;                                     // 현재 클릭한 스킬저장용
+    string PlayerClickSkillName;                                    // 현재 클릭한 스킬번호(순서)
+    string EnemyClickSkillName;                                     // 현재 클릭한 스킬번호(순서)
+    GameObject PlayerClickSkillObject;                              // 현재 클릭한 스킬번호(순서)
+    GameObject EnemyClickSkillObject;                               // 현재 클릭한 스킬번호(순서)
+    GameObject PlayerClickSkillObject_Temp;                         // 현재 클릭한 스킬번호(순서)
+    GameObject EnemyClickSkillObject_Temp;                          // 현재 클릭한 스킬번호(순서)
+    List<SkillHitEffectLinkData> PlayerClickHitSkillEffectList;         // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+    List<SkillHitEffectLinkData> EnemyClickHitSkillEffectList;          // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+    List<SkillNormalEffectLinkData> PlayerClickNormalSkillEffectList;   // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+    List<SkillNormalEffectLinkData> EnemyClickNormalSkillEffectList;    // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+
 
 
     GameObject Skill_GameObject1;                            // Skill 실제 클릭할 UI 스킬 1~7 1:공격 2:방어 3~7 덱에서 가져옴
@@ -555,10 +561,22 @@ public class BattleScene : BaseScene
             PlayerClickSkill_Temp = PlayerClickSkill;
             PlayerClickSkillObject_Temp = PlayerClickSkillObject;
             PlayerSkillRunning = false;
+
+            // 클릭한 스킬의 효과 불러오기 - name으로 매칭
+            if (!Managers.Data.SkillHitEffectBySkillName.TryGetValue(PlayerClickSkillName, out PlayerClickHitSkillEffectList))
+            {
+                PlayerClickHitSkillEffectList = new List<SkillHitEffectLinkData>();
+            }
             // 에너지 소모
             CurrentPlayer_Stamina -= clickSkillRequiredStamina;
             yield return new WaitForSeconds(0.5f);
             yield break;
+        }
+
+        // 클릭한 스킬의 효과 불러오기 - name으로 매칭, 
+        if (!Managers.Data.SkillNormalEffectBySkillName.TryGetValue(PlayerClickSkillName, out PlayerClickNormalSkillEffectList))
+        {
+            PlayerClickNormalSkillEffectList = new List<SkillNormalEffectLinkData>();
         }
 
         // 에너지 소모

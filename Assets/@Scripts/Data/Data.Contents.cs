@@ -272,7 +272,7 @@ namespace Data
         public int HitOrder;                                    // 타격 순서 (1타, 2타 등)
         public int EffectOrder;                                 // 효과 순서 (여러 효과 순차 적용)
 
-        public string EffectName;                               // 효과 이름
+        public ESkillEffectName EffectName;                     // 효과 이름
         public int Duration;                                    // 지속 시간 (턴 단위)
         public int MaxStack;                                    // 최대 중첩 수
 
@@ -283,7 +283,7 @@ namespace Data
         public EEffectTarget TargetType;                        // 발동 대상 
     }
     [Serializable]
-    public class SkillHitEffectDataLoader : ILoader<int, SkillHitEffectLinkData>
+    public class SkillHitEffectDataLinkLoader : ILoader<int, SkillHitEffectLinkData>
     {
         public List<SkillHitEffectLinkData> SkillHitEffectList = new List<SkillHitEffectLinkData>();
 
@@ -303,7 +303,7 @@ namespace Data
 
         public int EffectOrder;                                 // 효과 순서 (1, 2, 3... 순차 적용)
 
-        public string EffectName;                               // 효과 이름
+        public ESkillEffectName EffectName;                     // 효과 이름
         public int Duration;                                    // 지속 시간 (턴 단위)
         public int MaxStack;                                    // 최대 중첩 수
 
@@ -314,7 +314,7 @@ namespace Data
         public EEffectTarget TargetType;                        // 발동 대상 
     }
     [Serializable]
-    public class SkillNormalEffectDataLoader : ILoader<int, SkillNormalEffectLinkData>
+    public class SkillNormalEffectDataLinkLoader : ILoader<int, SkillNormalEffectLinkData>
     {
         public List<SkillNormalEffectLinkData> SkillNormalEffectList = new List<SkillNormalEffectLinkData>();
 
@@ -331,7 +331,7 @@ namespace Data
     public class SkillEffectData
     {
         public int DataTemplateID;                              // 소스내부 전역구분 SkillEffectData -> 임시로 80001 번부터 시작
-        public string EffectName;                               // 효과명
+        public ESkillEffectName EffectName;                     // 효과명
         public EEffectType EffectType;                          // 타입 stat/damage/heal
         public EEffectTarget TargetType;                        // 대상 (자신,상대)
         public EEffectStat StatType;                            // 능력치 공격력,방어력,hp etc

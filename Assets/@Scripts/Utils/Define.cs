@@ -364,6 +364,116 @@ public static class Define
     }
     #endregion
     #region SkillEffect
+    public enum ESkillEffectName
+    {
+        [Description("없음")]
+        None,
+
+        [Description("방심")]
+        Careless,
+
+        [Description("빈틈")]
+        Opening,
+
+        [Description("방어 강화")]
+        DefUp,
+
+        [Description("공격 강화")]
+        AtkUp,
+
+        [Description("집중")]
+        Focus,
+
+        [Description("방어 약화")]
+        DefDown,
+
+        [Description("추가 피해")]
+        ExtraDamage,
+
+        [Description("지속 피해")]
+        DoT, // Damage over Time
+
+        [Description("회복")]
+        Heal,
+
+        [Description("출혈")]
+        Bleed,
+
+        [Description("중독")]
+        Poison,
+
+        [Description("외공강화")]
+        PhysicalAtkUp,
+
+        [Description("내공강화")]
+        MagicalAtkUp,
+
+        [Description("내상")]
+        InternalInjury,
+
+        [Description("외상")]
+        ExternalInjury,
+
+        [Description("탈진")]
+        Exhaustion,
+
+        [Description("간파")]
+        Insight,
+
+        [Description("압도")]
+        Overwhelm,
+
+        [Description("속공 피해")]
+        RapidStrike,
+
+        [Description("충격 피해")]
+        ShockDamage,
+
+        [Description("제압")]
+        Suppress,
+
+        [Description("무력화")]
+        Disable,
+
+        [Description("혼란")]
+        Confusion,
+
+        [Description("경직")]
+        Stiffness,
+
+        [Description("속박")]
+        Bind,
+
+        [Description("공격 약화")]
+        AtkDown,
+
+        [Description("둔화")]
+        Slow,
+
+        [Description("재생")]
+        Regeneration,
+
+        [Description("은신")]
+        Stealth,
+
+        [Description("강기")]
+        QiBoost,
+
+        [Description("분노")]
+        Rage,
+
+        [Description("가속")]
+        Haste,
+
+        [Description("속행")]
+        SwiftMove,
+
+        [Description("강타")]
+        HeavyStrike,
+
+        [Description("구속")]
+        Restrain
+    }
     public enum EEffectTriggerCondition         //트리거조건
     {
         on_hit,

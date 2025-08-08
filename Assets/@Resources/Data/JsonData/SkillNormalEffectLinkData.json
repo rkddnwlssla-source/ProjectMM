@@ -1,0 +1,64 @@
+{
+  "SkillNormalEffectList": [
+    {
+      "DataTemplateID": 70001,
+      "SkillName": "쳐내기",
+      "EffectOrder": 1,
+      "EffectName": "빈틈",
+      "Duration": 1,
+      "MaxStack": 1,
+      "TriggerCondition": 0,
+      "TriggerTiming": 0,
+      "Probability": 100.0,
+      "TargetType": 0
+    },
+    {
+      "DataTemplateID": 70002,
+      "SkillName": "집중",
+      "EffectOrder": 1,
+      "EffectName": "집중",
+      "Duration": 1,
+      "MaxStack": 1,
+      "TriggerCondition": 0,
+      "TriggerTiming": 1,
+      "Probability": 100.0,
+      "TargetType": 0
+    },
+    {
+      "DataTemplateID": 70003,
+      "SkillName": "깊은 호흡",
+      "EffectOrder": 1,
+      "EffectName": "공격 강화",
+      "Duration": 1,
+      "MaxStack": 2,
+      "TriggerCondition": 0,
+      "TriggerTiming": 1,
+      "Probability": 100.0,
+      "TargetType": 0
+    },
+    {
+      "DataTemplateID": 70004,
+      "SkillName": "내공강화",
+      "EffectOrder": 1,
+      "EffectName": "내공강화",
+      "Duration": 1,
+      "MaxStack": 1,
+      "TriggerCondition": 0,
+      "TriggerTiming": 1,
+      "Probability": 100.0,
+      "TargetType": 0
+    },
+    {
+      "DataTemplateID": 70005,
+      "SkillName": "외공강화",
+      "EffectOrder": 1,
+      "EffectName": "외공강화",
+      "Duration": 1,
+      "MaxStack": 1,
+      "TriggerCondition": 0,
+      "TriggerTiming": 1,
+      "Probability": 100.0,
+      "TargetType": 0
+    }
+  ]
+}

@@ -22,6 +22,9 @@ public class DataTransformer : EditorWindow
         ParseExcelDataToJson<ScenarioDataLoader, ScenarioData>("Scenario");
         ParseExcelDataToJson<StoryEffectDataLoader, StoryEffectData>("StoryEffect");
         ParseExcelDataToJson_Enum<SkillDataLoader, SkillData>("Skill");
+        ParseExcelDataToJson_Enum<SkillHitEffectDataLinkLoader, SkillHitEffectLinkData>("SkillHitEffectLink");
+        ParseExcelDataToJson_Enum<SkillNormalEffectDataLinkLoader, SkillNormalEffectLinkData>("SkillNormalEffectLink");
+        ParseExcelDataToJson_Enum<SkillEffectDataLoader, SkillEffectData>("SkillEffect");
 
         Debug.Log("DataTransformer Completed");
     }
@@ -61,6 +64,7 @@ public class DataTransformer : EditorWindow
         File.WriteAllText($"{Application.dataPath}/@Resources/Data/JsonData/{filename}Data.json", jsonStr);
         AssetDatabase.Refresh();
     }
+    // 기존은 Enum 못받아서 별도로 만듬
     private static void ParseExcelDataToJson_Enum<Loader, LoaderData>(string filename) where Loader : new() where LoaderData : new()
     {
         Loader loader = new Loader();
