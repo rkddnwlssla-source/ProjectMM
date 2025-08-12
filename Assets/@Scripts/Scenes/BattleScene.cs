@@ -168,6 +168,11 @@ public class BattleScene : BaseScene
     List<Skill> PlayerSkillList = new List<Skill>();        // BattleScene에서 사용할 Skill List, 실제 사용되는 덱
     List<Skill> EnemySkillList = new List<Skill>();         // BattleScene에서 사용할 Skill List, 실제 사용되는 덱
 
+    private Queue<SkillEffectQueue> PlayerSkillHitEffectQueue = new Queue<SkillEffectQueue>();  // 스킬 효과 저장할 Queue, 플레이어에게 적용
+    private Queue<SkillEffectQueue> EnemySkillHitEffectQueue = new Queue<SkillEffectQueue>();
+    private Queue<SkillEffectQueue> PlayerSkillNormalEffectQueue = new Queue<SkillEffectQueue>();
+    private Queue<SkillEffectQueue> EnemySkillNormalEffectQueue = new Queue<SkillEffectQueue>();
+
     enum BattleState // BattleScene 현재 진행 상태
     {
         Idle = 0,                               // 초기 상태
@@ -716,6 +721,7 @@ public class BattleScene : BaseScene
                                      "플레이어가 적에게" +
                                      ColorDefine.Orange + $"{finalDamage:F1}" + ColorDefine.Reset + "만큼의 피해를 입혔습니다.";
                     }
+                    AddHitEffect(PlayerClickHitSkillEffectList, hitCount, isCritical);
                     StartCoroutine(BattleTextUpdate());
 
 
@@ -726,8 +732,10 @@ public class BattleScene : BaseScene
                 CurrentPlayer_SkillDefenseMultiplier = PlayerClickSkill.DefenseValue;
                 break;
             case ESkillType.Buff:
+                AddNormalEffect(PlayerClickNormalSkillEffectList);
                 break;
             case ESkillType.Debuff:
+                AddNormalEffect(PlayerClickNormalSkillEffectList);
                 break;
             case ESkillType.Heal:
                 break;
@@ -818,6 +826,7 @@ public class BattleScene : BaseScene
                                      "적이 플레이어에게" +
                                      ColorDefine.Orange + $"{finalDamage:F1}" + ColorDefine.Reset + "만큼의 피해를 입혔습니다.";
                     }
+                    AddHitEffect(EnemyClickHitSkillEffectList, hitCount, isCritical);
                     StartCoroutine(BattleTextUpdate());
 
                     yield return new WaitForSeconds(0.5f);      // 0.5초까지 스킬 프레임
@@ -827,8 +836,10 @@ public class BattleScene : BaseScene
                 CurrentEnemy_SkillDefenseMultiplier = EnemyClickSkill.DefenseValue;
                 break;
             case ESkillType.Buff:
+                AddNormalEffect(EnemyClickNormalSkillEffectList);
                 break;
             case ESkillType.Debuff:
+                AddNormalEffect(EnemyClickNormalSkillEffectList);
                 break;
             case ESkillType.Heal:
                 break;
@@ -1275,6 +1286,134 @@ public class BattleScene : BaseScene
 
 
         yield break;
+    }
+    void AddHitEffect(List<SkillHitEffectLinkData> ClickHitSkillEffectList, int hitCount, bool isCritical)
+    {
+        if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_hit)
+        {
+            if (ClickHitSkillEffectList[hitCount].TargetType == EEffectTarget.Self)
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
+                BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+            else
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
+                BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+        }
+        else if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_critical)
+        {
+            if (isCritical)
+            {
+                if (ClickHitSkillEffectList[hitCount].TargetType == EEffectTarget.Self)
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                    PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
+                    BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+                else
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                    EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
+                    BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+            }
+        }
+    }
+    void AddNormalEffect(List<SkillNormalEffectLinkData> ClickHitSkillEffectList, int count = 0, bool isCritical = false)  // Normal은 1회성이긴한데, 추후 count 1이상 대비
+    {
+        if (ClickHitSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_hit)
+        {
+            if (ClickHitSkillEffectList[count].TargetType == EEffectTarget.Self)
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
+                PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+            else
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
+                EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+        }
+        else if (ClickHitSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_critical)
+        {
+            if (isCritical)
+            {
+                if (ClickHitSkillEffectList[count].TargetType == EEffectTarget.Self)
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
+                    PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+                else
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
+                    EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+            }
+        }
+    }
+    void ApplyHitEffect()
+    {
+
+    }
+    void ApplyNormalEffect()
+    {
+
     }
     int GetTotalLineCount(Text textComponent)
     {
