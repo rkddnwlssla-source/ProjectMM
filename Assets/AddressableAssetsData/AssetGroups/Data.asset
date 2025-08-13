@@ -17,20 +17,14 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 4ef6f93e6dc9c1540812bda65fca63fe
   m_SerializeEntries:
-  - m_GUID: cc360fd51c0ba9e4d9325bd351b2c693
-    m_Address: StoryEffectData
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3fae0a251d119e47bce15ff902bc8b4
     m_Address: ScenarioData
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7abb99ff220aa6c4ea1053fd775b4e31
-    m_Address: SkillData
+  - m_GUID: cc360fd51c0ba9e4d9325bd351b2c693
+    m_Address: StoryEffectData
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
@@ -41,14 +35,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 13c7efcb3b7483a4ea402aed758fa5d5
-    m_Address: SkillNormalEffectLinkData
+  - m_GUID: ce14a80499ab97849b40317d79395316
+    m_Address: SkillEffectData
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ce14a80499ab97849b40317d79395316
-    m_Address: SkillEffectData
+  - m_GUID: 7abb99ff220aa6c4ea1053fd775b4e31
+    m_Address: SkillData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13c7efcb3b7483a4ea402aed758fa5d5
+    m_Address: SkillNormalEffectLinkData
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

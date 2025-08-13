@@ -82,6 +82,8 @@ public class BattleScene : BaseScene
     private float TotalPlayer_DefenseConstant;              //방어상수 
     private float TotalPlayer_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
     private float TotalPlayer_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+    private float TotalPlayer_AntiCritical;                 //피치명타율-적이 나를 치명타로 맞출확률 감소, -20일경우 20%증가
+    private float TotalPlayer_AntiCriticalDamageRate;       //피치명피해율-적의 치명타 피해 감소, -20일경우 20%증가
     private float TotalPlayer_HitRate;                      //명중률
     private float TotalPlayer_Speed;                        //속도
     private float TotalPlayer_Strength;                     //힘
@@ -98,6 +100,8 @@ public class BattleScene : BaseScene
     private float CurrentPlayer_DefenseConstant;            //방어상수
     private float CurrentPlayer_Critical;                   //치명타율
     private float CurrentPlayer_CriticalDamageRate;         //치명률
+    private float CurrentPlayer_AntiCritical;               //피치명타율-적이 나를 치명타로 맞출확률 감소, -20일경우 20%증가
+    private float CurrentPlayer_AntiCriticalDamageRate;     //피치명피해율-적의 치명타 피해 감소, -20일경우 20%증가
     private float CurrentPlayer_HitRate;                    //명중률
     private float CurrentPlayer_Speed;                      //속도
     private float CurrentPlayer_Strength;                   //힘
@@ -114,6 +118,8 @@ public class BattleScene : BaseScene
     private float TotalEnemy_DefenseConstant;              //방어상수
     private float TotalEnemy_Critical;                     //치명타율 = 치명타율기본값+치명타율성장값*(내공레벨-1), 80이하
     private float TotalEnemy_CriticalDamageRate;           //치명률 = 치명피해율기본값+치명피해율성장값*(외공레벨-1)
+    private float TotalEnemy_AntiCritical;                 //피치명타율-적이 나를 치명타로 맞출확률 감소, -20일경우 20%증가
+    private float TotalEnemy_AntiCriticalDamageRate;       //피치명피해율-적의 치명타 피해 감소, -20일경우 20%증가
     private float TotalEnemy_HitRate;                      //명중률
     private float TotalEnemy_Speed;                        //속도
     private float TotalEnemy_Strength;                     //힘
@@ -130,6 +136,8 @@ public class BattleScene : BaseScene
     private float CurrentEnemy_DefenseConstant;            //방어상수
     private float CurrentEnemy_Critical;                   //치명타율
     private float CurrentEnemy_CriticalDamageRate;         //치명률
+    private float CurrentEnemy_AntiCritical;               //피치명타율-적이 나를 치명타로 맞출확률 감소, -20일경우 20%증가
+    private float CurrentEnemy_AntiCriticalDamageRate;     //피치명피해율-적의 치명타 피해 감소, -20일경우 20%증가
     private float CurrentEnemy_HitRate;                    //명중률
     private float CurrentEnemy_Speed;                      //속도
     private float CurrentEnemy_Strength;                   //힘
@@ -325,6 +333,9 @@ public class BattleScene : BaseScene
         CurrentPlayer_DefenseRate = TotalPlayer_DefenseRate;
         CurrentPlayer_SkillDefenseMultiplier = 0;
 
+        PlayerClickHitSkillEffectList = new List<SkillHitEffectLinkData>();         // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+        PlayerClickNormalSkillEffectList = new List<SkillNormalEffectLinkData>();   // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+
         playerInitOK = true;
     }
     void EnemyInit()
@@ -381,6 +392,10 @@ public class BattleScene : BaseScene
         CurrentEnemy_SkillRerollCount = TotalEnemy_SkillRerollCount;
         CurrentEnemy_DefenseRate = TotalEnemy_DefenseRate;
         CurrentEnemy_SkillDefenseMultiplier = 0;
+
+        EnemyClickHitSkillEffectList = new List<SkillHitEffectLinkData>();          // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+        EnemyClickNormalSkillEffectList = new List<SkillNormalEffectLinkData>();    // 현재 클릭한 스킬 효과 List, 실제효과는 안에 멤버로 있음
+
         enemyInitOK = true;
     }
 
@@ -442,6 +457,9 @@ public class BattleScene : BaseScene
                 break;
             case (int)BattleState.AttackSpeedCompareTurnState:  //경합단계
                 {
+                    ApplyPlayerNormalEffect();
+                    ApplyEnemyNormalEffect();
+
                     // 속도 or 상태 비교후 Player Turn or EnemyTurn
                     if (PlayerClickSkill_Temp.Speed >= EnemyClickSkill_Temp.Speed)
                     {
@@ -514,6 +532,9 @@ public class BattleScene : BaseScene
                 break;
             case (int)BattleState.TurnEndState:
                 {
+                    ApplyPlayerHitEffect();
+                    ApplyEnemyHitEffect();
+
                     BattleStateMainNum = (int)BattleState.TurnStartState;
                 }
                 break;
@@ -630,6 +651,13 @@ public class BattleScene : BaseScene
             EnemyClickSkill_Temp = EnemyClickSkill;
             EnemyClickSkillObject_Temp = EnemyClickSkillObject;
             EnemySkillRunning = false;
+
+            // 클릭한 스킬의 효과 불러오기 - name으로 매칭
+            if (!Managers.Data.SkillHitEffectBySkillName.TryGetValue(EnemyClickSkillName, out EnemyClickHitSkillEffectList))
+            {
+                EnemyClickHitSkillEffectList = new List<SkillHitEffectLinkData>();
+            }
+
             // 에너지 소모
             CurrentEnemy_Stamina -= clickSkillRequiredStamina;
             yield return new WaitForSeconds(0.5f);
@@ -684,14 +712,14 @@ public class BattleScene : BaseScene
                     // 스킬공격배율
                     float damageMultiplier = damageMultipliers[hitCount - 1];
                     // 이번공격 크리티컬인지
-                    bool isCritical = Random.value < (CurrentPlayer_Critical / 100);
+                    bool isCritical = Random.value < ((CurrentPlayer_Critical - CurrentEnemy_AntiCritical) / 100);
 
                     // 1. 기본 피해 (타격 당 기본 피해량)
                     float baseDamage = CalculateBaseDamage(CurrentPlayer_AttackPower, attackConstant, defValue, PlayerClickSkill.HitCount, damageMultiplier,
                         PlayerClickSkill.ExternalPowerWeight, PlayerObject.ExternalPower_Level, PlayerClickSkill.InnerPowerWeight, PlayerObject.InnerPower_Level, PlayerClickSkill.Level);
 
                     // 2. 유효 피해 (타격 당 유효 피해량)
-                    float effectiveDamage = CalculateEffectiveDamage(baseDamage, defValue, CurrentEnemy_CriticalDamageRate, isCritical);
+                    float effectiveDamage = CalculateEffectiveDamage(baseDamage, defValue, (CurrentPlayer_CriticalDamageRate - CurrentEnemy_AntiCriticalDamageRate), isCritical);
 
                     // 3. 최종 피해 (타격 당 최종 피해량)
                     float finalDamage = CalculateFinalDamage(effectiveDamage, defRate);
@@ -721,7 +749,7 @@ public class BattleScene : BaseScene
                                      "플레이어가 적에게" +
                                      ColorDefine.Orange + $"{finalDamage:F1}" + ColorDefine.Reset + "만큼의 피해를 입혔습니다.";
                     }
-                    AddHitEffect(PlayerClickHitSkillEffectList, hitCount, isCritical);
+                    AddPlayerHitEffect(PlayerClickHitSkillEffectList, hitCount - 1, isCritical);
                     StartCoroutine(BattleTextUpdate());
 
 
@@ -732,10 +760,10 @@ public class BattleScene : BaseScene
                 CurrentPlayer_SkillDefenseMultiplier = PlayerClickSkill.DefenseValue;
                 break;
             case ESkillType.Buff:
-                AddNormalEffect(PlayerClickNormalSkillEffectList);
+                AddPlayerNormalEffect(PlayerClickNormalSkillEffectList);
                 break;
             case ESkillType.Debuff:
-                AddNormalEffect(PlayerClickNormalSkillEffectList);
+                AddPlayerNormalEffect(PlayerClickNormalSkillEffectList);
                 break;
             case ESkillType.Heal:
                 break;
@@ -789,14 +817,14 @@ public class BattleScene : BaseScene
                     // 스킬공격배율
                     float damageMultiplier = damageMultipliers[hitCount - 1];
                     // 이번공격 크리티컬인지
-                    bool isCritical = Random.value < (CurrentEnemy_Critical / 100);
+                    bool isCritical = Random.value < ((CurrentEnemy_Critical - CurrentPlayer_AntiCritical) / 100);
 
                     // 1. 기본 피해 (타격 당 기본 피해량)
                     float baseDamage = CalculateBaseDamage(CurrentEnemy_AttackPower, attackConstant, defValue, EnemyClickSkill.HitCount, damageMultiplier,
                         EnemyClickSkill.ExternalPowerWeight, EnemyObject.ExternalPower_Level, EnemyClickSkill.InnerPowerWeight, EnemyObject.InnerPower_Level, EnemyClickSkill.Level);
 
                     // 2. 유효 피해 (타격 당 유효 피해량)
-                    float effectiveDamage = CalculateEffectiveDamage(baseDamage, defValue, CurrentEnemy_CriticalDamageRate, isCritical);
+                    float effectiveDamage = CalculateEffectiveDamage(baseDamage, defValue, (CurrentEnemy_CriticalDamageRate - CurrentPlayer_AntiCriticalDamageRate), isCritical);
 
                     // 3. 최종 피해 (타격 당 최종 피해량)
                     float finalDamage = CalculateFinalDamage(effectiveDamage, defRate);
@@ -826,7 +854,7 @@ public class BattleScene : BaseScene
                                      "적이 플레이어에게" +
                                      ColorDefine.Orange + $"{finalDamage:F1}" + ColorDefine.Reset + "만큼의 피해를 입혔습니다.";
                     }
-                    AddHitEffect(EnemyClickHitSkillEffectList, hitCount, isCritical);
+                    AddEnemyHitEffect(EnemyClickHitSkillEffectList, hitCount - 1, isCritical);
                     StartCoroutine(BattleTextUpdate());
 
                     yield return new WaitForSeconds(0.5f);      // 0.5초까지 스킬 프레임
@@ -836,10 +864,10 @@ public class BattleScene : BaseScene
                 CurrentEnemy_SkillDefenseMultiplier = EnemyClickSkill.DefenseValue;
                 break;
             case ESkillType.Buff:
-                AddNormalEffect(EnemyClickNormalSkillEffectList);
+                AddEnemyNormalEffect(EnemyClickNormalSkillEffectList);
                 break;
             case ESkillType.Debuff:
-                AddNormalEffect(EnemyClickNormalSkillEffectList);
+                AddEnemyNormalEffect(EnemyClickNormalSkillEffectList);
                 break;
             case ESkillType.Heal:
                 break;
@@ -1287,8 +1315,14 @@ public class BattleScene : BaseScene
 
         yield break;
     }
-    void AddHitEffect(List<SkillHitEffectLinkData> ClickHitSkillEffectList, int hitCount, bool isCritical)
+    void AddPlayerHitEffect(List<SkillHitEffectLinkData> ClickHitSkillEffectList, int hitCount, bool isCritical)
     {
+        if (ClickHitSkillEffectList == null ||hitCount < 0 ||
+            hitCount >= ClickHitSkillEffectList.Count ||ClickHitSkillEffectList[hitCount] == null)
+        {
+            return; // 방어 처리
+        }
+
         if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_hit)
         {
             if (ClickHitSkillEffectList[hitCount].TargetType == EEffectTarget.Self)
@@ -1300,8 +1334,8 @@ public class BattleScene : BaseScene
                 skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
                 skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
                 PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
-                BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
             }
             else
             {
@@ -1312,8 +1346,8 @@ public class BattleScene : BaseScene
                 skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
                 skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
                 EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
-                BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
             }
         }
         else if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_critical)
@@ -1329,8 +1363,8 @@ public class BattleScene : BaseScene
                     skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
                     skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
                     PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
-                    BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                    //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
                 }
                 else
                 {
@@ -1341,79 +1375,1474 @@ public class BattleScene : BaseScene
                     skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
                     skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
                     EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
-                    BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                    //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
                 }
             }
         }
     }
-    void AddNormalEffect(List<SkillNormalEffectLinkData> ClickHitSkillEffectList, int count = 0, bool isCritical = false)  // Normal은 1회성이긴한데, 추후 count 1이상 대비
+    void AddEnemyHitEffect(List<SkillHitEffectLinkData> ClickHitSkillEffectList, int hitCount, bool isCritical)
     {
-        if (ClickHitSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_hit)
+        if (ClickHitSkillEffectList == null || hitCount < 0 ||
+            hitCount >= ClickHitSkillEffectList.Count || ClickHitSkillEffectList[hitCount] == null)
         {
-            if (ClickHitSkillEffectList[count].TargetType == EEffectTarget.Self)
+            return; // 방어 처리
+        }
+
+        if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_hit)
+        {
+            if (ClickHitSkillEffectList[hitCount].TargetType == EEffectTarget.Self)
             {
                 // 효과적용
                 SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
-                skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
-                skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
-                skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
-                skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
-                PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
-                BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
             }
             else
             {
                 // 효과적용
                 SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
-                skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
-                skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
-                skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
-                skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
-                EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
-                BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
             }
         }
-        else if (ClickHitSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_critical)
+        else if (ClickHitSkillEffectList[hitCount].TriggerCondition == EEffectTriggerCondition.on_critical)
         {
             if (isCritical)
             {
-                if (ClickHitSkillEffectList[count].TargetType == EEffectTarget.Self)
+                if (ClickHitSkillEffectList[hitCount].TargetType == EEffectTarget.Self)
                 {
                     // 효과적용
                     SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
-                    skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
-                    skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
-                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
-                    skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
-                    PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
-                    BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                    EnemySkillHitEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
                 }
                 else
                 {
                     // 효과적용
                     SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
-                    skillEffectQueue.EffectName = ClickHitSkillEffectList[count].EffectName;
-                    skillEffectQueue.Duration = ClickHitSkillEffectList[count].Duration;
-                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[count].MaxStack;
-                    skillEffectQueue.Probability = ClickHitSkillEffectList[count].Probability;
-                    EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
-                    BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                    skillEffectQueue.EffectName = ClickHitSkillEffectList[hitCount].EffectName;
+                    skillEffectQueue.Duration = ClickHitSkillEffectList[hitCount].Duration;
+                    skillEffectQueue.MaxStack = ClickHitSkillEffectList[hitCount].MaxStack;
+                    skillEffectQueue.Probability = ClickHitSkillEffectList[hitCount].Probability;
+                    PlayerSkillHitEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
                 }
             }
         }
     }
-    void ApplyHitEffect()
+    void AddPlayerNormalEffect(List<SkillNormalEffectLinkData> ClickNormalSkillEffectList, int count = 0, bool isCritical = false)  // Normal은 1회성이긴한데, 추후 count 1이상 대비
     {
+        if (ClickNormalSkillEffectList == null || count < 0 ||
+            count >= ClickNormalSkillEffectList.Count || ClickNormalSkillEffectList[count] == null)
+        {
+            return; // 방어 처리
+        }
+
+        if (ClickNormalSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_hit)
+        {
+            if (ClickNormalSkillEffectList[count].TargetType == EEffectTarget.Self)
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+            else
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+        }
+        else if (ClickNormalSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_critical)
+        {
+            if (isCritical)
+            {
+                if (ClickNormalSkillEffectList[count].TargetType == EEffectTarget.Self)
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                    PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+                else
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                    EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+            }
+        }
+    }
+    void AddEnemyNormalEffect(List<SkillNormalEffectLinkData> ClickNormalSkillEffectList, int count = 0, bool isCritical = false)  // Normal은 1회성이긴한데, 추후 count 1이상 대비
+    {
+        if (ClickNormalSkillEffectList == null || count < 0 ||
+            count >= ClickNormalSkillEffectList.Count || ClickNormalSkillEffectList[count] == null)
+        {
+            return; // 방어 처리
+        }
+
+        if (ClickNormalSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_hit)
+        {
+            if (ClickNormalSkillEffectList[count].TargetType == EEffectTarget.Self)
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //        ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+            else
+            {
+                // 효과적용
+                SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+            }
+        }
+        else if (ClickNormalSkillEffectList[count].TriggerCondition == EEffectTriggerCondition.on_critical)
+        {
+            if (isCritical)
+            {
+                if (ClickNormalSkillEffectList[count].TargetType == EEffectTarget.Self)
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                    EnemySkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+                else
+                {
+                    // 효과적용
+                    SkillEffectQueue skillEffectQueue = new SkillEffectQueue();
+                    skillEffectQueue.EffectName = ClickNormalSkillEffectList[count].EffectName;
+                    skillEffectQueue.Duration = ClickNormalSkillEffectList[count].Duration;
+                    skillEffectQueue.MaxStack = ClickNormalSkillEffectList[count].MaxStack;
+                    skillEffectQueue.Probability = ClickNormalSkillEffectList[count].Probability;
+                    PlayerSkillNormalEffectQueue.Enqueue(skillEffectQueue);
+                    //BattleText = ColorDefine.DarkCyan + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    //    ColorDefine.AliceBlue + $"{skillEffectQueue.EffectName}" + ColorDefine.Reset;
+                }
+            }
+        }
+    }
+    void ApplyPlayerHitEffect()
+    {
+        Queue<SkillEffectQueue> skillHitEffectQueue = new Queue<SkillEffectQueue>();
+
+        skillHitEffectQueue = PlayerSkillHitEffectQueue;
+
+        // Queue에 들어있는 효과 턴마다 실제 적용, duration 차감
+        int count = skillHitEffectQueue.Count;
+
+        for (int i = 0; i < count; i++)
+        {
+            SkillEffectQueue effect = skillHitEffectQueue.Dequeue();
+
+            // 1. 효과 적용
+            StartCoroutine(ApplyPlayerSkillEffect(effect.EffectName));
+
+            // 2. 지속시간 감소
+            effect.Duration--;
+
+            // 3. 지속시간이 남아있으면 다시 큐에 넣기
+            if (effect.Duration > 0)
+            {
+                skillHitEffectQueue.Enqueue(effect);
+            }
+            // Duration == 0 이면 효과 버리기
+        }
+        PlayerSkillHitEffectQueue = skillHitEffectQueue;
+    }
+    void ApplyEnemyHitEffect()
+    {
+        Queue<SkillEffectQueue> skillHitEffectQueue = new Queue<SkillEffectQueue>();
+
+        skillHitEffectQueue = EnemySkillHitEffectQueue;
+
+        // Queue에 들어있는 효과 턴마다 실제 적용, duration 차감
+        int count = skillHitEffectQueue.Count;
+
+        for (int i = 0; i < count; i++)
+        {
+            SkillEffectQueue effect = skillHitEffectQueue.Dequeue();
+
+            // 1. 효과 적용
+            StartCoroutine(ApplyEnemySkillEffect(effect.EffectName));
+
+            // 2. 지속시간 감소
+            effect.Duration--;
+
+            // 3. 지속시간이 남아있으면 다시 큐에 넣기
+            if (effect.Duration > 0)
+            {
+                skillHitEffectQueue.Enqueue(effect);
+            }
+            // Duration == 0 이면 효과 버리기
+        }
+        EnemySkillHitEffectQueue = skillHitEffectQueue;
+    }
+    void ApplyPlayerNormalEffect()
+    {
+        Queue<SkillEffectQueue> skillHitEffectQueue = new Queue<SkillEffectQueue>();
+
+        skillHitEffectQueue = PlayerSkillNormalEffectQueue;
+
+        // Queue에 들어있는 효과 턴마다 실제 적용, duration 차감
+        int count = skillHitEffectQueue.Count;
+
+        for (int i = 0; i < count; i++)
+        {
+            SkillEffectQueue effect = skillHitEffectQueue.Dequeue();
+
+            // 1. 효과 적용
+            StartCoroutine(ApplyPlayerSkillEffect(effect.EffectName));
+
+            // 2. 지속시간 감소
+            effect.Duration--;
+
+            // 3. 지속시간이 남아있으면 다시 큐에 넣기
+            if (effect.Duration > 0)
+            {
+                skillHitEffectQueue.Enqueue(effect);
+            }
+            // Duration == 0 이면 효과 버리기
+        }
+
+        PlayerSkillNormalEffectQueue = skillHitEffectQueue;
+    }
+    void ApplyEnemyNormalEffect()
+    {
+        Queue<SkillEffectQueue> skillHitEffectQueue = new Queue<SkillEffectQueue>();
+
+        skillHitEffectQueue = EnemySkillNormalEffectQueue;
+
+        // Queue에 들어있는 효과 턴마다 실제 적용, duration 차감
+        int count = skillHitEffectQueue.Count;
+
+        for (int i = 0; i < count; i++)
+        {
+            SkillEffectQueue effect = skillHitEffectQueue.Dequeue();
+
+            // 1. 효과 적용
+            StartCoroutine(ApplyEnemySkillEffect(effect.EffectName));
+
+            // 2. 지속시간 감소
+            effect.Duration--;
+
+            // 3. 지속시간이 남아있으면 다시 큐에 넣기
+            if (effect.Duration > 0)
+            {
+                skillHitEffectQueue.Enqueue(effect);
+            }
+            // Duration == 0 이면 효과 버리기
+        }
+
+        EnemySkillNormalEffectQueue = skillHitEffectQueue;
 
     }
-    void ApplyNormalEffect()
+    IEnumerator ApplyPlayerSkillEffect(ESkillEffectName skillEffectName)  // 실제 효과 적용
     {
+        // SkillName 으로 Data 찾아서 쓸거 찾아오고
+        var data = Managers.Data.SkillEffectDic.Values.FirstOrDefault(d => d.EffectName == skillEffectName);
+        EEffectTarget effectTarget;
+        effectTarget = data.TargetType;
 
+        float apply_Hp = 0;
+        float apply_Stamina = 0;
+        float apply_AttackPower = 0;
+        float apply_DefensePower = 0;
+        float apply_DefenseConstant = 0;
+        float apply_Critical = 0;
+        float apply_CriticalDamageRate = 0;
+        float apply_HitRate = 0;
+        float apply_Speed = 0;
+        float apply_Strength = 0;
+        float apply_StaminaRecoveryCount = 0;
+        float apply_SkillRerollCount = 0;
+        float apply_DefenseRate = 0;
+        float apply_SkillDefenseMultiplier = 0;
+
+        // 퍼센트 대응용
+        float saved_Hp = 0;
+        float saved_Stamina = 0;
+        float saved_AttackPower = 0;
+        float saved_DefensePower = 0;
+        float saved_DefenseConstant = 0;
+        float saved_Critical = 0;
+        float saved_CriticalDamageRate = 0;
+        float saved_HitRate = 0;
+        float saved_Speed = 0;
+        float saved_Strength = 0;
+        float saved_StaminaRecoveryCount = 0;
+        float saved_SkillRerollCount = 0;
+        float saved_DefenseRate = 0;
+        float saved_SkillDefenseMultiplier = 0;
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            apply_Hp = CurrentPlayer_Hp;                                                  //체력
+            apply_Stamina = CurrentPlayer_Stamina;                                        //기력
+            apply_AttackPower = CurrentPlayer_AttackPower;                                //공격력
+            apply_DefensePower = CurrentPlayer_DefensePower;                              //방어력
+            apply_DefenseConstant = CurrentPlayer_DefenseConstant;                        //방어상수
+            apply_Critical = CurrentPlayer_Critical;                                      //치명타율
+            apply_CriticalDamageRate = CurrentPlayer_CriticalDamageRate;                  //치명률
+            apply_HitRate = CurrentPlayer_HitRate;                                        //명중률
+            apply_Speed = CurrentPlayer_Speed;                                            //속도
+            apply_Strength = CurrentPlayer_Strength;                                      //힘
+            apply_StaminaRecoveryCount = CurrentPlayer_StaminaRecoveryCount;              //기력회복횟수
+            apply_SkillRerollCount = CurrentPlayer_SkillRerollCount;                      //스킬리롤횟수
+            apply_DefenseRate = CurrentPlayer_DefenseRate;                                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            apply_SkillDefenseMultiplier = CurrentPlayer_SkillDefenseMultiplier;          //방어 스킬 사용시 방어 스킬 방어력 배율 
+
+            //퍼센트 대응용
+            saved_Hp = TotalPlayer_Hp;                                                  //체력
+            saved_Stamina = TotalPlayer_Stamina;                                        //기력
+            saved_AttackPower = TotalPlayer_AttackPower;                                //공격력
+            saved_DefensePower = TotalPlayer_DefensePower;                              //방어력
+            saved_DefenseConstant = TotalPlayer_DefenseConstant;                        //방어상수
+            saved_Critical = TotalPlayer_Critical;                                      //치명타율
+            saved_CriticalDamageRate = TotalPlayer_CriticalDamageRate;                  //치명률
+            saved_HitRate = TotalPlayer_HitRate;                                        //명중률
+            saved_Speed = TotalPlayer_Speed;                                            //속도
+            saved_Strength = TotalPlayer_Strength;                                      //힘
+            saved_StaminaRecoveryCount = TotalPlayer_StaminaRecoveryCount;              //기력회복횟수
+            saved_SkillRerollCount = TotalPlayer_SkillRerollCount;                      //스킬리롤횟수
+            saved_DefenseRate = TotalPlayer_DefenseRate;                                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            saved_SkillDefenseMultiplier = CurrentPlayer_SkillDefenseMultiplier;        //방어 스킬 사용시 방어 스킬 방어력 배율 
+        }
+        else
+        {
+            apply_Hp = CurrentEnemy_Hp;                                                   //체력
+            apply_Stamina = CurrentEnemy_Stamina;                                         //기력
+            apply_AttackPower = CurrentEnemy_AttackPower;                                 //공격력
+            apply_DefensePower = CurrentEnemy_DefensePower;                               //방어력
+            apply_DefenseConstant = CurrentEnemy_DefenseConstant;                         //방어상수
+            apply_Critical = CurrentEnemy_Critical;                                       //치명타율
+            apply_CriticalDamageRate = CurrentEnemy_CriticalDamageRate;                   //치명률
+            apply_HitRate = CurrentEnemy_HitRate;                                         //명중률
+            apply_Speed = CurrentEnemy_Speed;                                             //속도
+            apply_Strength = CurrentPlayer_Strength;                                      //힘
+            apply_StaminaRecoveryCount = CurrentEnemy_StaminaRecoveryCount;               //기력회복횟수
+            apply_SkillRerollCount = CurrentEnemy_SkillRerollCount;                       //스킬리롤횟수
+            apply_DefenseRate = CurrentEnemy_DefenseRate;                                 //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            apply_SkillDefenseMultiplier = CurrentEnemy_SkillDefenseMultiplier;           //방어 스킬 사용시 방어 스킬 방어력 배율 
+
+            //퍼센트 대응용
+            saved_Hp = TotalEnemy_Hp;                                                   //체력
+            saved_Stamina = TotalEnemy_Stamina;                                         //기력
+            saved_AttackPower = TotalEnemy_AttackPower;                                 //공격력
+            saved_DefensePower = TotalEnemy_DefensePower;                               //방어력
+            saved_DefenseConstant = TotalEnemy_DefenseConstant;                         //방어상수
+            saved_Critical = TotalEnemy_Critical;                                       //치명타율
+            saved_CriticalDamageRate = TotalEnemy_CriticalDamageRate;                   //치명률
+            saved_HitRate = TotalEnemy_HitRate;                                         //명중률
+            saved_Speed = TotalEnemy_Speed;                                             //속도
+            saved_Strength = TotalPlayer_Strength;                                      //힘
+            saved_StaminaRecoveryCount = TotalEnemy_StaminaRecoveryCount;               //기력회복횟수
+            saved_SkillRerollCount = TotalEnemy_SkillRerollCount;                       //스킬리롤횟수
+            saved_DefenseRate = TotalEnemy_DefenseRate;                                 //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            saved_SkillDefenseMultiplier = CurrentEnemy_SkillDefenseMultiplier;         //방어 스킬 사용시 방어 스킬 방어력 배율 
+        }
+
+        EEffectStat effectStat = data.StatType;
+        float applyEffectStatValue = 0;
+        float savedEffectStatValue = 0;
+        switch (effectStat)
+        {
+            case EEffectStat.None:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.HP:
+                applyEffectStatValue = apply_Hp;
+                savedEffectStatValue = saved_Hp;
+                break;
+
+            case EEffectStat.Stamina:
+                applyEffectStatValue = apply_Stamina;
+                savedEffectStatValue = saved_Stamina;
+                break;
+
+            case EEffectStat.AttackPower:
+                applyEffectStatValue = apply_AttackPower;
+                savedEffectStatValue = saved_AttackPower;
+                break;
+
+            case EEffectStat.DefensePower:
+                applyEffectStatValue = apply_DefensePower;
+                savedEffectStatValue = saved_DefensePower;
+                break;
+
+            case EEffectStat.CriticalRate:
+                applyEffectStatValue = apply_Critical;
+                savedEffectStatValue = saved_Critical;
+                break;
+
+            case EEffectStat.CriticalDamage:
+                applyEffectStatValue = apply_CriticalDamageRate;
+                savedEffectStatValue = saved_CriticalDamageRate;
+                break;
+
+            case EEffectStat.HitRate:
+                applyEffectStatValue = apply_HitRate;
+                savedEffectStatValue = saved_HitRate;
+                break;
+
+            case EEffectStat.Speed:
+                applyEffectStatValue = apply_Speed;
+                savedEffectStatValue = saved_Speed;
+                break;
+
+            case EEffectStat.ExternalPowerLevel:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.InnerPowerLevel:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.SkillRerollCount:
+                applyEffectStatValue = apply_SkillRerollCount;
+                savedEffectStatValue = saved_SkillRerollCount;
+                break;
+
+            case EEffectStat.StaminaRecoveryCount:
+                applyEffectStatValue = apply_StaminaRecoveryCount;
+                savedEffectStatValue = saved_StaminaRecoveryCount;
+                break;
+        }
+
+        EEffectBaseStat effectBaseStat = data.BaseStatType;
+        float applyEffectBaseStatValue = 0;
+
+        switch (effectBaseStat)
+        {
+            case EEffectBaseStat.None:
+                applyEffectBaseStatValue = 0;
+                break;
+
+            case EEffectBaseStat.AttackPower:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalPlayer_AttackPower;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalEnemy_AttackPower;
+                }
+                break;
+
+            case EEffectBaseStat.Speed:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalPlayer_Speed;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalEnemy_Speed;
+                }
+                break;
+
+            case EEffectBaseStat.Strength:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalPlayer_Strength;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalEnemy_Strength;
+                }
+                break;
+
+            case EEffectBaseStat.InnerPowerLevel:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                break;
+            case EEffectBaseStat.ExternalPowerLevel:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                break;
+
+        }
+
+        // 타입별 효과 적용
+
+        if (data.EffectType == EEffectType.Stat)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue += data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue += (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+        else if (data.EffectType == EEffectType.Damage)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue -= data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue -= applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+        else if (data.EffectType == EEffectType.Heal)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue += data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue += (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+
+        //switch (skillEffectName)
+        //{
+        //    case ESkillEffectName.None:
+        //        {
+        //            // 아무 효과 없음
+        //            break;
+        //        }
+        //    case ESkillEffectName.Careless:
+        //        {
+        //            // 방심 효과
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.Opening:
+        //        {
+        //            // 빈틈 효과
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.DefUp:
+        //        {
+        //            // 방어 강화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.AtkUp:
+        //        {
+        //            // 공격 강화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.Focus:
+        //        {
+        //            // 집중
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.DefDown:
+        //        {
+        //            // 방어 약화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.ExtraDamage:
+        //        {
+        //            // 추가 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.DoT:
+        //        {
+        //            // 지속 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.Heal:
+        //        {
+        //            // 회복
+        //            break;
+        //        }
+        //    case ESkillEffectName.Bleed:
+        //        {
+        //            // 출혈
+        //            break;
+        //        }
+        //    case ESkillEffectName.Poison:
+        //        {
+        //            // 중독
+        //            break;
+        //        }
+        //    case ESkillEffectName.PhysicalAtkUp:
+        //        {
+        //            // 외공강화
+        //            break;
+        //        }
+        //    case ESkillEffectName.MagicalAtkUp:
+        //        {
+        //            // 내공강화
+        //            break;
+        //        }
+        //    case ESkillEffectName.InternalInjury:
+        //        {
+        //            // 내상
+        //            break;
+        //        }
+        //    case ESkillEffectName.ExternalInjury:
+        //        {
+        //            // 외상
+        //            break;
+        //        }
+        //    case ESkillEffectName.Exhaustion:
+        //        {
+        //            // 탈진
+        //            break;
+        //        }
+        //    case ESkillEffectName.Insight:
+        //        {
+        //            // 간파
+        //            break;
+        //        }
+        //    case ESkillEffectName.Overwhelm:
+        //        {
+        //            // 압도
+        //            break;
+        //        }
+        //    case ESkillEffectName.RapidStrike:
+        //        {
+        //            // 속공 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.ShockDamage:
+        //        {
+        //            // 충격 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.Suppress:
+        //        {
+        //            // 제압
+        //            break;
+        //        }
+        //    case ESkillEffectName.Disable:
+        //        {
+        //            // 무력화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Confusion:
+        //        {
+        //            // 혼란
+        //            break;
+        //        }
+        //    case ESkillEffectName.Stiffness:
+        //        {
+        //            // 경직
+        //            break;
+        //        }
+        //    case ESkillEffectName.Bind:
+        //        {
+        //            // 속박
+        //            break;
+        //        }
+        //    case ESkillEffectName.AtkDown:
+        //        {
+        //            // 공격 약화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Slow:
+        //        {
+        //            // 둔화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Regeneration:
+        //        {
+        //            // 재생
+        //            break;
+        //        }
+        //    case ESkillEffectName.Stealth:
+        //        {
+        //            // 은신
+        //            break;
+        //        }
+        //    case ESkillEffectName.QiBoost:
+        //        {
+        //            // 강기
+        //            break;
+        //        }
+        //    case ESkillEffectName.Rage:
+        //        {
+        //            // 분노
+        //            break;
+        //        }
+        //    case ESkillEffectName.Haste:
+        //        {
+        //            // 가속
+        //            break;
+        //        }
+        //    case ESkillEffectName.SwiftMove:
+        //        {
+        //            // 속행
+        //            break;
+        //        }
+        //    case ESkillEffectName.HeavyStrike:
+        //        {
+        //            // 강타
+        //            break;
+        //        }
+        //    case ESkillEffectName.Restrain:
+        //        {
+        //            // 구속
+        //            break;
+        //        }
+        //    default:
+        //        {
+        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
+        //            break;
+        //        }
+        //}
+
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+        }
+        else
+        {
+            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+        }
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            CurrentPlayer_Hp = apply_Hp;                                                   //체력
+            CurrentPlayer_Stamina = apply_Stamina;                                         //기력
+            CurrentPlayer_AttackPower = apply_AttackPower;                                 //공격력
+            CurrentPlayer_DefensePower = apply_DefensePower;                               //방어력
+            CurrentPlayer_DefenseConstant = apply_DefenseConstant;                         //방어상수
+            CurrentPlayer_Critical = apply_Critical;                                       //치명타율
+            CurrentPlayer_CriticalDamageRate = apply_CriticalDamageRate;                   //치명률
+            CurrentPlayer_HitRate = apply_HitRate;                                         //명중률
+            CurrentPlayer_Speed = apply_Speed;                                             //속도
+            CurrentPlayer_Strength = apply_Strength;                                       //힘
+            CurrentPlayer_StaminaRecoveryCount = apply_StaminaRecoveryCount;               //기력회복횟수
+            CurrentPlayer_SkillRerollCount = apply_SkillRerollCount;                       //스킬리롤횟수
+            CurrentPlayer_DefenseRate = apply_DefenseRate;                                 //방어율
+            CurrentPlayer_SkillDefenseMultiplier = apply_SkillDefenseMultiplier;           //방어 스킬 방어력 배율
+        }
+        else
+        {
+            CurrentEnemy_Hp = apply_Hp;                                                    //체력
+            CurrentEnemy_Stamina = apply_Stamina;                                          //기력
+            CurrentEnemy_AttackPower = apply_AttackPower;                                  //공격력
+            CurrentEnemy_DefensePower = apply_DefensePower;                                //방어력
+            CurrentEnemy_DefenseConstant = apply_DefenseConstant;                          //방어상수
+            CurrentEnemy_Critical = apply_Critical;                                        //치명타율
+            CurrentEnemy_CriticalDamageRate = apply_CriticalDamageRate;                    //치명률
+            CurrentEnemy_HitRate = apply_HitRate;                                          //명중률
+            CurrentEnemy_Speed = apply_Speed;                                              //속도
+            CurrentEnemy_Strength = apply_Strength;                                        //힘
+            CurrentEnemy_StaminaRecoveryCount = apply_StaminaRecoveryCount;                //기력회복횟수
+            CurrentEnemy_SkillRerollCount = apply_SkillRerollCount;                        //스킬리롤횟수
+            CurrentEnemy_DefenseRate = apply_DefenseRate;                                  //방어율
+            CurrentEnemy_SkillDefenseMultiplier = apply_SkillDefenseMultiplier;            //방어 스킬 방어력 배율
+        }
+
+        yield break;
+    }
+    IEnumerator ApplyEnemySkillEffect(ESkillEffectName skillEffectName)  // 실제 효과 적용
+    {
+        // SkillName 으로 Data 찾아서 쓸거 찾아오고
+        var data = Managers.Data.SkillEffectDic.Values.FirstOrDefault(d => d.EffectName == skillEffectName);
+        EEffectTarget effectTarget;
+        effectTarget = data.TargetType;
+
+        float apply_Hp = 0;
+        float apply_Stamina = 0;
+        float apply_AttackPower = 0;
+        float apply_DefensePower = 0;
+        float apply_DefenseConstant = 0;
+        float apply_Critical = 0;
+        float apply_CriticalDamageRate = 0;
+        float apply_HitRate = 0;
+        float apply_Speed = 0;
+        float apply_Strength = 0;
+        float apply_StaminaRecoveryCount = 0;
+        float apply_SkillRerollCount = 0;
+        float apply_DefenseRate = 0;
+        float apply_SkillDefenseMultiplier = 0;
+
+        // 퍼센트 대응용
+        float saved_Hp = 0;
+        float saved_Stamina = 0;
+        float saved_AttackPower = 0;
+        float saved_DefensePower = 0;
+        float saved_DefenseConstant = 0;
+        float saved_Critical = 0;
+        float saved_CriticalDamageRate = 0;
+        float saved_HitRate = 0;
+        float saved_Speed = 0;
+        float saved_Strength = 0;
+        float saved_StaminaRecoveryCount = 0;
+        float saved_SkillRerollCount = 0;
+        float saved_DefenseRate = 0;
+        float saved_SkillDefenseMultiplier = 0;
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            apply_Hp = CurrentEnemy_Hp;                                                   //체력
+            apply_Stamina = CurrentEnemy_Stamina;                                         //기력
+            apply_AttackPower = CurrentEnemy_AttackPower;                                 //공격력
+            apply_DefensePower = CurrentEnemy_DefensePower;                               //방어력
+            apply_DefenseConstant = CurrentEnemy_DefenseConstant;                         //방어상수
+            apply_Critical = CurrentEnemy_Critical;                                       //치명타율
+            apply_CriticalDamageRate = CurrentEnemy_CriticalDamageRate;                   //치명률
+            apply_HitRate = CurrentEnemy_HitRate;                                         //명중률
+            apply_Speed = CurrentEnemy_Speed;                                             //속도
+            apply_Strength = CurrentPlayer_Strength;                                      //힘
+            apply_StaminaRecoveryCount = CurrentEnemy_StaminaRecoveryCount;               //기력회복횟수
+            apply_SkillRerollCount = CurrentEnemy_SkillRerollCount;                       //스킬리롤횟수
+            apply_DefenseRate = CurrentEnemy_DefenseRate;                                 //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            apply_SkillDefenseMultiplier = CurrentEnemy_SkillDefenseMultiplier;           //방어 스킬 사용시 방어 스킬 방어력 배율 
+
+            //퍼센트 대응용
+            saved_Hp = TotalEnemy_Hp;                                                   //체력
+            saved_Stamina = TotalEnemy_Stamina;                                         //기력
+            saved_AttackPower = TotalEnemy_AttackPower;                                 //공격력
+            saved_DefensePower = TotalEnemy_DefensePower;                               //방어력
+            saved_DefenseConstant = TotalEnemy_DefenseConstant;                         //방어상수
+            saved_Critical = TotalEnemy_Critical;                                       //치명타율
+            saved_CriticalDamageRate = TotalEnemy_CriticalDamageRate;                   //치명률
+            saved_HitRate = TotalEnemy_HitRate;                                         //명중률
+            saved_Speed = TotalEnemy_Speed;                                             //속도
+            saved_Strength = TotalPlayer_Strength;                                      //힘
+            saved_StaminaRecoveryCount = TotalEnemy_StaminaRecoveryCount;               //기력회복횟수
+            saved_SkillRerollCount = TotalEnemy_SkillRerollCount;                       //스킬리롤횟수
+            saved_DefenseRate = TotalEnemy_DefenseRate;                                 //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            saved_SkillDefenseMultiplier = CurrentEnemy_SkillDefenseMultiplier;         //방어 스킬 사용시 방어 스킬 방어력 배율 
+        }
+        else
+        {
+            apply_Hp = CurrentPlayer_Hp;                                                  //체력
+            apply_Stamina = CurrentPlayer_Stamina;                                        //기력
+            apply_AttackPower = CurrentPlayer_AttackPower;                                //공격력
+            apply_DefensePower = CurrentPlayer_DefensePower;                              //방어력
+            apply_DefenseConstant = CurrentPlayer_DefenseConstant;                        //방어상수
+            apply_Critical = CurrentPlayer_Critical;                                      //치명타율
+            apply_CriticalDamageRate = CurrentPlayer_CriticalDamageRate;                  //치명률
+            apply_HitRate = CurrentPlayer_HitRate;                                        //명중률
+            apply_Speed = CurrentPlayer_Speed;                                            //속도
+            apply_Strength = CurrentPlayer_Strength;                                      //힘
+            apply_StaminaRecoveryCount = CurrentPlayer_StaminaRecoveryCount;              //기력회복횟수
+            apply_SkillRerollCount = CurrentPlayer_SkillRerollCount;                      //스킬리롤횟수
+            apply_DefenseRate = CurrentPlayer_DefenseRate;                                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            apply_SkillDefenseMultiplier = CurrentPlayer_SkillDefenseMultiplier;          //방어 스킬 사용시 방어 스킬 방어력 배율 
+
+            //퍼센트 대응용
+            saved_Hp = TotalPlayer_Hp;                                                  //체력
+            saved_Stamina = TotalPlayer_Stamina;                                        //기력
+            saved_AttackPower = TotalPlayer_AttackPower;                                //공격력
+            saved_DefensePower = TotalPlayer_DefensePower;                              //방어력
+            saved_DefenseConstant = TotalPlayer_DefenseConstant;                        //방어상수
+            saved_Critical = TotalPlayer_Critical;                                      //치명타율
+            saved_CriticalDamageRate = TotalPlayer_CriticalDamageRate;                  //치명률
+            saved_HitRate = TotalPlayer_HitRate;                                        //명중률
+            saved_Speed = TotalPlayer_Speed;                                            //속도
+            saved_Strength = TotalPlayer_Strength;                                      //힘
+            saved_StaminaRecoveryCount = TotalPlayer_StaminaRecoveryCount;              //기력회복횟수
+            saved_SkillRerollCount = TotalPlayer_SkillRerollCount;                      //스킬리롤횟수
+            saved_DefenseRate = TotalPlayer_DefenseRate;                                //방어율(Only계산값) 방어율 = 방어력/(방어력+방어상수) 
+            saved_SkillDefenseMultiplier = CurrentPlayer_SkillDefenseMultiplier;        //방어 스킬 사용시 방어 스킬 방어력 배율 
+        }
+
+        EEffectStat effectStat = data.StatType;
+        float applyEffectStatValue = 0;
+        float savedEffectStatValue = 0;
+        switch (effectStat)
+        {
+            case EEffectStat.None:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.HP:
+                applyEffectStatValue = apply_Hp;
+                savedEffectStatValue = saved_Hp;
+                break;
+
+            case EEffectStat.Stamina:
+                applyEffectStatValue = apply_Stamina;
+                savedEffectStatValue = saved_Stamina;
+                break;
+
+            case EEffectStat.AttackPower:
+                applyEffectStatValue = apply_AttackPower;
+                savedEffectStatValue = saved_AttackPower;
+                break;
+
+            case EEffectStat.DefensePower:
+                applyEffectStatValue = apply_DefensePower;
+                savedEffectStatValue = saved_DefensePower;
+                break;
+
+            case EEffectStat.CriticalRate:
+                applyEffectStatValue = apply_Critical;
+                savedEffectStatValue = saved_Critical;
+                break;
+
+            case EEffectStat.CriticalDamage:
+                applyEffectStatValue = apply_CriticalDamageRate;
+                savedEffectStatValue = saved_CriticalDamageRate;
+                break;
+
+            case EEffectStat.HitRate:
+                applyEffectStatValue = apply_HitRate;
+                savedEffectStatValue = saved_HitRate;
+                break;
+
+            case EEffectStat.Speed:
+                applyEffectStatValue = apply_Speed;
+                savedEffectStatValue = saved_Speed;
+                break;
+
+            case EEffectStat.ExternalPowerLevel:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.InnerPowerLevel:
+                applyEffectStatValue = 0;
+                savedEffectStatValue = 0;
+                break;
+
+            case EEffectStat.SkillRerollCount:
+                applyEffectStatValue = apply_SkillRerollCount;
+                savedEffectStatValue = saved_SkillRerollCount;
+                break;
+
+            case EEffectStat.StaminaRecoveryCount:
+                applyEffectStatValue = apply_StaminaRecoveryCount;
+                savedEffectStatValue = saved_StaminaRecoveryCount;
+                break;
+        }
+
+        EEffectBaseStat effectBaseStat = data.BaseStatType;
+        float applyEffectBaseStatValue = 0;
+
+        switch (effectBaseStat)
+        {
+            case EEffectBaseStat.None:
+                applyEffectBaseStatValue = 0;
+                break;
+
+            case EEffectBaseStat.AttackPower:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalEnemy_AttackPower;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalPlayer_AttackPower;
+                }
+                break;
+
+            case EEffectBaseStat.Speed:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalEnemy_Speed;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalPlayer_Speed;
+                }
+                break;
+
+            case EEffectBaseStat.Strength:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = TotalEnemy_Strength;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = TotalPlayer_Strength;
+                }
+                break;
+
+            case EEffectBaseStat.InnerPowerLevel:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                break;
+            case EEffectBaseStat.ExternalPowerLevel:
+                if (effectTarget == EEffectTarget.Self)
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                else
+                {
+                    applyEffectBaseStatValue = 0;
+                }
+                break;
+
+        }
+
+        // 타입별 효과 적용
+
+        if (data.EffectType == EEffectType.Stat)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue += data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue += (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+        else if (data.EffectType == EEffectType.Damage)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue -= data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue -= applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+        else if (data.EffectType == EEffectType.Heal)
+        {
+            if (data.ValueType == EEffectValueType.Fixed)
+            {
+                applyEffectStatValue += data.Value;
+            }
+            else if (data.ValueType == EEffectValueType.Percent)
+            {
+                applyEffectStatValue += (savedEffectStatValue * data.Value);
+            }
+            else
+            {
+                applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+            }
+        }
+
+        //switch (skillEffectName)
+        //{
+        //    case ESkillEffectName.None:
+        //        {
+        //            // 아무 효과 없음
+        //            break;
+        //        }
+        //    case ESkillEffectName.Careless:
+        //        {
+        //            // 방심 효과
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.Opening:
+        //        {
+        //            // 빈틈 효과
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.DefUp:
+        //        {
+        //            // 방어 강화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.AtkUp:
+        //        {
+        //            // 공격 강화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.Focus:
+        //        {
+        //            // 집중
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue += data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.DefDown:
+        //        {
+        //            // 방어 약화
+        //            if (data.ValueType == EEffectValueType.Fixed)
+        //            {
+        //                applyEffectStatValue -= data.Value;
+        //            }
+        //            else if (data.ValueType == EEffectValueType.Percent)
+        //            {
+        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+        //            }
+        //            break;
+        //        }
+        //    case ESkillEffectName.ExtraDamage:
+        //        {
+        //            // 추가 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.DoT:
+        //        {
+        //            // 지속 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.Heal:
+        //        {
+        //            // 회복
+        //            break;
+        //        }
+        //    case ESkillEffectName.Bleed:
+        //        {
+        //            // 출혈
+        //            break;
+        //        }
+        //    case ESkillEffectName.Poison:
+        //        {
+        //            // 중독
+        //            break;
+        //        }
+        //    case ESkillEffectName.PhysicalAtkUp:
+        //        {
+        //            // 외공강화
+        //            break;
+        //        }
+        //    case ESkillEffectName.MagicalAtkUp:
+        //        {
+        //            // 내공강화
+        //            break;
+        //        }
+        //    case ESkillEffectName.InternalInjury:
+        //        {
+        //            // 내상
+        //            break;
+        //        }
+        //    case ESkillEffectName.ExternalInjury:
+        //        {
+        //            // 외상
+        //            break;
+        //        }
+        //    case ESkillEffectName.Exhaustion:
+        //        {
+        //            // 탈진
+        //            break;
+        //        }
+        //    case ESkillEffectName.Insight:
+        //        {
+        //            // 간파
+        //            break;
+        //        }
+        //    case ESkillEffectName.Overwhelm:
+        //        {
+        //            // 압도
+        //            break;
+        //        }
+        //    case ESkillEffectName.RapidStrike:
+        //        {
+        //            // 속공 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.ShockDamage:
+        //        {
+        //            // 충격 피해
+        //            break;
+        //        }
+        //    case ESkillEffectName.Suppress:
+        //        {
+        //            // 제압
+        //            break;
+        //        }
+        //    case ESkillEffectName.Disable:
+        //        {
+        //            // 무력화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Confusion:
+        //        {
+        //            // 혼란
+        //            break;
+        //        }
+        //    case ESkillEffectName.Stiffness:
+        //        {
+        //            // 경직
+        //            break;
+        //        }
+        //    case ESkillEffectName.Bind:
+        //        {
+        //            // 속박
+        //            break;
+        //        }
+        //    case ESkillEffectName.AtkDown:
+        //        {
+        //            // 공격 약화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Slow:
+        //        {
+        //            // 둔화
+        //            break;
+        //        }
+        //    case ESkillEffectName.Regeneration:
+        //        {
+        //            // 재생
+        //            break;
+        //        }
+        //    case ESkillEffectName.Stealth:
+        //        {
+        //            // 은신
+        //            break;
+        //        }
+        //    case ESkillEffectName.QiBoost:
+        //        {
+        //            // 강기
+        //            break;
+        //        }
+        //    case ESkillEffectName.Rage:
+        //        {
+        //            // 분노
+        //            break;
+        //        }
+        //    case ESkillEffectName.Haste:
+        //        {
+        //            // 가속
+        //            break;
+        //        }
+        //    case ESkillEffectName.SwiftMove:
+        //        {
+        //            // 속행
+        //            break;
+        //        }
+        //    case ESkillEffectName.HeavyStrike:
+        //        {
+        //            // 강타
+        //            break;
+        //        }
+        //    case ESkillEffectName.Restrain:
+        //        {
+        //            // 구속
+        //            break;
+        //        }
+        //    default:
+        //        {
+        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
+        //            break;
+        //        }
+        //}
+
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+        }
+        else
+        {
+            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+        }
+
+        if (effectTarget == EEffectTarget.Self)
+        {
+            CurrentEnemy_Hp = apply_Hp;                                                    //체력
+            CurrentEnemy_Stamina = apply_Stamina;                                          //기력
+            CurrentEnemy_AttackPower = apply_AttackPower;                                  //공격력
+            CurrentEnemy_DefensePower = apply_DefensePower;                                //방어력
+            CurrentEnemy_DefenseConstant = apply_DefenseConstant;                          //방어상수
+            CurrentEnemy_Critical = apply_Critical;                                        //치명타율
+            CurrentEnemy_CriticalDamageRate = apply_CriticalDamageRate;                    //치명률
+            CurrentEnemy_HitRate = apply_HitRate;                                          //명중률
+            CurrentEnemy_Speed = apply_Speed;                                              //속도
+            CurrentEnemy_Strength = apply_Strength;                                        //힘
+            CurrentEnemy_StaminaRecoveryCount = apply_StaminaRecoveryCount;                //기력회복횟수
+            CurrentEnemy_SkillRerollCount = apply_SkillRerollCount;                        //스킬리롤횟수
+            CurrentEnemy_DefenseRate = apply_DefenseRate;                                  //방어율
+            CurrentEnemy_SkillDefenseMultiplier = apply_SkillDefenseMultiplier;            //방어 스킬 방어력 배율
+        }
+        else
+        {
+            CurrentPlayer_Hp = apply_Hp;                                                   //체력
+            CurrentPlayer_Stamina = apply_Stamina;                                         //기력
+            CurrentPlayer_AttackPower = apply_AttackPower;                                 //공격력
+            CurrentPlayer_DefensePower = apply_DefensePower;                               //방어력
+            CurrentPlayer_DefenseConstant = apply_DefenseConstant;                         //방어상수
+            CurrentPlayer_Critical = apply_Critical;                                       //치명타율
+            CurrentPlayer_CriticalDamageRate = apply_CriticalDamageRate;                   //치명률
+            CurrentPlayer_HitRate = apply_HitRate;                                         //명중률
+            CurrentPlayer_Speed = apply_Speed;                                             //속도
+            CurrentPlayer_Strength = apply_Strength;                                       //힘
+            CurrentPlayer_StaminaRecoveryCount = apply_StaminaRecoveryCount;               //기력회복횟수
+            CurrentPlayer_SkillRerollCount = apply_SkillRerollCount;                       //스킬리롤횟수
+            CurrentPlayer_DefenseRate = apply_DefenseRate;                                 //방어율
+            CurrentPlayer_SkillDefenseMultiplier = apply_SkillDefenseMultiplier;           //방어 스킬 방어력 배율
+        }
+
+        yield break;
     }
     int GetTotalLineCount(Text textComponent)
     {

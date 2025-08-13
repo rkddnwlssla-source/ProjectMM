@@ -375,22 +375,22 @@ public static class Define
         [Description("빈틈")]
         Opening,
 
-        [Description("방어 강화")]
+        [Description("방어_강화")]
         DefUp,
 
-        [Description("공격 강화")]
+        [Description("공격_강화")]
         AtkUp,
 
         [Description("집중")]
         Focus,
 
-        [Description("방어 약화")]
+        [Description("방어_약화")]
         DefDown,
 
-        [Description("추가 피해")]
+        [Description("추가_피해")]
         ExtraDamage,
 
-        [Description("지속 피해")]
+        [Description("지속_피해")]
         DoT, // Damage over Time
 
         [Description("회복")]
@@ -423,10 +423,10 @@ public static class Define
         [Description("압도")]
         Overwhelm,
 
-        [Description("속공 피해")]
+        [Description("속공_피해")]
         RapidStrike,
 
-        [Description("충격 피해")]
+        [Description("충격_피해")]
         ShockDamage,
 
         [Description("제압")]
@@ -444,7 +444,7 @@ public static class Define
         [Description("속박")]
         Bind,
 
-        [Description("공격 약화")]
+        [Description("공격_약화")]
         AtkDown,
 
         [Description("둔화")]
@@ -476,58 +476,103 @@ public static class Define
     }
     public enum EEffectTriggerCondition         //트리거조건
     {
+        [Description("on_hit")]
         on_hit,
+        [Description("on_critical")]
         on_critical,
     }
 
     public enum EEffectTriggerTiming            //트리거타이밍
     {
+        [Description("after")]
         after,
+        [Description("before")]
         before,
     }
 
     public enum EEffectTarget                   //대상
     {
+        [Description("자신")]
         Self,
+        [Description("상대")]
         Enemy,
     }
     public enum EEffectType
     {
+        [Description("없음")]
         None = 0,
-        Stat = 1,             
-        Damage = 2,           
+        [Description("stat")]
+        Stat = 1,
+        [Description("damage")]
+        Damage = 2,
+        [Description("heal")]
         Heal = 3,  
     }
     public enum EEffectStat
     {
+        [Description("없음")]
         None = 0,
-        HP = 1,                          // 체력
-        Stamina = 2,                     // 기력 (에너지)
-        AttackPower = 3,                 // 공격력
-        DefensePower = 4,                // 방어력
-        CriticalRate = 5,                // 치명타율
-        CriticalDamage = 6,              // 치명피해율
-        HitRate = 7,                     // 정확도 (명중률)
-        Speed = 8,                       // 속도
-        ExternalPowerLevel = 9,          // 외공레벨
-        InnerPowerLevel = 10,            // 내공레벨
-        SkillRerollCount = 11,           // 스킬 리롤 기회
-        StaminaRecoveryCount = 12,       // 기력 회복 횟수
+
+        [Description("체력")]
+        HP,
+
+        [Description("기력")]
+        Stamina,
+
+        [Description("공격력")]
+        AttackPower,
+
+        [Description("방어력")]
+        DefensePower,
+
+        [Description("치명타율")]
+        CriticalRate,
+
+        [Description("치명피해율")]
+        CriticalDamage,
+
+        [Description("정확도")]
+        HitRate,
+
+        [Description("속도")]
+        Speed,
+
+        [Description("외공레벨")]
+        ExternalPowerLevel,
+
+        [Description("내공레벨")]
+        InnerPowerLevel,
+
+        [Description("리롤_기회")]
+        SkillRerollCount,
+
+        [Description("기력_회복_횟수")]
+        StaminaRecoveryCount
     }
     public enum EEffectBaseStat
     {
+        [Description("없음")]
         None = 0,
+        [Description("공격력")]
         AttackPower = 1,                 // 공격력
+        [Description("속도")]
         Speed = 2,                       // 속도
+        [Description("힘")]
         Strength = 3,                    // 힘
+        [Description("내공레벨")]
         InnerPowerLevel = 4,             // 내공레벨
+        [Description("외공레벨")]
         ExternalPowerLevel = 5,          // 외공레벨
 
     }
     public enum EEffectValueType
     {
-        Fixed = 0,                      // 고정 수치
-        Percent = 1,                    // 비율 적용 (ex: MaxHP * 0.1)
+        [Description("없음")]
+        None = 0,
+        [Description("fixed")]
+        Fixed,                      // 고정 수치
+        [Description("percent")]
+        Percent,                    // 비율 적용 (ex: MaxHP * 0.1)
     } 
     #endregion
 

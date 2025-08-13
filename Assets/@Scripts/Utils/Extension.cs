@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -43,6 +45,20 @@ public static class Extension
         //BaseObject bo = transform.gameObject.GetComponent<BaseObject>();
         //if (bo != null)
         //	bo.TranslateEx(dir);
+    }
+
+    public static string GetDescription(this Enum value)
+    {
+        FieldInfo fi = value.GetType().GetField(value.ToString());
+        if (fi != null)
+        {
+            DescriptionAttribute[] attributes =
+                (DescriptionAttribute[])fi.GetCustomAttributes(typeof(DescriptionAttribute), false);
+
+            if (attributes != null && attributes.Length > 0)
+                return attributes[0].Description;
+        }
+        return value.ToString();
     }
 
     public static void Shuffle<T>(this IList<T> list)
