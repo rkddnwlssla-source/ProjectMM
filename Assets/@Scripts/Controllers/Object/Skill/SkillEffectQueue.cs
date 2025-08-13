@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static Define;
 
-public class SkillEffectQueue : MonoBehaviour
+public class SkillEffectQueue
 {
     // 스킬 효과 실제로 적용되는 큐
     // 스킬 효과 적용시 Queue 에 넣고, 효과 적용될 시점에 Queue 안의 모든 효과 적용, Duration -1 이후 다시 효과 넣기, Duration 0되면 삭제
@@ -13,4 +13,12 @@ public class SkillEffectQueue : MonoBehaviour
     public int Duration;                                    // 지속 시간 (턴 단위)
     public int MaxStack;                                    // 최대 중첩 수
     public float Probability;                               // 발동 확률 % 기준
+    
+    
+    // ↓ 적용/복구용 상태
+    public bool AppliedOnce;              // Stat 타입은 최초 1회만 적용
+    public float AppliedDelta;            // 적용 당시 변경된 순수 변화량(복구용, Stat 전용)
+
+    // 선택: 중첩 관리용(원하면)
+    public int CurrentStack = 1;
 }
