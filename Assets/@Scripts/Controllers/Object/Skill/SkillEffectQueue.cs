@@ -13,8 +13,16 @@ public class SkillEffectQueue
     public int Duration;                                    // 지속 시간 (턴 단위)
     public int MaxStack;                                    // 최대 중첩 수
     public float Probability;                               // 발동 확률 % 기준
-    
-    
+
+
+    // 사용될값
+    public EEffectBaseStat EffectBaseStat;
+    public EEffectTarget EffectTarget;
+    public EEffectStat EffectStat;
+    public float ApplyEffectStatValue = 0;
+    public float SavedEffectStatValue = 0;
+    public float ApplyEffectBaseStatValue = 0;
+
     // ↓ 적용/복구용 상태
     public bool AppliedOnce;              // Stat 타입은 최초 1회만 적용
     public float AppliedDelta;            // 적용 당시 변경된 순수 변화량(복구용, Stat 전용)

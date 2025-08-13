@@ -1767,8 +1767,8 @@ public class BattleScene : BaseScene
     {
         // SkillName 으로 Data 찾아서 쓸거 찾아오고
         var data = Managers.Data.SkillEffectDic.Values.FirstOrDefault(d => d.EffectName == skillEffectName);
-        EEffectTarget effectTarget;
-        effectTarget = data.TargetType;
+
+        effect.EffectTarget = data.TargetType;
 
         float apply_Hp = 0;
         float apply_Stamina = 0;
@@ -1801,7 +1801,7 @@ public class BattleScene : BaseScene
         float saved_DefenseRate = 0;
         float saved_SkillDefenseMultiplier = 0;
 
-        if (effectTarget == EEffectTarget.Self)
+        if (effect.EffectTarget == EEffectTarget.Self)
         {
             apply_Hp = CurrentPlayer_Hp;                                                  //체력
             apply_Stamina = CurrentPlayer_Stamina;                                        //기력
@@ -1868,137 +1868,136 @@ public class BattleScene : BaseScene
             saved_SkillDefenseMultiplier = CurrentEnemy_SkillDefenseMultiplier;         //방어 스킬 사용시 방어 스킬 방어력 배율 
         }
 
-        EEffectStat effectStat = data.StatType;
-        float applyEffectStatValue = 0;
-        float savedEffectStatValue = 0;
-        switch (effectStat)
+        effect.EffectStat = data.StatType;
+
+        switch (effect.EffectStat)
         {
             case EEffectStat.None:
-                applyEffectStatValue = 0;
-                savedEffectStatValue = 0;
+                effect.ApplyEffectStatValue = 0;
+                effect.SavedEffectStatValue = 0;
                 break;
 
             case EEffectStat.HP:
-                applyEffectStatValue = apply_Hp;
-                savedEffectStatValue = saved_Hp;
+                effect.ApplyEffectStatValue = apply_Hp;
+                effect.SavedEffectStatValue = saved_Hp;
                 break;
 
             case EEffectStat.Stamina:
-                applyEffectStatValue = apply_Stamina;
-                savedEffectStatValue = saved_Stamina;
+                effect.ApplyEffectStatValue = apply_Stamina;
+                effect.SavedEffectStatValue = saved_Stamina;
                 break;
 
             case EEffectStat.AttackPower:
-                applyEffectStatValue = apply_AttackPower;
-                savedEffectStatValue = saved_AttackPower;
+                effect.ApplyEffectStatValue = apply_AttackPower;
+                effect.SavedEffectStatValue = saved_AttackPower;
                 break;
 
             case EEffectStat.DefensePower:
-                applyEffectStatValue = apply_DefensePower;
-                savedEffectStatValue = saved_DefensePower;
+                effect.ApplyEffectStatValue = apply_DefensePower;
+                effect.SavedEffectStatValue = saved_DefensePower;
                 break;
 
             case EEffectStat.CriticalRate:
-                applyEffectStatValue = apply_Critical;
-                savedEffectStatValue = saved_Critical;
+                effect.ApplyEffectStatValue = apply_Critical;
+                effect.SavedEffectStatValue = saved_Critical;
                 break;
 
             case EEffectStat.CriticalDamage:
-                applyEffectStatValue = apply_CriticalDamageRate;
-                savedEffectStatValue = saved_CriticalDamageRate;
+                effect.ApplyEffectStatValue = apply_CriticalDamageRate;
+                effect.SavedEffectStatValue = saved_CriticalDamageRate;
                 break;
 
             case EEffectStat.HitRate:
-                applyEffectStatValue = apply_HitRate;
-                savedEffectStatValue = saved_HitRate;
+                effect.ApplyEffectStatValue = apply_HitRate;
+                effect.SavedEffectStatValue = saved_HitRate;
                 break;
 
             case EEffectStat.Speed:
-                applyEffectStatValue = apply_Speed;
-                savedEffectStatValue = saved_Speed;
+                effect.ApplyEffectStatValue = apply_Speed;
+                effect.SavedEffectStatValue = saved_Speed;
                 break;
 
             case EEffectStat.ExternalPowerLevel:
-                applyEffectStatValue = 0;
-                savedEffectStatValue = 0;
+                effect.ApplyEffectStatValue = 0;
+                effect.SavedEffectStatValue = 0;
                 break;
 
             case EEffectStat.InnerPowerLevel:
-                applyEffectStatValue = 0;
-                savedEffectStatValue = 0;
+                effect.ApplyEffectStatValue = 0;
+                effect.SavedEffectStatValue = 0;
                 break;
 
             case EEffectStat.SkillRerollCount:
-                applyEffectStatValue = apply_SkillRerollCount;
-                savedEffectStatValue = saved_SkillRerollCount;
+                effect.ApplyEffectStatValue = apply_SkillRerollCount;
+                effect.SavedEffectStatValue = saved_SkillRerollCount;
                 break;
 
             case EEffectStat.StaminaRecoveryCount:
-                applyEffectStatValue = apply_StaminaRecoveryCount;
-                savedEffectStatValue = saved_StaminaRecoveryCount;
+                effect.ApplyEffectStatValue = apply_StaminaRecoveryCount;
+                effect.SavedEffectStatValue = saved_StaminaRecoveryCount;
                 break;
         }
 
-        EEffectBaseStat effectBaseStat = data.BaseStatType;
-        float applyEffectBaseStatValue = 0;
+        effect.EffectBaseStat = data.BaseStatType;
+        effect.ApplyEffectBaseStatValue = 0;
 
-        switch (effectBaseStat)
+        switch (effect.EffectBaseStat)
         {
             case EEffectBaseStat.None:
-                applyEffectBaseStatValue = 0;
+                effect.ApplyEffectBaseStatValue = 0;
                 break;
 
             case EEffectBaseStat.AttackPower:
-                if (effectTarget == EEffectTarget.Self)
+                if (effect.EffectTarget == EEffectTarget.Self)
                 {
-                    applyEffectBaseStatValue = TotalPlayer_AttackPower;
+                    effect.ApplyEffectBaseStatValue = TotalPlayer_AttackPower;
                 }
                 else
                 {
-                    applyEffectBaseStatValue = TotalEnemy_AttackPower;
+                    effect.ApplyEffectBaseStatValue = TotalEnemy_AttackPower;
                 }
                 break;
 
             case EEffectBaseStat.Speed:
-                if (effectTarget == EEffectTarget.Self)
+                if (effect.EffectTarget == EEffectTarget.Self)
                 {
-                    applyEffectBaseStatValue = TotalPlayer_Speed;
+                    effect.ApplyEffectBaseStatValue = TotalPlayer_Speed;
                 }
                 else
                 {
-                    applyEffectBaseStatValue = TotalEnemy_Speed;
+                    effect.ApplyEffectBaseStatValue = TotalEnemy_Speed;
                 }
                 break;
 
             case EEffectBaseStat.Strength:
-                if (effectTarget == EEffectTarget.Self)
+                if (effect.EffectTarget == EEffectTarget.Self)
                 {
-                    applyEffectBaseStatValue = TotalPlayer_Strength;
+                    effect.ApplyEffectBaseStatValue = TotalPlayer_Strength;
                 }
                 else
                 {
-                    applyEffectBaseStatValue = TotalEnemy_Strength;
+                    effect.ApplyEffectBaseStatValue = TotalEnemy_Strength;
                 }
                 break;
 
             case EEffectBaseStat.InnerPowerLevel:
-                if (effectTarget == EEffectTarget.Self)
+                if (effect.EffectTarget == EEffectTarget.Self)
                 {
-                    applyEffectBaseStatValue = 0;
+                    effect.ApplyEffectBaseStatValue = 0;
                 }
                 else
                 {
-                    applyEffectBaseStatValue = 0;
+                    effect.ApplyEffectBaseStatValue = 0;
                 }
                 break;
             case EEffectBaseStat.ExternalPowerLevel:
-                if (effectTarget == EEffectTarget.Self)
+                if (effect.EffectTarget == EEffectTarget.Self)
                 {
-                    applyEffectBaseStatValue = 0;
+                    effect.ApplyEffectBaseStatValue = 0;
                 }
                 else
                 {
-                    applyEffectBaseStatValue = 0;
+                    effect.ApplyEffectBaseStatValue = 0;
                 }
                 break;
 
@@ -2015,15 +2014,15 @@ public class BattleScene : BaseScene
 
                 if (data.ValueType == EEffectValueType.Fixed)
                 {
-                    applyEffectStatValue += data.Value;
+                    effect.ApplyEffectStatValue += data.Value;
                 }
                 else if (data.ValueType == EEffectValueType.Percent)
                 {
-                    applyEffectStatValue += (savedEffectStatValue * data.Value);
+                    effect.ApplyEffectStatValue += (effect.SavedEffectStatValue * data.Value);
                 }
                 else
                 {
-                    applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+                    effect.ApplyEffectStatValue += effect.ApplyEffectBaseStatValue * data.BaseRatio;
                 }
             }
         }
@@ -2031,283 +2030,91 @@ public class BattleScene : BaseScene
         {
             if (data.ValueType == EEffectValueType.Fixed)
             {
-                applyEffectStatValue -= data.Value;
+                effect.ApplyEffectStatValue -= data.Value;
             }
             else if (data.ValueType == EEffectValueType.Percent)
             {
-                applyEffectStatValue -= (savedEffectStatValue * data.Value);
+                effect.ApplyEffectStatValue -= (effect.SavedEffectStatValue * data.Value);
             }
             else
             {
-                applyEffectStatValue -= applyEffectBaseStatValue * data.BaseRatio;
+                effect.ApplyEffectStatValue -= effect.ApplyEffectBaseStatValue * data.BaseRatio;
             }
         }
         else if (data.EffectType == EEffectType.Heal)
         {
             if (data.ValueType == EEffectValueType.Fixed)
             {
-                applyEffectStatValue += data.Value;
+                effect.ApplyEffectStatValue += data.Value;
             }
             else if (data.ValueType == EEffectValueType.Percent)
             {
-                applyEffectStatValue += (savedEffectStatValue * data.Value);
+                effect.ApplyEffectStatValue += (effect.SavedEffectStatValue * data.Value);
             }
             else
             {
-                applyEffectStatValue += applyEffectBaseStatValue * data.BaseRatio;
+                effect.ApplyEffectStatValue += effect.ApplyEffectBaseStatValue * data.BaseRatio;
             }
         }
 
-        //switch (skillEffectName)
-        //{
-        //    case ESkillEffectName.None:
-        //        {
-        //            // 아무 효과 없음
-        //            break;
-        //        }
-        //    case ESkillEffectName.Careless:
-        //        {
-        //            // 방심 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Opening:
-        //        {
-        //            // 빈틈 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefUp:
-        //        {
-        //            // 방어 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkUp:
-        //        {
-        //            // 공격 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Focus:
-        //        {
-        //            // 집중
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefDown:
-        //        {
-        //            // 방어 약화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExtraDamage:
-        //        {
-        //            // 추가 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.DoT:
-        //        {
-        //            // 지속 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Heal:
-        //        {
-        //            // 회복
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bleed:
-        //        {
-        //            // 출혈
-        //            break;
-        //        }
-        //    case ESkillEffectName.Poison:
-        //        {
-        //            // 중독
-        //            break;
-        //        }
-        //    case ESkillEffectName.PhysicalAtkUp:
-        //        {
-        //            // 외공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.MagicalAtkUp:
-        //        {
-        //            // 내공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.InternalInjury:
-        //        {
-        //            // 내상
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExternalInjury:
-        //        {
-        //            // 외상
-        //            break;
-        //        }
-        //    case ESkillEffectName.Exhaustion:
-        //        {
-        //            // 탈진
-        //            break;
-        //        }
-        //    case ESkillEffectName.Insight:
-        //        {
-        //            // 간파
-        //            break;
-        //        }
-        //    case ESkillEffectName.Overwhelm:
-        //        {
-        //            // 압도
-        //            break;
-        //        }
-        //    case ESkillEffectName.RapidStrike:
-        //        {
-        //            // 속공 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.ShockDamage:
-        //        {
-        //            // 충격 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Suppress:
-        //        {
-        //            // 제압
-        //            break;
-        //        }
-        //    case ESkillEffectName.Disable:
-        //        {
-        //            // 무력화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Confusion:
-        //        {
-        //            // 혼란
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stiffness:
-        //        {
-        //            // 경직
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bind:
-        //        {
-        //            // 속박
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkDown:
-        //        {
-        //            // 공격 약화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Slow:
-        //        {
-        //            // 둔화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Regeneration:
-        //        {
-        //            // 재생
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stealth:
-        //        {
-        //            // 은신
-        //            break;
-        //        }
-        //    case ESkillEffectName.QiBoost:
-        //        {
-        //            // 강기
-        //            break;
-        //        }
-        //    case ESkillEffectName.Rage:
-        //        {
-        //            // 분노
-        //            break;
-        //        }
-        //    case ESkillEffectName.Haste:
-        //        {
-        //            // 가속
-        //            break;
-        //        }
-        //    case ESkillEffectName.SwiftMove:
-        //        {
-        //            // 속행
-        //            break;
-        //        }
-        //    case ESkillEffectName.HeavyStrike:
-        //        {
-        //            // 강타
-        //            break;
-        //        }
-        //    case ESkillEffectName.Restrain:
-        //        {
-        //            // 구속
-        //            break;
-        //        }
-        //    default:
-        //        {
-        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
-        //            break;
-        //        }
-        //}
-
-
-        if (effectTarget == EEffectTarget.Self)
+        if (effect.EffectTarget == EEffectTarget.Self)
         {
-            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+            if (data.EffectType == EEffectType.Damage)
+            {
+                if (data.ValueType == EEffectValueType.Fixed)
+                {
+                    effect.ApplyEffectStatValue = data.Value;
+                }
+                else if (data.ValueType == EEffectValueType.Percent)
+                {
+                    effect.ApplyEffectStatValue = (effect.SavedEffectStatValue * data.Value);
+                }
+                else
+                {
+                    effect.ApplyEffectStatValue = effect.ApplyEffectBaseStatValue * data.BaseRatio;
+                }
+                BattleText = ColorDefine.Gold + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset +
+                    ColorDefine.Red + $"{ effect.ApplyEffectStatValue }의 피해발생" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
+            else
+            {
+                BattleText = ColorDefine.Gold + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
                 ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
         }
         else
         {
-            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+            if (data.EffectType == EEffectType.Damage)
+            {
+                if (data.ValueType == EEffectValueType.Fixed)
+                {
+                    effect.ApplyEffectStatValue = data.Value;
+                }
+                else if (data.ValueType == EEffectValueType.Percent)
+                {
+                    effect.ApplyEffectStatValue = (effect.SavedEffectStatValue * data.Value);
+                }
+                else
+                {
+                    effect.ApplyEffectStatValue = effect.ApplyEffectBaseStatValue * data.BaseRatio;
+                }
+                BattleText = ColorDefine.Gold + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset +
+                    ColorDefine.Red + $"{ effect.ApplyEffectStatValue }의 피해발생" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
+            else
+            {
+                BattleText = ColorDefine.DarkOrange + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
                 ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }   
         }
 
-        if (effectTarget == EEffectTarget.Self)
+        if (effect.EffectTarget == EEffectTarget.Self)
         {
             CurrentPlayer_Hp = apply_Hp;                                                   //체력
             CurrentPlayer_Stamina = apply_Stamina;                                         //기력
@@ -2639,253 +2446,61 @@ public class BattleScene : BaseScene
             }
         }
 
-        //switch (skillEffectName)
-        //{
-        //    case ESkillEffectName.None:
-        //        {
-        //            // 아무 효과 없음
-        //            break;
-        //        }
-        //    case ESkillEffectName.Careless:
-        //        {
-        //            // 방심 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Opening:
-        //        {
-        //            // 빈틈 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefUp:
-        //        {
-        //            // 방어 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkUp:
-        //        {
-        //            // 공격 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Focus:
-        //        {
-        //            // 집중
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefDown:
-        //        {
-        //            // 방어 약화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExtraDamage:
-        //        {
-        //            // 추가 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.DoT:
-        //        {
-        //            // 지속 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Heal:
-        //        {
-        //            // 회복
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bleed:
-        //        {
-        //            // 출혈
-        //            break;
-        //        }
-        //    case ESkillEffectName.Poison:
-        //        {
-        //            // 중독
-        //            break;
-        //        }
-        //    case ESkillEffectName.PhysicalAtkUp:
-        //        {
-        //            // 외공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.MagicalAtkUp:
-        //        {
-        //            // 내공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.InternalInjury:
-        //        {
-        //            // 내상
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExternalInjury:
-        //        {
-        //            // 외상
-        //            break;
-        //        }
-        //    case ESkillEffectName.Exhaustion:
-        //        {
-        //            // 탈진
-        //            break;
-        //        }
-        //    case ESkillEffectName.Insight:
-        //        {
-        //            // 간파
-        //            break;
-        //        }
-        //    case ESkillEffectName.Overwhelm:
-        //        {
-        //            // 압도
-        //            break;
-        //        }
-        //    case ESkillEffectName.RapidStrike:
-        //        {
-        //            // 속공 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.ShockDamage:
-        //        {
-        //            // 충격 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Suppress:
-        //        {
-        //            // 제압
-        //            break;
-        //        }
-        //    case ESkillEffectName.Disable:
-        //        {
-        //            // 무력화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Confusion:
-        //        {
-        //            // 혼란
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stiffness:
-        //        {
-        //            // 경직
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bind:
-        //        {
-        //            // 속박
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkDown:
-        //        {
-        //            // 공격 약화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Slow:
-        //        {
-        //            // 둔화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Regeneration:
-        //        {
-        //            // 재생
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stealth:
-        //        {
-        //            // 은신
-        //            break;
-        //        }
-        //    case ESkillEffectName.QiBoost:
-        //        {
-        //            // 강기
-        //            break;
-        //        }
-        //    case ESkillEffectName.Rage:
-        //        {
-        //            // 분노
-        //            break;
-        //        }
-        //    case ESkillEffectName.Haste:
-        //        {
-        //            // 가속
-        //            break;
-        //        }
-        //    case ESkillEffectName.SwiftMove:
-        //        {
-        //            // 속행
-        //            break;
-        //        }
-        //    case ESkillEffectName.HeavyStrike:
-        //        {
-        //            // 강타
-        //            break;
-        //        }
-        //    case ESkillEffectName.Restrain:
-        //        {
-        //            // 구속
-        //            break;
-        //        }
-        //    default:
-        //        {
-        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
-        //            break;
-        //        }
-        //}
-
-
         if (effectTarget == EEffectTarget.Self)
         {
-            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            if (data.EffectType == EEffectType.Damage)
+            {
+                if (data.ValueType == EEffectValueType.Fixed)
+                {
+                    applyEffectStatValue = data.Value;
+                }
+                else if (data.ValueType == EEffectValueType.Percent)
+                {
+                    applyEffectStatValue = (savedEffectStatValue * data.Value);
+                }
+                else
+                {
+                    applyEffectStatValue = applyEffectBaseStatValue * data.BaseRatio;
+                }
+                BattleText = ColorDefine.Gold + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset +
+                    ColorDefine.Red + $"{ applyEffectStatValue }의 피해발생" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
+            else
+            {
+                BattleText = ColorDefine.Gold + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset +
+                StartCoroutine(BattleTextUpdate());
+            }
         }
         else
         {
-            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            if (data.EffectType == EEffectType.Damage)
+            {
+                if (data.ValueType == EEffectValueType.Fixed)
+                {
+                    applyEffectStatValue = data.Value;
+                }
+                else if (data.ValueType == EEffectValueType.Percent)
+                {
+                    applyEffectStatValue = (savedEffectStatValue * data.Value);
+                }
+                else
+                {
+                    applyEffectStatValue = applyEffectBaseStatValue * data.BaseRatio;
+                }
+                BattleText = ColorDefine.Gold + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset +
+                    ColorDefine.Red + $"{ applyEffectStatValue }의 피해발생" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
+            else
+            {
+                BattleText = ColorDefine.DarkOrange + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+                StartCoroutine(BattleTextUpdate());
+            }
         }
 
         if (effectTarget == EEffectTarget.Self)
@@ -3215,253 +2830,17 @@ public class BattleScene : BaseScene
             //}
         }
 
-        //switch (skillEffectName)
-        //{
-        //    case ESkillEffectName.None:
-        //        {
-        //            // 아무 효과 없음
-        //            break;
-        //        }
-        //    case ESkillEffectName.Careless:
-        //        {
-        //            // 방심 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Opening:
-        //        {
-        //            // 빈틈 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefUp:
-        //        {
-        //            // 방어 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkUp:
-        //        {
-        //            // 공격 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Focus:
-        //        {
-        //            // 집중
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefDown:
-        //        {
-        //            // 방어 약화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExtraDamage:
-        //        {
-        //            // 추가 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.DoT:
-        //        {
-        //            // 지속 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Heal:
-        //        {
-        //            // 회복
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bleed:
-        //        {
-        //            // 출혈
-        //            break;
-        //        }
-        //    case ESkillEffectName.Poison:
-        //        {
-        //            // 중독
-        //            break;
-        //        }
-        //    case ESkillEffectName.PhysicalAtkUp:
-        //        {
-        //            // 외공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.MagicalAtkUp:
-        //        {
-        //            // 내공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.InternalInjury:
-        //        {
-        //            // 내상
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExternalInjury:
-        //        {
-        //            // 외상
-        //            break;
-        //        }
-        //    case ESkillEffectName.Exhaustion:
-        //        {
-        //            // 탈진
-        //            break;
-        //        }
-        //    case ESkillEffectName.Insight:
-        //        {
-        //            // 간파
-        //            break;
-        //        }
-        //    case ESkillEffectName.Overwhelm:
-        //        {
-        //            // 압도
-        //            break;
-        //        }
-        //    case ESkillEffectName.RapidStrike:
-        //        {
-        //            // 속공 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.ShockDamage:
-        //        {
-        //            // 충격 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Suppress:
-        //        {
-        //            // 제압
-        //            break;
-        //        }
-        //    case ESkillEffectName.Disable:
-        //        {
-        //            // 무력화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Confusion:
-        //        {
-        //            // 혼란
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stiffness:
-        //        {
-        //            // 경직
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bind:
-        //        {
-        //            // 속박
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkDown:
-        //        {
-        //            // 공격 약화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Slow:
-        //        {
-        //            // 둔화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Regeneration:
-        //        {
-        //            // 재생
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stealth:
-        //        {
-        //            // 은신
-        //            break;
-        //        }
-        //    case ESkillEffectName.QiBoost:
-        //        {
-        //            // 강기
-        //            break;
-        //        }
-        //    case ESkillEffectName.Rage:
-        //        {
-        //            // 분노
-        //            break;
-        //        }
-        //    case ESkillEffectName.Haste:
-        //        {
-        //            // 가속
-        //            break;
-        //        }
-        //    case ESkillEffectName.SwiftMove:
-        //        {
-        //            // 속행
-        //            break;
-        //        }
-        //    case ESkillEffectName.HeavyStrike:
-        //        {
-        //            // 강타
-        //            break;
-        //        }
-        //    case ESkillEffectName.Restrain:
-        //        {
-        //            // 구속
-        //            break;
-        //        }
-        //    default:
-        //        {
-        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
-        //            break;
-        //        }
-        //}
-
-
         if (effectTarget == EEffectTarget.Self)
         {
-            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+            BattleText = ColorDefine.DarkViolet + "플레이어에게 발생된 효과종료 : " + "\r\n" + ColorDefine.Reset +
                 ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            StartCoroutine(BattleTextUpdate());
         }
         else
         {
-            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+            BattleText = ColorDefine.DarkViolet + "적에게 발생된 효과종료 : " + "\r\n" + ColorDefine.Reset +
                 ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            StartCoroutine(BattleTextUpdate());
         }
 
         if (effectTarget == EEffectTarget.Self)
@@ -3790,253 +3169,19 @@ public class BattleScene : BaseScene
             //    }
         }
 
-        //switch (skillEffectName)
-        //{
-        //    case ESkillEffectName.None:
-        //        {
-        //            // 아무 효과 없음
-        //            break;
-        //        }
-        //    case ESkillEffectName.Careless:
-        //        {
-        //            // 방심 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Opening:
-        //        {
-        //            // 빈틈 효과
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefUp:
-        //        {
-        //            // 방어 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkUp:
-        //        {
-        //            // 공격 강화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.Focus:
-        //        {
-        //            // 집중
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue += data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue += (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.DefDown:
-        //        {
-        //            // 방어 약화
-        //            if (data.ValueType == EEffectValueType.Fixed)
-        //            {
-        //                applyEffectStatValue -= data.Value;
-        //            }
-        //            else if (data.ValueType == EEffectValueType.Percent)
-        //            {
-        //                applyEffectStatValue -= (savedEffectStatValue * data.Value);
-        //            }
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExtraDamage:
-        //        {
-        //            // 추가 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.DoT:
-        //        {
-        //            // 지속 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Heal:
-        //        {
-        //            // 회복
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bleed:
-        //        {
-        //            // 출혈
-        //            break;
-        //        }
-        //    case ESkillEffectName.Poison:
-        //        {
-        //            // 중독
-        //            break;
-        //        }
-        //    case ESkillEffectName.PhysicalAtkUp:
-        //        {
-        //            // 외공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.MagicalAtkUp:
-        //        {
-        //            // 내공강화
-        //            break;
-        //        }
-        //    case ESkillEffectName.InternalInjury:
-        //        {
-        //            // 내상
-        //            break;
-        //        }
-        //    case ESkillEffectName.ExternalInjury:
-        //        {
-        //            // 외상
-        //            break;
-        //        }
-        //    case ESkillEffectName.Exhaustion:
-        //        {
-        //            // 탈진
-        //            break;
-        //        }
-        //    case ESkillEffectName.Insight:
-        //        {
-        //            // 간파
-        //            break;
-        //        }
-        //    case ESkillEffectName.Overwhelm:
-        //        {
-        //            // 압도
-        //            break;
-        //        }
-        //    case ESkillEffectName.RapidStrike:
-        //        {
-        //            // 속공 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.ShockDamage:
-        //        {
-        //            // 충격 피해
-        //            break;
-        //        }
-        //    case ESkillEffectName.Suppress:
-        //        {
-        //            // 제압
-        //            break;
-        //        }
-        //    case ESkillEffectName.Disable:
-        //        {
-        //            // 무력화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Confusion:
-        //        {
-        //            // 혼란
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stiffness:
-        //        {
-        //            // 경직
-        //            break;
-        //        }
-        //    case ESkillEffectName.Bind:
-        //        {
-        //            // 속박
-        //            break;
-        //        }
-        //    case ESkillEffectName.AtkDown:
-        //        {
-        //            // 공격 약화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Slow:
-        //        {
-        //            // 둔화
-        //            break;
-        //        }
-        //    case ESkillEffectName.Regeneration:
-        //        {
-        //            // 재생
-        //            break;
-        //        }
-        //    case ESkillEffectName.Stealth:
-        //        {
-        //            // 은신
-        //            break;
-        //        }
-        //    case ESkillEffectName.QiBoost:
-        //        {
-        //            // 강기
-        //            break;
-        //        }
-        //    case ESkillEffectName.Rage:
-        //        {
-        //            // 분노
-        //            break;
-        //        }
-        //    case ESkillEffectName.Haste:
-        //        {
-        //            // 가속
-        //            break;
-        //        }
-        //    case ESkillEffectName.SwiftMove:
-        //        {
-        //            // 속행
-        //            break;
-        //        }
-        //    case ESkillEffectName.HeavyStrike:
-        //        {
-        //            // 강타
-        //            break;
-        //        }
-        //    case ESkillEffectName.Restrain:
-        //        {
-        //            // 구속
-        //            break;
-        //        }
-        //    default:
-        //        {
-        //            Debug.Log($"알 수 없는 스킬 효과: {skillEffectName}");
-        //            break;
-        //        }
-        //}
-
 
         if (effectTarget == EEffectTarget.Self)
         {
-            BattleText = ColorDefine.DarkKhaki + "적에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
+            BattleText = ColorDefine.DarkViolet + "적에게 발생된 효과종료 : " + "\r\n" + ColorDefine.Reset +
                 ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            StartCoroutine(BattleTextUpdate());
         }
         else
         {
-            BattleText = ColorDefine.DarkKhaki + "플레이어에게 효과발생 : " + "\r\n" + ColorDefine.Reset +
-    ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            BattleText = ColorDefine.DarkViolet + "플레이어에게 발생된 효과종료 : " + "\r\n" + ColorDefine.Reset +
+                ColorDefine.DarkSlateBlue + $"{skillEffectName.GetDescription()}" + ColorDefine.Reset;
+            StartCoroutine(BattleTextUpdate());
+
         }
 
         if (effectTarget == EEffectTarget.Self)
