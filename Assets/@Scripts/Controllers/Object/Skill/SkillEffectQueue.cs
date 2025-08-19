@@ -30,6 +30,22 @@ public class SkillEffectQueue
     public bool AppliedThisTurn;             // 이번 턴에 적용됐는지, Turn 당 한번씩 확인되도록, Turn마다 초기화
     public float AppliedDelta;               // 적용 시 실제 변경된 값 (복구용)
 
-    // 선택: 중첩 관리용(원하면)
+    // 중첩 관리용
     public int CurrentStack = 1;
+
+
+    //  중첩 처리
+    public void AddStack()
+    {
+        if (CurrentStack < MaxStack)
+            CurrentStack++;
+        else
+            CurrentStack = MaxStack;
+    }
+
+    //  피해 Tick (턴마다 호출)
+    public float StackValue()
+    {
+        return AppliedDelta * CurrentStack;
+    }
 }
