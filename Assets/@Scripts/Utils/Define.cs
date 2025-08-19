@@ -480,6 +480,8 @@ public static class Define
         on_hit,
         [Description("on_critical")]
         on_critical,
+        [Description("on_skill_use")]
+        skillUse,
     }
 
     public enum EEffectTriggerTiming            //트리거타이밍

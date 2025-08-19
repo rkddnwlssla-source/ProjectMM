@@ -19,13 +19,16 @@ public class SkillEffectQueue
     public EEffectBaseStat EffectBaseStat;
     public EEffectTarget EffectTarget;
     public EEffectStat EffectStat;
+    public EEffectType EffectType;
+    public EEffectTriggerTiming EffectTriggerTiming;
     public float ApplyEffectStatValue = 0;
     public float SavedEffectStatValue = 0;
     public float ApplyEffectBaseStatValue = 0;
 
     // ↓ 적용/복구용 상태
-    public bool AppliedOnce;              // Stat 타입은 최초 1회만 적용
-    public float AppliedDelta;            // 적용 당시 변경된 순수 변화량(복구용, Stat 전용)
+    public bool HasBeenApplied;              // 최초 1회라도 적용된 적 있는지 (Stat 전용)
+    public bool AppliedThisTurn;             // 이번 턴에 적용됐는지, Turn 당 한번씩 확인되도록, Turn마다 초기화
+    public float AppliedDelta;               // 적용 시 실제 변경된 값 (복구용)
 
     // 선택: 중첩 관리용(원하면)
     public int CurrentStack = 1;

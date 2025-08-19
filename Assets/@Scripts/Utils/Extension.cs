@@ -46,7 +46,21 @@ public static class Extension
         //if (bo != null)
         //	bo.TranslateEx(dir);
     }
+    public static IEnumerator SmoothSlider(this Slider slider, float targetValue, float duration = 0.5f)
+    {
+        float startValue = slider.value;
+        float time = 0f;
 
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float t = time / duration;
+            slider.value = Mathf.Lerp(startValue, targetValue, t);
+            yield return null;
+        }
+
+        slider.value = targetValue; // 보정
+    }
     public static string GetDescription(this Enum value)
     {
         FieldInfo fi = value.GetType().GetField(value.ToString());
